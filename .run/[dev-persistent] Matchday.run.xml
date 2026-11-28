@@ -13,7 +13,7 @@
     <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
     <module name="matchday.main" />
     <option name="SPRING_BOOT_MAIN_CLASS" value="net.tomasbot.matchday.MatchdayApplication" />
-    <option name="VM_PARAMETERS" value="-ea -javaagent:$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.springframework/spring-instrument/5.3.24/9d8bb6af04ba5f1861281a4e7aca8b8153fbf215/spring-instrument-5.3.24.jar -Dspring.profiles.active=dev-persistent" />
+    <option name="VM_PARAMETERS" value="-ea -Dspring.profiles.active=dev-persistent" />
     <extension name="coverage">
       <pattern>
         <option name="PATTERN" value="net.tomasbot.matchday.*" />

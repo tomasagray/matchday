@@ -1,9 +1,3 @@
-buildscript {
-    dependencies {
-        classpath "net.uberfoo.gradle:gradle-aspectj:2.2"
-    }
-}
-
 plugins {
     id 'org.springframework.boot' version '2.7.6'
     id 'io.spring.dependency-management' version '1.0.11.RELEASE'
@@ -54,7 +48,6 @@ dependencies {
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
 
     // AOP
-    implementation 'org.springframework:spring-instrument'
     implementation 'org.springframework:spring-aspects'
     implementation 'org.aspectj:aspectjrt:1.9.24'
     implementation 'org.aspectj:aspectjweaver:1.9.24'
