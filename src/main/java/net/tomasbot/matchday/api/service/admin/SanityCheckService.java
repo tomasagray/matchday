@@ -19,7 +19,6 @@
 
 package net.tomasbot.matchday.api.service.admin;
 
-
 import java.io.IOException;
 import java.sql.Timestamp;
 import java.time.Instant;

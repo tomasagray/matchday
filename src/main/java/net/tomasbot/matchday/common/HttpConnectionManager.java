@@ -34,6 +34,7 @@ import org.brotli.dec.BrotliInputStream;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.http.HttpCookie;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
@@ -70,18 +71,20 @@ public class HttpConnectionManager {
   private @NotNull ClientResponse connectTo(
       @NotNull URI uri, @NotNull MultiValueMap<String, String> cookieJar, int currentDepth)
       throws IOException {
-    final ClientResponse response = get(uri, cookieJar);
-    final HttpStatus status = response.statusCode();
-    final boolean shouldContinue = currentDepth < pluginProperties.getMaxRedirects();
+    ClientResponse response = get(uri, cookieJar);
+    HttpStatusCode status = response.statusCode();
+    boolean shouldContinue = currentDepth < pluginProperties.getMaxRedirects();
+
     if (status.is3xxRedirection() && shouldContinue) {
-      final List<String> locations = response.headers().asHttpHeaders().get("Location");
+      List<String> locations = response.headers().asHttpHeaders().get("Location");
       if (locations != null && !locations.isEmpty()) {
-        final URI redirectUrl = URI.create(locations.get(0));
+        URI redirectUrl = URI.create(locations.get(0));
         return connectTo(redirectUrl, cookieJar, ++currentDepth);
       } else {
         throw new IOException("No redirect URL (Location header) provided in 3xx response");
       }
     }
+
     return response;
   }
 

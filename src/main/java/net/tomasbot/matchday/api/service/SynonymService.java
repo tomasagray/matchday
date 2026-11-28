@@ -141,19 +141,15 @@ public class SynonymService implements EntityService<Synonym, Md5Id> {
   private void deleteRemovedSynonyms(@NotNull ProperName updatedName) {
     properNameRepository
         .findById(updatedName.getId())
-        .ifPresent(
-            existingName -> {
-              Set<Synonym> existingSynonyms = existingName.getSynonyms();
-              Set<Synonym> updatedSynonyms = updatedName.getSynonyms();
-              List<Synonym> removed =
-                  existingSynonyms.stream()
-                      .filter(synonym -> !updatedSynonyms.contains(synonym))
-                      .toList();
-              removed.stream()
-                  .peek(existingSynonyms::remove)
-                  .map(Synonym::getId)
-                  .forEach(this::delete);
-            });
+        .ifPresent(existingName -> {
+          Set<Synonym> existingSynonyms = existingName.getSynonyms();
+          Set<Synonym> updatedSynonyms = updatedName.getSynonyms();
+          List<Synonym> removed =
+              existingSynonyms.stream()
+                  .filter(synonym -> !updatedSynonyms.contains(synonym))
+                  .toList();
+          removed.stream().peek(existingSynonyms::remove).map(Synonym::getId).forEach(this::delete);
+        });
   }
 
   @Override

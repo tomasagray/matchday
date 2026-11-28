@@ -21,7 +21,6 @@ package net.tomasbot.matchday.unit.plugin.datasource.blogger;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.time.LocalDateTime;
@@ -41,6 +40,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import tools.jackson.core.type.TypeReference;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -70,13 +70,12 @@ class BloggerPluginTest {
     int count = entities.size();
     logger.info("Found: {} BloggerTestEntities...", count);
     assertThat(count).isNotZero();
-    entities.forEach(
-        entity -> {
-          logger.info("Found BloggerTestEntity: {}", entity);
-          assertThat(entity.getTitle()).isNotNull().isNotEmpty();
-          assertThat(entity.getText()).isNotNull().isNotEmpty();
-          assertThat(entity.getPublished()).isNotNull();
-        });
+    entities.forEach(entity -> {
+      logger.info("Found BloggerTestEntity: {}", entity);
+      assertThat(entity.getTitle()).isNotNull().isNotEmpty();
+      assertThat(entity.getText()).isNotNull().isNotEmpty();
+      assertThat(entity.getPublished()).isNotNull();
+    });
   }
 
   @Test
@@ -140,12 +139,11 @@ class BloggerPluginTest {
     assertThat(eventCount).isNotZero();
     testData.stream()
         .filter(Objects::nonNull)
-        .forEach(
-            entity -> {
-              logger.info("Found Entity: {}", entity);
-              assertThat(entity.getTitle()).isNotNull().isNotEmpty();
-              assertThat(entity.getText()).isNotNull().isNotEmpty();
-            });
+        .forEach(entity -> {
+          logger.info("Found Entity: {}", entity);
+          assertThat(entity.getTitle()).isNotNull().isNotEmpty();
+          assertThat(entity.getText()).isNotNull().isNotEmpty();
+        });
   }
 
   @Test

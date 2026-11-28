@@ -71,11 +71,10 @@ public class LoadCountries implements CommandLineRunner {
 
     return countryCount == EXPECTED_COUNTRIES
         && allCountries.stream()
-            .map(
-                country ->
-                    !country.getLocales().isEmpty()
-                        && country.getFlagFileName() != null
-                        && !"".equals(country.getName()))
+            .map(country ->
+                !country.getLocales().isEmpty()
+                    && country.getFlagFileName() != null
+                    && !"".equals(country.getName()))
             .reduce((b1, b2) -> b1 && b2)
             .orElse(false);
   }

@@ -23,11 +23,11 @@ import java.net.URI;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import net.tomasbot.matchday.model.DataSource;
+import net.tomasbot.matchday.model.PlaintextDataSource;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import net.tomasbot.matchday.model.DataSource;
-import net.tomasbot.matchday.model.PlaintextDataSource;
 
 @Component
 public class DataSourceValidator {

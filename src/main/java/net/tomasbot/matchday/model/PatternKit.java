@@ -19,15 +19,14 @@
 
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.*;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
-import javax.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import org.hibernate.annotations.Type;
 import net.tomasbot.matchday.db.converter.PatternConverter;
 
 @Getter
@@ -37,7 +36,6 @@ import net.tomasbot.matchday.db.converter.PatternConverter;
 @Entity
 public class PatternKit<T> {
 
-  @Type(type = "java.lang.Class")
   private final Class<T> clazz;
 
   @Id

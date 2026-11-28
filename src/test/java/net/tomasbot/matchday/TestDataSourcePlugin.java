@@ -22,13 +22,13 @@ package net.tomasbot.matchday;
 import java.net.URL;
 import java.util.UUID;
 import java.util.stream.Stream;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.model.DataSource;
 import net.tomasbot.matchday.model.Snapshot;
 import net.tomasbot.matchday.model.SnapshotRequest;
 import net.tomasbot.matchday.plugin.datasource.DataSourcePlugin;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
+import org.springframework.stereotype.Component;
 
 @Component
 public class TestDataSourcePlugin implements DataSourcePlugin {

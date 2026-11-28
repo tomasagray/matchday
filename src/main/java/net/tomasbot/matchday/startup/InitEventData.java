@@ -19,14 +19,14 @@
 
 package net.tomasbot.matchday.startup;
 
+import net.tomasbot.matchday.api.service.DataSourceService;
+import net.tomasbot.matchday.model.SnapshotRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
-import net.tomasbot.matchday.api.service.DataSourceService;
-import net.tomasbot.matchday.model.SnapshotRequest;
 
 /** Class to refresh database with data from all remote sources on startup. */
 @Configuration

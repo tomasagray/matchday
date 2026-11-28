@@ -3,13 +3,13 @@ package net.tomasbot.matchday.model.validation;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.model.Artwork;
 import net.tomasbot.matchday.model.ArtworkCollection;
 import net.tomasbot.matchday.model.ProperName;
 import net.tomasbot.matchday.model.Team;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.springframework.stereotype.Component;
 
 @Component
 public class TeamValidator implements EntityValidator<Team> {

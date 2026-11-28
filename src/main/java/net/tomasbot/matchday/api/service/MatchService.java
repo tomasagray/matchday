@@ -76,7 +76,7 @@ public class MatchService implements EntityService<Match, UUID> {
         .map(VideoFileSource::getVideoFilePacks)
         .flatMap(List::stream)
         .map(VideoFilePack::allFiles)
-        .flatMap((part) -> part.values().stream())
+        .flatMap(part -> part.values().stream())
         .forEach(video -> video.setFileId(null));
   }
 

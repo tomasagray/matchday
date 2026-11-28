@@ -33,10 +33,9 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 public class StatusWebSocketConfigurer implements WebSocketMessageBrokerConfigurer {
 
   private static final String WEBSOCKET_ROOT = API_PREFIX + "/ws";
+  public static final String BROKER_ROOT = WEBSOCKET_ROOT + "/subscription";
   private static final String STOMP_ENDPOINT = WEBSOCKET_ROOT + "/stomp";
   private static final String SUBSCRIPTION_PREFIX = WEBSOCKET_ROOT + "/subscribe";
-
-  public static final String BROKER_ROOT = WEBSOCKET_ROOT + "/subscription";
 
   @Override
   public void registerStompEndpoints(@NotNull StompEndpointRegistry registry) {

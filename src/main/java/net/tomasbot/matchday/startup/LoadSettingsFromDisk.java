@@ -1,13 +1,13 @@
 package net.tomasbot.matchday.startup;
 
 import java.io.IOException;
+import net.tomasbot.matchday.api.service.SettingsService;
+import net.tomasbot.matchday.model.ApplicationSettings;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-import net.tomasbot.matchday.api.service.SettingsService;
-import net.tomasbot.matchday.model.ApplicationSettings;
 
 @Component
 @Order(2)

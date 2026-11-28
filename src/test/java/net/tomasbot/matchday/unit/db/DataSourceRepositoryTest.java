@@ -24,8 +24,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
+import net.tomasbot.matchday.TestDataCreator;
+import net.tomasbot.matchday.db.DataSourceRepository;
+import net.tomasbot.matchday.model.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -33,9 +37,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
-import net.tomasbot.matchday.TestDataCreator;
-import net.tomasbot.matchday.db.DataSourceRepository;
-import net.tomasbot.matchday.model.*;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -54,26 +55,36 @@ class DataSourceRepositoryTest {
     this.repository = repository;
   }
 
+  private @NonNull PlaintextDataSource<Match> readTestDataSource() throws IOException {
+    DataSource<Match> dataSource = testDataCreator.readTestLiveDataSource();
+    PlaintextDataSource<Match> plaintextDataSource = (PlaintextDataSource<Match>) dataSource;
+
+    // ensure IDs are null to avoid detached entity errors...
+    plaintextDataSource.getPatternKits().forEach(patternKit -> patternKit.setId(null));
+    return plaintextDataSource;
+  }
+
   @Test
   @DisplayName("Ensure DataSource is not corrupted when saving to DB")
   void testSaveToDatabase() throws IOException {
-    final DataSource<Match> dataSource = testDataCreator.readTestLiveDataSource();
-    final DataSource<Match> savedDataSource = repository.save(dataSource);
-    final PlaintextDataSource<Match> plaintextDataSource = (PlaintextDataSource<Match>) dataSource;
-    final List<PatternKit<?>> readPkp = plaintextDataSource.getPatternKits();
-    final List<PatternKit<?>> savedPkp =
-        ((PlaintextDataSource<Match>) savedDataSource).getPatternKits();
+    // given
+    PlaintextDataSource<Match> dataSource = readTestDataSource();
+    PlaintextDataSource<Match> savedDataSource = repository.save(dataSource);
+
+    List<PatternKit<?>> readPkp = dataSource.getPatternKits();
+    List<PatternKit<?>> savedPkp = savedDataSource.getPatternKits();
+
     // update ID
     dataSource.setDataSourceId(savedDataSource.getDataSourceId());
-
     logger.info("Saved DataSource: {}", savedDataSource);
+
+    // then
     assertThat(savedDataSource).isNotNull();
     assertThat(savedDataSource.getDataSourceId()).isEqualTo(dataSource.getDataSourceId());
     assertThat(savedDataSource.getPluginId()).isEqualTo(dataSource.getPluginId());
     assertThat(savedDataSource.getClazz()).isEqualTo(dataSource.getClazz());
     assertThat(savedDataSource.getBaseUri()).isEqualTo(dataSource.getBaseUri());
     assertThat(savedPkp.size()).isEqualTo(readPkp.size());
-    logger.info("Saved Data Source was not corrupted");
   }
 
   @SuppressWarnings("unchecked cast")
@@ -81,24 +92,24 @@ class DataSourceRepositoryTest {
   @DisplayName("Ensure valid data read when fetching by Plugin ID")
   @Transactional
   void testFetchByPluginId() throws IOException {
-    final PlaintextDataSource<Match> eventDataSource =
-        (PlaintextDataSource<Match>) testDataCreator.readTestLiveDataSource();
-    final PlaintextDataSource<Match> savedDataSource = repository.save(eventDataSource);
-    logger.info("Saved DataSource:\n{}", savedDataSource);
+    // given
+    PlaintextDataSource<Match> eventDataSource = repository.save(readTestDataSource());
 
+    // when
     UUID pluginId = eventDataSource.getPluginId();
     logger.info("Attempting to fetch test DataSource by Plugin ID: {}...", pluginId);
-    final List<DataSource<?>> dataSourcesByPluginId =
-        repository.findDataSourcesByPluginId(pluginId);
-    final int dataSourceCount = dataSourcesByPluginId.size();
-    assertThat(dataSourceCount).isNotZero();
 
+    List<DataSource<?>> dataSourcesByPluginId = repository.findDataSourcesByPluginId(pluginId);
+
+    int dataSourceCount = dataSourcesByPluginId.size();
     logger.info("Found: {} DataSources...", dataSourceCount);
     // use most recent data source
-    final PlaintextDataSource<Event> testDataSource =
+    PlaintextDataSource<Event> testDataSource =
         (PlaintextDataSource<Event>) dataSourcesByPluginId.get(dataSourceCount - 1);
     logger.info("Testing retrieved DataSource:\n{}", testDataSource);
 
+    // then
+    assertThat(dataSourceCount).isNotZero();
     assertThat(testDataSource.getPatternKitsFor(Event.class).size())
         .isEqualTo(eventDataSource.getPatternKitsFor(Event.class).size());
   }

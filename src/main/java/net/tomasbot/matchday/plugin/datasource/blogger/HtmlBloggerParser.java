@@ -26,6 +26,10 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import net.tomasbot.matchday.plugin.datasource.blogger.model.Blogger;
+import net.tomasbot.matchday.plugin.datasource.blogger.model.BloggerEntry;
+import net.tomasbot.matchday.plugin.datasource.blogger.model.BloggerFeed;
+import net.tomasbot.matchday.plugin.datasource.blogger.model.BloggerFeed.Link;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jsoup.Jsoup;
@@ -33,10 +37,6 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 import org.jsoup.select.Evaluator;
-import net.tomasbot.matchday.plugin.datasource.blogger.model.Blogger;
-import net.tomasbot.matchday.plugin.datasource.blogger.model.BloggerEntry;
-import net.tomasbot.matchday.plugin.datasource.blogger.model.BloggerFeed;
-import net.tomasbot.matchday.plugin.datasource.blogger.model.BloggerFeed.Link;
 
 public class HtmlBloggerParser implements BloggerParser {
 
@@ -65,19 +65,17 @@ public class HtmlBloggerParser implements BloggerParser {
     final Pattern encodingPattern = Pattern.compile("charset=([\\w-]+)");
     final Elements metas = html.select("meta");
     return metas.stream()
-        .filter(
-            meta ->
-                new Evaluator.AttributeWithValue("http-equiv", "Content-Type").matches(html, meta))
+        .filter(meta ->
+            new Evaluator.AttributeWithValue("http-equiv", "Content-Type").matches(html, meta))
         .findFirst()
-        .map(
-            elem -> {
-              final String encoding = elem.attr("content");
-              final Matcher matcher = encodingPattern.matcher(encoding);
-              if (matcher.find()) {
-                return matcher.group(1);
-              }
-              return null;
-            })
+        .map(elem -> {
+          final String encoding = elem.attr("content");
+          final Matcher matcher = encodingPattern.matcher(encoding);
+          if (matcher.find()) {
+            return matcher.group(1);
+          }
+          return null;
+        })
         .orElse(null);
   }
 
@@ -151,15 +149,14 @@ public class HtmlBloggerParser implements BloggerParser {
     List<BloggerFeed.Term> getCategory() {
       final List<BloggerFeed.Term> terms = new ArrayList<>();
       final Elements links = html.select("a");
-      links.forEach(
-          link -> {
-            final Matcher matcher = TermPattern.matcher(link.attr("href"));
-            if (matcher.find()) {
-              final BloggerFeed.Term term = new BloggerFeed.Term();
-              term.setTerm(link.text());
-              terms.add(term);
-            }
-          });
+      links.forEach(link -> {
+        final Matcher matcher = TermPattern.matcher(link.attr("href"));
+        if (matcher.find()) {
+          final BloggerFeed.Term term = new BloggerFeed.Term();
+          term.setTerm(link.text());
+          terms.add(term);
+        }
+      });
       return terms;
     }
 
@@ -178,13 +175,12 @@ public class HtmlBloggerParser implements BloggerParser {
       final List<BloggerFeed.Link> links = new ArrayList<>();
       final Elements elements = html.select("link");
       // add self links
-      elements.forEach(
-          elem -> {
-            final BloggerFeed.Link link = getSelfLink(elem);
-            if (link != null) {
-              links.add(link);
-            }
-          });
+      elements.forEach(elem -> {
+        final BloggerFeed.Link link = getSelfLink(elem);
+        if (link != null) {
+          links.add(link);
+        }
+      });
       // add 'next' link
       final BloggerFeed.Link nextLink = getNextLink();
       if (nextLink != null) {
@@ -224,31 +220,29 @@ public class HtmlBloggerParser implements BloggerParser {
           new Evaluator.AttributeWithValue("name", "generator");
       return elements.stream()
           .findFirst()
-          .map(
-              elem -> {
-                if (eval.matches(html, elem)) {
-                  return new BloggerFeed.Generator(elem.attr("content"));
-                }
-                return null;
-              })
+          .map(elem -> {
+            if (eval.matches(html, elem)) {
+              return new BloggerFeed.Generator(elem.attr("content"));
+            }
+            return null;
+          })
           .orElse(null);
     }
 
     List<BloggerEntry> getEntries() {
       return html.select("div.post-outer").stream()
-          .map(
-              entry -> {
-                final BloggerEntryParser parser = new BloggerEntryParser(entry);
-                return BloggerEntry.builder()
-                    .id(parser.getId())
-                    .published(parser.getPublished())
-                    .category(parser.getTerms())
-                    .title(parser.getTitle())
-                    .content(parser.getContent())
-                    .link(parser.getLinks())
-                    .author(parser.getAuthors())
-                    .build();
-              })
+          .map(entry -> {
+            final BloggerEntryParser parser = new BloggerEntryParser(entry);
+            return BloggerEntry.builder()
+                .id(parser.getId())
+                .published(parser.getPublished())
+                .category(parser.getTerms())
+                .title(parser.getTitle())
+                .content(parser.getContent())
+                .link(parser.getLinks())
+                .author(parser.getAuthors())
+                .build();
+          })
           .collect(Collectors.toList());
     }
   }

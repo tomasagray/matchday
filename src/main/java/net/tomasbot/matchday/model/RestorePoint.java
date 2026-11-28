@@ -1,23 +1,23 @@
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import java.nio.file.Path;
 import java.sql.Timestamp;
 import java.util.Objects;
 import java.util.UUID;
-import javax.persistence.Convert;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import org.hibernate.Hibernate;
-import org.hibernate.annotations.GenericGenerator;
-import org.hibernate.annotations.Type;
 import net.tomasbot.matchday.db.converter.PathConverter;
 import net.tomasbot.matchday.db.converter.TimestampConverter;
+import org.hibernate.Hibernate;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Getter
@@ -28,9 +28,8 @@ import net.tomasbot.matchday.db.converter.TimestampConverter;
 public class RestorePoint {
 
   @Id
-  @GeneratedValue(generator = "uuid2")
-  @GenericGenerator(name = "uuid2", strategy = "uuid2")
-  @Type(type = "uuid-char")
+  @UuidGenerator
+  @JdbcTypeCode(SqlTypes.VARCHAR)
   private UUID id;
 
   @Convert(converter = PathConverter.class)

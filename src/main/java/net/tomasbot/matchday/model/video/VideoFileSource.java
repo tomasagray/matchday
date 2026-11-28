@@ -19,14 +19,15 @@
 
 package net.tomasbot.matchday.model.video;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import jakarta.persistence.*;
 import java.util.*;
-import javax.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.GenericGenerator;
-import org.hibernate.annotations.Type;
-import org.jetbrains.annotations.NotNull;
 import net.tomasbot.matchday.api.controller.converter.ResolutionDeserializer;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
+import org.jetbrains.annotations.NotNull;
+import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
  * Represents a collection of files which compose an Event. Includes metadata describing the media
@@ -42,9 +43,8 @@ import net.tomasbot.matchday.api.controller.converter.ResolutionDeserializer;
 public class VideoFileSource implements Comparable<VideoFileSource> {
 
   @Id
-  @GeneratedValue(generator = "uuid2")
-  @GenericGenerator(name = "uuid2", strategy = "uuid2")
-  @Type(type = "uuid-char")
+  @UuidGenerator
+  @JdbcTypeCode(SqlTypes.VARCHAR)
   private UUID fileSrcId;
 
   @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)

@@ -19,7 +19,8 @@ public class VpnController {
   }
 
   @RequestMapping(value = "/start", method = RequestMethod.POST)
-  public ResponseEntity<?> startVpnService(@RequestParam(defaultValue = "") String server) throws Throwable {
+  public ResponseEntity<?> startVpnService(@RequestParam(defaultValue = "") String server)
+      throws Throwable {
     vpnService.start(server);
     return ResponseEntity.ok().build();
   }

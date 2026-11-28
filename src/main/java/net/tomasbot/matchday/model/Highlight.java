@@ -19,18 +19,18 @@
 
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.Entity;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Set;
 import java.util.UUID;
-import javax.persistence.Entity;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.jetbrains.annotations.NotNull;
 import net.tomasbot.matchday.model.video.VideoFileSource;
+import org.jetbrains.annotations.NotNull;
 
 /** A highlight show, week in review or other non-Match televised Event. */
 @Getter

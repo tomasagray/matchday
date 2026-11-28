@@ -66,17 +66,15 @@ public class DataSourcePluginService {
     return getEnabledPlugins().stream()
         .filter(plugin -> plugin.getPluginId().equals(pluginId))
         .findFirst()
-        .orElseThrow(
-            () -> {
-              final Optional<DataSourcePlugin> pluginOptional = getDataSourcePlugin(pluginId);
-              if (pluginOptional.isPresent()) {
-                return new IllegalArgumentException(
-                    String.format("DataSourcePlugin: %s is not enabled", pluginId));
-              } else {
-                return new PluginNotFoundException(
-                    "No DataSourcePlugin with ID matching: " + pluginId);
-              }
-            });
+        .orElseThrow(() -> {
+          final Optional<DataSourcePlugin> pluginOptional = getDataSourcePlugin(pluginId);
+          if (pluginOptional.isPresent()) {
+            return new IllegalArgumentException(
+                String.format("DataSourcePlugin: %s is not enabled", pluginId));
+          } else {
+            return new PluginNotFoundException("No DataSourcePlugin with ID matching: " + pluginId);
+          }
+        });
   }
 
   /**

@@ -36,7 +36,7 @@ public class RootController {
 
   public static final int DEFAULT_PAGE_SIZE = 16;
   public static final int DEFAULT_PAGE = 0;
-  
+
   @RequestMapping(
       value = {"", "/"},
       method = RequestMethod.GET)

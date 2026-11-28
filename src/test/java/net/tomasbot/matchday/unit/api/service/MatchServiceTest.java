@@ -90,12 +90,11 @@ class MatchServiceTest {
     final Optional<Match> optionalMatch = matchService.fetchById(testMatchId);
 
     assertThat(optionalMatch).isPresent();
-    optionalMatch.ifPresent(
-        match -> {
-          logger.info("Got match: {}", match);
-          assertThat(match.getHomeTeam()).isEqualTo(testTeam);
-          assertThat(match.getCompetition()).isEqualTo(testCompetition);
-        });
+    optionalMatch.ifPresent(match -> {
+      logger.info("Got match: {}", match);
+      assertThat(match.getHomeTeam()).isEqualTo(testTeam);
+      assertThat(match.getCompetition()).isEqualTo(testCompetition);
+    });
   }
 
   @Test

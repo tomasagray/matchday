@@ -20,9 +20,9 @@
 package net.tomasbot.matchday.db;
 
 import java.util.UUID;
+import net.tomasbot.matchday.model.video.VideoFileSource;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import net.tomasbot.matchday.model.video.VideoFileSource;
 
 @Repository
 public interface VideoFileSrcRepository extends JpaRepository<VideoFileSource, UUID> {}

@@ -19,10 +19,10 @@
 
 package net.tomasbot.matchday.plugin.datasource.blogger;
 
-import org.jetbrains.annotations.NotNull;
-import org.springframework.stereotype.Service;
 import net.tomasbot.matchday.model.SnapshotRequest;
 import net.tomasbot.matchday.plugin.datasource.blogger.BloggerPlugin.SourceType;
+import org.jetbrains.annotations.NotNull;
+import org.springframework.stereotype.Service;
 
 @Service
 public class QueryBuilderService {

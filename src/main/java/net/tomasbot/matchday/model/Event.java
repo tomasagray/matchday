@@ -19,16 +19,17 @@
 
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.*;
-import javax.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.GenericGenerator;
-import org.hibernate.annotations.Type;
-import org.jetbrains.annotations.NotNull;
 import net.tomasbot.matchday.Corrected;
 import net.tomasbot.matchday.model.video.VideoFileSource;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
+import org.jetbrains.annotations.NotNull;
 
 /** A sporting Event */
 @Getter
@@ -44,9 +45,8 @@ public abstract class Event {
   protected final Set<VideoFileSource> fileSources = new HashSet<>();
 
   @Id
-  @GeneratedValue(generator = "uuid2")
-  @GenericGenerator(name = "uuid2", strategy = "uuid2")
-  @Type(type = "uuid-char")
+  @UuidGenerator
+  @JdbcTypeCode(SqlTypes.VARCHAR)
   protected UUID eventId;
 
   @Corrected

@@ -336,9 +336,8 @@ public class CompetitionController {
     final ArtworkCollectionResource resources = collectionModeller.toModel(collection);
     resources
         .getCollection()
-        .forEach(
-            artworkResource ->
-                CompetitionModeller.addArtworkLinks(competitionId, role, artworkResource));
+        .forEach(artworkResource ->
+            CompetitionModeller.addArtworkLinks(competitionId, role, artworkResource));
     resources.add(
         linkTo(
                 methodOn(CompetitionController.class)

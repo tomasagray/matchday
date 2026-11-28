@@ -1,15 +1,16 @@
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.*;
 import java.util.List;
 import java.util.UUID;
-import javax.persistence.*;
 import lombok.*;
 import net.tomasbot.matchday.model.video.TaskListState;
 import net.tomasbot.matchday.model.video.TaskState;
 import net.tomasbot.matchday.model.video.VideoStreamLocator;
 import net.tomasbot.matchday.model.video.VideoStreamLocatorPlaylist;
-import org.hibernate.annotations.GenericGenerator;
-import org.hibernate.annotations.Type;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
 import org.jetbrains.annotations.NotNull;
 
 @Getter
@@ -22,9 +23,8 @@ import org.jetbrains.annotations.NotNull;
 public class VideoSanityReport {
 
   @Id
-  @GeneratedValue(generator = "uuid2")
-  @GenericGenerator(name = "uuid2", strategy = "uuid2")
-  @Type(type = "uuid-char")
+  @UuidGenerator
+  @JdbcTypeCode(SqlTypes.VARCHAR)
   private UUID id;
 
   @OneToMany(cascade = CascadeType.ALL)
@@ -45,9 +45,8 @@ public class VideoSanityReport {
   public static class DanglingLocatorPlaylist {
 
     @Id
-    @GeneratedValue(generator = "uuid2")
-    @GenericGenerator(name = "uuid2", strategy = "uuid2")
-    @Type(type = "uuid-char")
+    @UuidGenerator
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID id;
 
     private Long playlistId;
@@ -79,16 +78,15 @@ public class VideoSanityReport {
   public static class DanglingVideoStreamLocator {
 
     @Id
-    @GeneratedValue(generator = "uuid2")
-    @GenericGenerator(name = "uuid2", strategy = "uuid2")
-    @Type(type = "uuid-char")
+    @UuidGenerator
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID id;
 
     private Long streamLocatorId;
     private String state;
     private double completionRatio;
 
-    @Type(type = "uuid-char")
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID videoFileId;
 
     private String playlistPath;

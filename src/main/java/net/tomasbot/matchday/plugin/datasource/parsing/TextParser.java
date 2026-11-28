@@ -82,19 +82,18 @@ public class TextParser {
     final E e = clazz.getConstructor().newInstance();
     patternKit
         .getFields()
-        .forEach(
-            (index, name) -> {
-              try {
-                final Field field = getFieldByName(e, name);
-                if (field != null) {
-                  final String group = matcher.group(index).trim();
-                  final Object fieldValue = createFieldValue(field.getType(), group);
-                  setFieldValue(e, field, fieldValue);
-                }
-              } catch (Exception ignore) {
-                // fail silently; field value will be null
-              }
-            });
+        .forEach((index, name) -> {
+          try {
+            final Field field = getFieldByName(e, name);
+            if (field != null) {
+              final String group = matcher.group(index).trim();
+              final Object fieldValue = createFieldValue(field.getType(), group);
+              setFieldValue(e, field, fieldValue);
+            }
+          } catch (Exception ignore) {
+            // fail silently; field value will be null
+          }
+        });
     return e;
   }
 

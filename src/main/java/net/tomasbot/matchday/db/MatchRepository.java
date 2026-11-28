@@ -19,7 +19,6 @@
 
 package net.tomasbot.matchday.db;
 
-import java.util.List;
 import java.util.UUID;
 import net.tomasbot.matchday.model.Match;
 import org.springframework.data.domain.Page;

@@ -19,17 +19,18 @@
 
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.*;
 import java.net.URI;
 import java.util.Objects;
 import java.util.UUID;
-import javax.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import org.hibernate.annotations.GenericGenerator;
-import org.hibernate.annotations.Type;
-import org.jetbrains.annotations.NotNull;
 import net.tomasbot.matchday.db.converter.UriConverter;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
+import org.jetbrains.annotations.NotNull;
 
 @Getter
 @Setter
@@ -38,22 +39,21 @@ import net.tomasbot.matchday.db.converter.UriConverter;
 @Inheritance(strategy = InheritanceType.JOINED)
 public abstract class DataSource<T> {
 
-  @Type(type = "java.lang.Class")
   private final Class<T> clazz;
 
   @Convert(converter = UriConverter.class)
   private final URI baseUri;
 
+  private final String title;
+
   @Id
-  @GeneratedValue(generator = "uuid2")
-  @GenericGenerator(name = "uuid2", strategy = "uuid2")
-  @Type(type = "uuid-char")
+  @UuidGenerator
+  @JdbcTypeCode(SqlTypes.VARCHAR)
   private UUID dataSourceId;
 
-  @Type(type = "uuid-char")
+  @JdbcTypeCode(SqlTypes.VARCHAR)
   private UUID pluginId;
 
-  private final String title;
   private boolean enabled = true;
   private boolean isFlared;
 

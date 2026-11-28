@@ -23,9 +23,7 @@ public class StartVpn implements CommandLineRunner {
     this.settingsService = settingsService;
   }
 
-  /**
-   * Start VPN on application start
-   */
+  /** Start VPN on application start */
   @Override
   public void run(String... args) throws Exception {
     try {
@@ -35,7 +33,7 @@ public class StartVpn implements CommandLineRunner {
         vpnService.start();
       }
     } catch (Throwable e) {
-        throw new IllegalStateException(e);
+      throw new IllegalStateException(e);
     }
   }
 }

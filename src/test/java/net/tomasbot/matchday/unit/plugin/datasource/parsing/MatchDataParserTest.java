@@ -124,13 +124,12 @@ public class MatchDataParserTest {
     logger.info("Found: {} Events in current data", actualEventCount);
     assertThat(actualEventCount).isNotZero();
 
-    events.forEach(
-        event -> {
-          logger.info("Got Event:\n{}", event);
-          assertThat(event).isNotNull();
-          assertThat(event.getFileSources()).isNotNull();
-          assertThat(event.getFileSources().size()).isNotZero();
-          assertThat(event.getCompetition()).isNotNull();
-        });
+    events.forEach(event -> {
+      logger.info("Got Event:\n{}", event);
+      assertThat(event).isNotNull();
+      assertThat(event.getFileSources()).isNotNull();
+      assertThat(event.getFileSources().size()).isNotZero();
+      assertThat(event.getCompetition()).isNotNull();
+    });
   }
 }

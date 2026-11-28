@@ -1,11 +1,12 @@
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.*;
 import java.sql.Timestamp;
 import java.util.UUID;
-import javax.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.GenericGenerator;
-import org.hibernate.annotations.Type;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
 
 @Getter
 @Setter
@@ -17,9 +18,8 @@ import org.hibernate.annotations.Type;
 public class SanityReport {
 
   @Id
-  @GeneratedValue(generator = "uuid2")
-  @GenericGenerator(name = "uuid2", strategy = "uuid2")
-  @Type(type = "uuid-char")
+  @UuidGenerator
+  @JdbcTypeCode(SqlTypes.VARCHAR)
   private UUID id;
 
   @OneToOne(cascade = CascadeType.ALL)

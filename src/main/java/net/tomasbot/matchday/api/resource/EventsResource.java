@@ -74,14 +74,13 @@ public class EventsResource extends RepresentationModel<EventsResource> {
     public @NotNull EventsResource toModel(@NotNull Collection<? extends Event> events) {
 
       final EventsResource eventsResource = instantiateModel(events);
-      events.forEach(
-          event -> {
-            if (event instanceof Match) {
-              eventsResource.matches.add(matchAssembler.toModel((Match) event));
-            } else if (event instanceof Highlight) {
-              eventsResource.highlights.add(highlightAssembler.toModel((Highlight) event));
-            }
-          });
+      events.forEach(event -> {
+        if (event instanceof Match) {
+          eventsResource.matches.add(matchAssembler.toModel((Match) event));
+        } else if (event instanceof Highlight) {
+          eventsResource.highlights.add(highlightAssembler.toModel((Highlight) event));
+        }
+      });
       return eventsResource;
     }
 

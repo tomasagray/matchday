@@ -18,7 +18,8 @@ public class IpService {
     this.ipServices = ipServices;
   }
 
-  private static @NotNull String getAddressFrom(@NotNull ExternalIpService ipService) throws IOException {
+  private static @NotNull String getAddressFrom(@NotNull ExternalIpService ipService)
+      throws IOException {
     logger.info("Attempting to determine IP address using: {}", ipService);
 
     String ipAddress = ipService.getIpAddress();

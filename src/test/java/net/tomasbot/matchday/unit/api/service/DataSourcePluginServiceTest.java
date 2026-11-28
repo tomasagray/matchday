@@ -19,12 +19,16 @@
 
 package net.tomasbot.matchday.unit.api.service;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static net.tomasbot.matchday.config.settings.EnabledDataSourcePlugins.ENABLED_DATASOURCES;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
+import net.tomasbot.matchday.TestDataSourcePlugin;
+import net.tomasbot.matchday.api.service.DataSourcePluginService;
+import net.tomasbot.matchday.api.service.PluginService;
+import net.tomasbot.matchday.plugin.datasource.DataSourcePlugin;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -34,10 +38,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import net.tomasbot.matchday.TestDataSourcePlugin;
-import net.tomasbot.matchday.api.service.DataSourcePluginService;
-import net.tomasbot.matchday.api.service.PluginService;
-import net.tomasbot.matchday.plugin.datasource.DataSourcePlugin;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest

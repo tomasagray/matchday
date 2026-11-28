@@ -211,11 +211,10 @@ class VideoStreamManagerTest {
     // then
     streamManager
         .getLocalStreamFor(testFileSource.getFileSrcId())
-        .ifPresent(
-            off -> {
-              List<VideoStreamLocator> streamLocators = off.getStreamLocators();
-              streamLocators.forEach(System.out::println);
-            });
+        .ifPresent(off -> {
+          List<VideoStreamLocator> streamLocators = off.getStreamLocators();
+          streamLocators.forEach(System.out::println);
+        });
     final JobStatus actualStreamStatus = locator.getState().getStatus();
     logger.info("Stream status was: {}", actualStreamStatus);
     assertThat(actualStreamStatus).isGreaterThanOrEqualTo(JobStatus.STREAMING);
@@ -247,11 +246,10 @@ class VideoStreamManagerTest {
 
     deadPlaylist
         .getStreamLocators()
-        .forEach(
-            stream -> {
-              JobStatus status = stream.getState().getStatus();
-              logger.info("Stream Locator: {}, status: {}", stream.getStreamLocatorId(), status);
-            });
+        .forEach(stream -> {
+          JobStatus status = stream.getState().getStatus();
+          logger.info("Stream Locator: {}, status: {}", stream.getStreamLocatorId(), status);
+        });
     assertThat(streamReady).isFalse();
     assertThat(killedStatus).isEqualTo(JobStatus.STOPPED);
 

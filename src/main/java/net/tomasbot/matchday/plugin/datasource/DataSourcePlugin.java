@@ -21,11 +21,11 @@ package net.tomasbot.matchday.plugin.datasource;
 
 import java.io.IOException;
 import java.net.URL;
-import org.jetbrains.annotations.NotNull;
 import net.tomasbot.matchday.model.DataSource;
 import net.tomasbot.matchday.model.Snapshot;
 import net.tomasbot.matchday.model.SnapshotRequest;
 import net.tomasbot.matchday.plugin.Plugin;
+import org.jetbrains.annotations.NotNull;
 
 public interface DataSourcePlugin extends Plugin {
 

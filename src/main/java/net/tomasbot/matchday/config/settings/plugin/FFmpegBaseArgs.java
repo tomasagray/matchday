@@ -1,12 +1,11 @@
 package net.tomasbot.matchday.config.settings.plugin;
 
+import jakarta.annotation.PostConstruct;
 import java.nio.file.Path;
 import java.util.List;
 import net.tomasbot.matchday.model.Setting;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
-import javax.annotation.PostConstruct;
 
 @Component
 public class FFmpegBaseArgs implements Setting<List<String>> {

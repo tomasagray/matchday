@@ -39,19 +39,19 @@ public class FFmpegPluginLog {
   }
 
   @Before(
-          "execution(* net.tomasbot.matchday.plugin.io.ffmpeg.FFmpegPlugin.interruptAllStreamTasks())")
+      "execution(* net.tomasbot.matchday.plugin.io.ffmpeg.FFmpegPlugin.interruptAllStreamTasks())")
   public void logInterruptAllStreamingTasks() {
     logger.info("Killing all running stream tasks...");
   }
 
   @Before(
-          "execution(* net.tomasbot.matchday.plugin.io.ffmpeg.FFmpegPlugin.interruptStreamingTask(..))")
+      "execution(* net.tomasbot.matchday.plugin.io.ffmpeg.FFmpegPlugin.interruptStreamingTask(..))")
   public void logInterruptStreamingTask(@NotNull JoinPoint jp) {
     logger.info("Killing streaming task to: {}", jp.getArgs()[0]);
   }
 
   @Around(
-          "execution(* net.tomasbot.matchday.plugin.io.ffmpeg.FFmpegPlugin.getStreamingTaskCount())")
+      "execution(* net.tomasbot.matchday.plugin.io.ffmpeg.FFmpegPlugin.getStreamingTaskCount())")
   public Object logGetStreamingTaskCount(@NotNull ProceedingJoinPoint jp) throws Throwable {
     Object taskCount = jp.proceed();
     logger.info("There are currently: {} active streaming tasks.", taskCount);

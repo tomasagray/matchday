@@ -24,10 +24,10 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import net.tomasbot.matchday.model.SnapshotRequest;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.yaml.snakeyaml.util.UriEncoder;
-import net.tomasbot.matchday.model.SnapshotRequest;
 
 public abstract class BloggerQueryBuilder {
 

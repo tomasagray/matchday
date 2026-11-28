@@ -4,7 +4,7 @@
       <env name="CONFIG_ROOT" value="/projectdata/matchday/dev/persistent/config" />
       <env name="DATA_ROOT" value="/projectdata/matchday/dev/persistent/" />
       <env name="DB_PASSWORD" value="{M4tchD4y}" />
-      <env name="DB_URL" value="jdbc:mysql://jetbrains-mysql:3306/md_dev" />
+        <env name="DB_URL" value="jdbc:mysql://jetbrains-mysql:3306/md_dev_v2test"/>
       <env name="DB_USER" value="matchday" />
       <env name="FFMPEG" value="/usr/bin/ffmpeg" />
       <env name="FFPROBE" value="/usr/bin/ffprobe" />

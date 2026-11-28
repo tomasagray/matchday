@@ -20,8 +20,8 @@
 package net.tomasbot.matchday.plugin.datasource.parsing.strategy;
 
 import java.lang.reflect.Constructor;
-import org.jetbrains.annotations.NotNull;
 import net.tomasbot.matchday.plugin.datasource.parsing.CreationStrategy;
+import org.jetbrains.annotations.NotNull;
 
 public class UseStringConstructor implements CreationStrategy {
 

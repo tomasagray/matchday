@@ -21,8 +21,8 @@ package net.tomasbot.matchday.plugin.datasource.parsing.type;
 
 import java.util.Map;
 import java.util.regex.Pattern;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.model.video.PartIdentifier;
+import org.springframework.stereotype.Component;
 
 @Component
 public class PartIdentifierHandler extends TypeHandler<PartIdentifier> {

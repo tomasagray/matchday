@@ -103,17 +103,13 @@ public class EntityCorrectionService {
   public <T> T getCorrectedEntity(@NotNull T entity) {
     final String name = getName(entity);
     return getEntityByName(entity, name)
-        .or(
-            () ->
-                synonymService
-                    .fetchByName(name)
-                    .flatMap(
-                        synonym ->
-                            getEntityByName(
-                                entity,
-                                synonymService
-                                    .fetchProperNameBySynonym(synonym.getName())
-                                    .getName())))
+        .or(() ->
+            synonymService
+                .fetchByName(name)
+                .flatMap(synonym ->
+                    getEntityByName(
+                        entity,
+                        synonymService.fetchProperNameBySynonym(synonym.getName()).getName())))
         .orElse(entity);
   }
 

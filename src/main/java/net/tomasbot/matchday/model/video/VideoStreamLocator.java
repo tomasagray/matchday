@@ -19,17 +19,17 @@
 
 package net.tomasbot.matchday.model.video;
 
+import jakarta.persistence.*;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.Objects;
-import javax.persistence.*;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
-import org.jetbrains.annotations.NotNull;
 import net.tomasbot.matchday.db.converter.PathConverter;
 import net.tomasbot.matchday.model.video.StreamJobState.JobStatus;
+import org.jetbrains.annotations.NotNull;
 
 @Entity
 @Getter

@@ -42,14 +42,13 @@ class ResourceFileReaderTest {
     // Perform tests
     assertThat(resourceFile.size()).isGreaterThan(0);
 
-    resourceFile.forEach(
-        (key, value) -> {
-          logger.info(String.format("Read key: [%s], value: %s", key, value));
-          assertThat(key).isNotNull().isNotEmpty();
-          // not comments
-          if (!key.startsWith("#")) {
-            assertThat(value).isNotNull();
-          }
-        });
+    resourceFile.forEach((key, value) -> {
+      logger.info(String.format("Read key: [%s], value: %s", key, value));
+      assertThat(key).isNotNull().isNotEmpty();
+      // not comments
+      if (!key.startsWith("#")) {
+        assertThat(value).isNotNull();
+      }
+    });
   }
 }

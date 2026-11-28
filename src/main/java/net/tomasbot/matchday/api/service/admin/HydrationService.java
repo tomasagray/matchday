@@ -1,6 +1,5 @@
 package net.tomasbot.matchday.api.service.admin;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.nio.file.Files;
@@ -19,6 +18,7 @@ import net.tomasbot.matchday.model.validation.EventValidator;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.core.type.TypeReference;
 
 @Service
 @Transactional

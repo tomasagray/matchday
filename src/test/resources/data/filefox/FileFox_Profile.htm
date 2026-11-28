@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script type="text/javascript" src="https://filefox.cc/SOMETHING"></script>
+    <script src="https://filefox.cc/SOMETHING" type="text/javascript"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-138338857-1"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -18,9 +18,9 @@
     <meta charset="UTF-8">
     <meta content="IE=edge" http-equiv=X-UA-Compatible>
     <meta content="width=device-width,initial-scale=1" name=viewport>
-    <meta name="keywords" content="">
-    <meta name="description" content="FileFox.cc">
-    <meta name="robots" content="noindex, nofollow">
+    <meta content="" name="keywords">
+    <meta content="FileFox.cc" name="description">
+    <meta content="noindex, nofollow" name="robots">
     <title>FileFox</title>
     <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600,600italic,700,700italic&subset=cyrillic-ext,latin,cyrillic'
           rel='stylesheet' type='text/css'>
@@ -36,22 +36,23 @@
     <script src="/js/jquery.easyModal.js"></script>
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/script.js?v=10"></script>
-    <link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon">
+    <link href="/images/favicon.ico" rel="shortcut icon" type="image/x-icon">
 </head>
 <body>
 <div class="main-wrap" id="container">
     <nav class="navbar navbar-default navbar-static-top">
         <div class="container">
             <div class="navbar-header">
-                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#collapse-1"
-                        aria-expanded="false">
+                <button aria-expanded="false" class="navbar-toggle collapsed" data-target="#collapse-1"
+                        data-toggle="collapse"
+                        type="button">
                     <span class="sr-only">Toggle navigation</span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
                 <a class="navbar-brand" href="/">
-                    <img src="/css/img/logo3.png" id="logo" alt="FileFox.cc">
+                    <img alt="FileFox.cc" id="logo" src="/css/img/logo3.png">
                 </a>
             </div>
             <div class="collapse navbar-collapse" id="collapse-1">
@@ -155,7 +156,7 @@
             </style>
 
 
-            <form action="/" method="post" name="FA" autocomplete="off" id="content" class="my_account">
+            <form action="/" autocomplete="off" class="my_account" id="content" method="post" name="FA">
                 <div class="col-xs-12 full">
                     <div class="row modal-box">
                         <div class="box-header">
@@ -173,8 +174,9 @@
                                             <p class="form-control-static">
 
                                                 <!--<span>10580603045</span>-->
-                                                <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__"
-                                                         data-cfemail="6c1f0d011b151f090b0d010b09092c1c1e03180302420109">[email&#160;protected]</a></span>
+                                                <span><a class="__cf_email__"
+                                                         data-cfemail="6c1f0d011b151f090b0d010b09092c1c1e03180302420109"
+                                                         href="/cdn-cgi/l/email-protection">[email&#160;protected]</a></span>
 
                                                 <span class="premium-bage premium-bage-vip">Premium vip</span>
 
@@ -249,11 +251,13 @@
                                     <div class="form-group">
                                         <label class="col-sm-4 control-label">Activate Reseller's Code</label>
                                         <div class="col-sm-8">
-                                            <input type="text" name="premium_key" value=""
-                                                   class="form-control input-stick" placeholder="Your code">
-                                            <button type="submit" class="form-control btn btn-default btn-stick"
-                                                    name="premium" value="1"
-                                                    onclick="javascript:if(document.forms['FA']['premium_key'].value == ''){alert('Please enter Resellers Code'); return false;}">
+                                            <input class="form-control input-stick" name="premium_key"
+                                                   placeholder="Your code"
+                                                   type="text" value="">
+                                            <button class="form-control btn btn-default btn-stick" name="premium"
+                                                    onclick="if(document.forms['FA']['premium_key'].value == ''){alert('Please enter Resellers Code'); return false;}"
+                                                    type="submit"
+                                                    value="1">
                                                 Activate
                                             </button>
                                         </div>
@@ -273,24 +277,25 @@
                                     <div class="form-group">
                                         <label class="col-sm-4 control-label">New Password</label>
                                         <div class="col-sm-8 new-pass">
-                                            <input type="password" name="password_new" class="form-control"
-                                                   placeholder="Minimum 8 characters" autocomplete="nope">
-                                            <input type="password" name="password_new2" class="form-control mtop-xs"
-                                                   placeholder="Retype new password" autocomplete="nope">
+                                            <input autocomplete="nope" class="form-control" name="password_new"
+                                                   placeholder="Minimum 8 characters" type="password">
+                                            <input autocomplete="nope" class="form-control mtop-xs" name="password_new2"
+                                                   placeholder="Retype new password" type="password">
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label class="col-sm-4 control-label">Access IPs</label>
                                         <div class="col-sm-8">
-                                            <input type="text" name="usr_allowed_ips" value="" class="form-control"
-                                                   placeholder="1.1.1.1, 2.2.2.2, 3.3.3.*">
+                                            <input class="form-control" name="usr_allowed_ips"
+                                                   placeholder="1.1.1.1, 2.2.2.2, 3.3.3.*" type="text"
+                                                   value="">
                                         </div>
                                     </div>
 
 
                                     <div class="form-group mtop-lg">
                                         <div class="col-sm-8 col-sm-offset-4">
-                                            <button name="settings_save_btn" class="btn btn-default">Save Settings
+                                            <button class="btn btn-default" name="settings_save_btn">Save Settings
                                             </button>
                                         </div>
                                     </div>
@@ -310,8 +315,8 @@
                                     <div class="form-group">
                                         <label class="col-sm-4 control-label">Validate Site</label>
                                         <div class="col-sm-8">
-                                            <input type="text" name="site_url" class="form-control"
-                                                   placeholder="http://site.com/">
+                                            <input class="form-control" name="site_url" placeholder="http://site.com/"
+                                                   type="text">
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -325,7 +330,7 @@
                                     </div>
                                     <div class="form-group">
                                         <div class="col-sm-8 col-sm-offset-4">
-                                            <button name="site_validate" value="1" class="btn btn-default">Validate
+                                            <button class="btn btn-default" name="site_validate" value="1">Validate
                                             </button>
                                         </div>
                                     </div>
@@ -335,8 +340,8 @@
                             </div>
                         </div>
                     </div>
-                    <input type="hidden" name="op" value="profile">
-                    <input type="hidden" name="settings_save" value="1">
+                    <input name="op" type="hidden" value="profile">
+                    <input name="settings_save" type="hidden" value="1">
                 </div>
             </form>
             <link href="/chosen/chosen.css" rel="stylesheet">

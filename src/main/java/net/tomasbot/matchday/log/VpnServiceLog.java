@@ -86,10 +86,12 @@ public class VpnServiceLog {
   @Before(
       "execution(* net.tomasbot.matchday.api.service.admin.VpnService.handleAmbiguousProtection(..))")
   public void logAmbiguousProtection() {
-    logger.error("Could not determine unprotected IP address; internet connection may not be secure!");
+    logger.error(
+        "Could not determine unprotected IP address; internet connection may not be secure!");
   }
 
-  @Before("execution(* net.tomasbot.matchday.api.service.admin.VpnService.handleConnectionError(..))")
+  @Before(
+      "execution(* net.tomasbot.matchday.api.service.admin.VpnService.handleConnectionError(..))")
   public void logConnectionError(@NotNull JoinPoint jp) {
     Object[] args = jp.getArgs();
     if (args == null || args.length == 0) return;
@@ -101,4 +103,3 @@ public class VpnServiceLog {
     }
   }
 }
-

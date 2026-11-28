@@ -125,11 +125,10 @@ public class CompetitionService implements EntityService<Competition, UUID> {
       @NotNull UUID competitionId, @NotNull ArtworkRole role) {
     return fetchById(competitionId)
         .map(competition -> getArtworkCollection(competition, role))
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    String.format(
-                        "Could not find %s artwork for Competition: %s", role, competitionId)));
+        .orElseThrow(() ->
+            new IllegalArgumentException(
+                String.format(
+                    "Could not find %s artwork for Competition: %s", role, competitionId)));
   }
 
   private ArtworkCollection getArtworkCollection(
@@ -156,12 +155,11 @@ public class CompetitionService implements EntityService<Competition, UUID> {
     return fetchArtworkCollection(competitionId, role).getCollection().stream()
         .filter(artwork -> artworkId.equals(artwork.getId()))
         .findFirst()
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    String.format(
-                        "No artwork with ID: %s in %s collection for Competition ID: %s",
-                        artworkId, role, competitionId)));
+        .orElseThrow(() ->
+            new IllegalArgumentException(
+                String.format(
+                    "No artwork with ID: %s in %s collection for Competition ID: %s",
+                    artworkId, role, competitionId)));
   }
 
   public Image fetchArtworkData(

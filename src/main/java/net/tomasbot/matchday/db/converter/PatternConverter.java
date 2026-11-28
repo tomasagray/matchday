@@ -19,9 +19,9 @@
 
 package net.tomasbot.matchday.db.converter;
 
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 import java.util.regex.Pattern;
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
 
 @Converter
 public class PatternConverter implements AttributeConverter<Pattern, String> {

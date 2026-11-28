@@ -19,7 +19,7 @@
 
 package net.tomasbot.matchday.model.video;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import jakarta.persistence.*;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -29,12 +29,13 @@ import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import javax.persistence.*;
 import lombok.ToString;
-import org.hibernate.annotations.GenericGenerator;
-import org.hibernate.annotations.Type;
-import org.jetbrains.annotations.NotNull;
 import net.tomasbot.matchday.api.controller.converter.VideoFilesDeserializer;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
+import org.jetbrains.annotations.NotNull;
+import tools.jackson.databind.annotation.JsonDeserialize;
 
 @ToString
 @Entity
@@ -47,9 +48,8 @@ public class VideoFilePack {
   private Map<PartIdentifier, VideoFile> videoFiles = new ConcurrentSkipListMap<>();
 
   @Id
-  @GeneratedValue(generator = "uuid2")
-  @GenericGenerator(name = "uuid2", strategy = "uuid2")
-  @Type(type = "uuid-char")
+  @UuidGenerator
+  @JdbcTypeCode(SqlTypes.VARCHAR)
   private UUID id;
 
   public void put(@NotNull VideoFile videoFile) {

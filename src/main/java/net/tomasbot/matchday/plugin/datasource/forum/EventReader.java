@@ -21,7 +21,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class EventReader {
-  
+
   private final EventService eventService; // external dependency
   private final EventPageParser eventPageParser;
   private final FileSourceCorrectorMutator fileSourceCorrector;

@@ -19,10 +19,10 @@
 
 package net.tomasbot.matchday.plugin.io.ffmpeg;
 
+import net.tomasbot.matchday.plugin.PluginProperties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
-import net.tomasbot.matchday.plugin.PluginProperties;
 
 @Configuration
 @PropertySource("classpath:plugins/ffmpeg/ffmpeg.properties")

@@ -23,21 +23,21 @@
  */
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
-import javax.persistence.CascadeType;
-import javax.persistence.Entity;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.jetbrains.annotations.NotNull;
 import net.tomasbot.matchday.CorrectedOrNull;
 import net.tomasbot.matchday.model.video.VideoFileSource;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Class representing a match (game) between two teams (home & away) in a given Competition on a

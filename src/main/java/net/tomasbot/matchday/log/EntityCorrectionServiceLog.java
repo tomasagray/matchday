@@ -28,14 +28,11 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.jetbrains.annotations.NotNull;
-import org.springframework.stereotype.Component;
-import net.tomasbot.matchday.api.service.EntityCorrectionService;
 
 @Aspect
-@Component
 public class EntityCorrectionServiceLog {
 
-  static final Logger logger = LogManager.getLogger(EntityCorrectionService.class);
+  static final Logger logger = LogManager.getLogger(EntityCorrectionServiceLog.class);
 
   @Before(
       "execution(* net.tomasbot.matchday.api.service.EntityCorrectionService.correctEntityFields(..))")

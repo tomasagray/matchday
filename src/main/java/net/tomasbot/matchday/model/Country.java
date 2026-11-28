@@ -19,13 +19,14 @@
 
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-import javax.persistence.ElementCollection;
-import javax.persistence.Entity;
-import javax.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -42,7 +43,7 @@ public class Country {
 
   @Id private String name;
 
-  @ElementCollection
+  @ElementCollection(fetch = FetchType.EAGER)
   private List<Locale> locales = new ArrayList<>();
 
   private String flagFileName;

@@ -36,11 +36,10 @@ public class FileSourceCorrectorMutator {
         .map(VideoFile::getExternalUrl)
         .filter(Objects::nonNull)
         .findFirst()
-        .map(
-            url -> {
-              Matcher matcher = EXT_PATTERN.matcher(url.toString());
-              return matcher.find() ? matcher.group(1).trim().toUpperCase() : null;
-            })
+        .map(url -> {
+          Matcher matcher = EXT_PATTERN.matcher(url.toString());
+          return matcher.find() ? matcher.group(1).trim().toUpperCase() : null;
+        })
         .orElse(null);
   }
 

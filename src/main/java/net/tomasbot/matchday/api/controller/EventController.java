@@ -42,7 +42,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/events")
 public class EventController {
-  
+
   private final EventService eventService;
   private final EventsModeller eventAssembler;
   private final VideoFileSourceResource.VideoSourceModeller fileSourceAssembler;

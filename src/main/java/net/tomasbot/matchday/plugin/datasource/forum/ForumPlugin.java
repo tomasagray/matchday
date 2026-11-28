@@ -138,14 +138,13 @@ public class ForumPlugin implements DataSourcePlugin {
             // validate each Event
             .filter(entry -> isValidEvent(entry.getValue()))
             // package request for further data
-            .map(
-                entry ->
-                    EventMetaDataRequest.builder()
-                        .uri(entry.getKey())
-                        .event(entry.getValue())
-                        .cookies(cookies)
-                        .dataSource(dataSource)
-                        .build())
+            .map(entry ->
+                EventMetaDataRequest.builder()
+                    .uri(entry.getKey())
+                    .event(entry.getValue())
+                    .cookies(cookies)
+                    .dataSource(dataSource)
+                    .build())
             // [remote call] - read Event metadata, video links
             .map(eventReader::readListEvent)
             .map(CompletableFuture::join)

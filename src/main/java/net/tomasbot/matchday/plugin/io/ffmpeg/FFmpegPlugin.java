@@ -39,7 +39,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class FFmpegPlugin implements Plugin {
-  
+
   private final FFmpegPluginProperties pluginProperties;
   private final SettingsService settingsService;
 

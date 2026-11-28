@@ -1,10 +1,10 @@
 package net.tomasbot.matchday.plugin.datasource.forum;
 
-import org.jetbrains.annotations.NotNull;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.model.DataSource;
 import net.tomasbot.matchday.model.Event;
 import net.tomasbot.matchday.plugin.datasource.parsing.HypertextEntityParser;
+import org.jetbrains.annotations.NotNull;
+import org.springframework.stereotype.Component;
 
 @Component
 public class EventPageParser {

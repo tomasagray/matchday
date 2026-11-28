@@ -1,7 +1,5 @@
 package net.tomasbot.matchday.model;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.nio.file.Path;
 import java.util.Collection;
 import java.util.HashMap;
@@ -9,6 +7,8 @@ import java.util.Map;
 import net.tomasbot.matchday.api.controller.converter.ApplicationSettingsDeserializer;
 import net.tomasbot.matchday.api.controller.converter.ApplicationSettingsSerializer;
 import org.jetbrains.annotations.NotNull;
+import tools.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.annotation.JsonSerialize;
 
 @JsonSerialize(using = ApplicationSettingsSerializer.class)
 @JsonDeserialize(using = ApplicationSettingsDeserializer.class)

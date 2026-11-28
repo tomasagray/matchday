@@ -24,15 +24,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 import net.tomasbot.matchday.plugin.datasource.parsing.fabric.Fabric;
 import net.tomasbot.matchday.plugin.datasource.parsing.fabric.Folder;
 import net.tomasbot.matchday.unit.plugin.datasource.parsing.fabric.model.Bubble;
 import net.tomasbot.matchday.unit.plugin.datasource.parsing.fabric.model.Foo;
 import net.tomasbot.matchday.unit.plugin.datasource.parsing.fabric.model.Marklar;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 @DisplayName("Testing for the Fabric Stream manipulation library")
 class FabricTest {
@@ -45,12 +45,11 @@ class FabricTest {
   void zip() {
     AtomicInteger zippedFooCount = new AtomicInteger(0);
     final Stream<Foo> zippedFoos = FabricTestDataCreator.getZippedFoos();
-    zippedFoos.forEach(
-        foo -> {
-          logger.info("Got zipped Foo: {}", foo);
-          assertThat(foo).isNotNull();
-          zippedFooCount.getAndIncrement();
-        });
+    zippedFoos.forEach(foo -> {
+      logger.info("Got zipped Foo: {}", foo);
+      assertThat(foo).isNotNull();
+      zippedFooCount.getAndIncrement();
+    });
 
     final int count = zippedFooCount.get();
     logger.info("Total Zipped Foo count: {}", count);
@@ -62,12 +61,11 @@ class FabricTest {
   void testMultiStreamZip() {
     AtomicInteger zippedMarklarCount = new AtomicInteger(0);
     final Stream<Marklar> zippedMarklars = FabricTestDataCreator.getZippedMarklars();
-    zippedMarklars.forEach(
-        marklar -> {
-          logger.info("Got zipped Marklar:\n{}", marklar);
-          assertThat(marklar).isNotNull();
-          zippedMarklarCount.getAndIncrement();
-        });
+    zippedMarklars.forEach(marklar -> {
+      logger.info("Got zipped Marklar:\n{}", marklar);
+      assertThat(marklar).isNotNull();
+      zippedMarklarCount.getAndIncrement();
+    });
 
     final int count = zippedMarklarCount.get();
     logger.info("Zipped Marklar count: {}", count);
@@ -81,13 +79,12 @@ class FabricTest {
 
     AtomicInteger foldedBubbleCount = new AtomicInteger(0);
     final Stream<List<Bubble>> foldedBubbles = Fabric.fold(bubbleStream, bubbleFolder);
-    foldedBubbles.forEach(
-        bubbles -> {
-          logger.info("Got folded Bubbles:\n{}", bubbles);
-          assertThat(bubbles).isNotNull().isNotEmpty();
-          assertThat(bubbles.size()).isEqualTo(FabricTestDataCreator.MAX_BUBBLES);
-          foldedBubbleCount.getAndIncrement();
-        });
+    foldedBubbles.forEach(bubbles -> {
+      logger.info("Got folded Bubbles:\n{}", bubbles);
+      assertThat(bubbles).isNotNull().isNotEmpty();
+      assertThat(bubbles.size()).isEqualTo(FabricTestDataCreator.MAX_BUBBLES);
+      foldedBubbleCount.getAndIncrement();
+    });
 
     final int count = foldedBubbleCount.get();
     logger.info("Folded Bubble count: {}", count);
@@ -104,13 +101,12 @@ class FabricTest {
         Fabric.zip(zippedMarklars, foldedBubbles, Marklar::addBubbles);
 
     final AtomicInteger count = new AtomicInteger(0);
-    zippedAndFolded.forEach(
-        marklar -> {
-          logger.info("Zipped & Folded Marklar:\n{}", marklar);
-          assertThat(marklar).isNotNull();
-          assertThat(marklar.getBubbles().size()).isEqualTo(FabricTestDataCreator.MAX_BUBBLES);
-          count.incrementAndGet();
-        });
+    zippedAndFolded.forEach(marklar -> {
+      logger.info("Zipped & Folded Marklar:\n{}", marklar);
+      assertThat(marklar).isNotNull();
+      assertThat(marklar.getBubbles().size()).isEqualTo(FabricTestDataCreator.MAX_BUBBLES);
+      count.incrementAndGet();
+    });
 
     final int actualMarklarCount = count.get();
     logger.info("Final Zipped  Folded item count: {}", actualMarklarCount);

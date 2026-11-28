@@ -19,14 +19,14 @@
 
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.OneToMany;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-import javax.persistence.CascadeType;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.OneToMany;
 import lombok.Getter;
 import lombok.ToString;
 import org.jetbrains.annotations.NotNull;
@@ -34,13 +34,13 @@ import org.jetbrains.annotations.NotNull;
 @Getter
 @ToString(callSuper = true)
 @Entity
-public final class PlaintextDataSource<T> extends DataSource<T> {
-
-  private String linkSelector;
+public class PlaintextDataSource<T> extends DataSource<T> {
 
   @ToString.Exclude
   @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
   private final List<PatternKit<?>> patternKits = new ArrayList<>();
+
+  private String linkSelector;
 
   public PlaintextDataSource() {
     super();

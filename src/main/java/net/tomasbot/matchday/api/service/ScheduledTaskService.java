@@ -24,6 +24,7 @@ import static net.tomasbot.matchday.config.settings.RefreshDataSetting.REFRESH_D
 import static net.tomasbot.matchday.config.settings.VideoExpireDays.VIDEO_EXPIRE_DAYS;
 import static net.tomasbot.matchday.config.settings.VpnHeartbeat.VPN_HEARTBEAT;
 
+import jakarta.annotation.PostConstruct;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.time.Duration;
@@ -33,7 +34,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ScheduledFuture;
-import javax.annotation.PostConstruct;
 import net.tomasbot.matchday.api.service.SettingsService.SettingsUpdatedEvent;
 import net.tomasbot.matchday.api.service.admin.VpnService;
 import net.tomasbot.matchday.api.service.video.VideoStreamLocatorPlaylistService;

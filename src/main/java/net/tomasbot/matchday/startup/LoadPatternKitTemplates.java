@@ -21,15 +21,15 @@ package net.tomasbot.matchday.startup;
 
 import java.net.URL;
 import java.util.Optional;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.api.service.PatternKitTemplateService;
 import net.tomasbot.matchday.model.Match;
 import net.tomasbot.matchday.model.PatternKitTemplate;
 import net.tomasbot.matchday.model.video.VideoFile;
 import net.tomasbot.matchday.model.video.VideoFileSource;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
 
 @Component
 public class LoadPatternKitTemplates implements CommandLineRunner {

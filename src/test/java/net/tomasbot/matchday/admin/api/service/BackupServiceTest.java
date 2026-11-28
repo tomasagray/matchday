@@ -13,6 +13,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import net.tomasbot.matchday.TestDataCreator;
+import net.tomasbot.matchday.api.service.MatchService;
+import net.tomasbot.matchday.api.service.admin.BackupService;
+import net.tomasbot.matchday.model.Match;
+import net.tomasbot.matchday.model.RestorePoint;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.AfterAll;
@@ -22,11 +27,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import net.tomasbot.matchday.TestDataCreator;
-import net.tomasbot.matchday.api.service.MatchService;
-import net.tomasbot.matchday.api.service.admin.BackupService;
-import net.tomasbot.matchday.model.Match;
-import net.tomasbot.matchday.model.RestorePoint;
 
 @SpringBootTest
 @ExtendWith(SpringExtension.class)

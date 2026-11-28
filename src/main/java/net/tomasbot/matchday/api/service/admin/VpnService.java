@@ -44,7 +44,6 @@ public class VpnService {
       PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rwxr-x---"));
   private static final Pattern SERVER_PATTERN = Pattern.compile("^\\w{2}\\d+$");
 
-
   // signals
   private static final String SIGTERM = "SIGTERM"; // stop
   //  private static final String SIGUSR2 = "SIGUSR2"; // get status
@@ -73,11 +72,11 @@ public class VpnService {
   private Path currentConfiguration;
 
   public VpnService(
-          TelnetClientWrapper telnet,
-          IpService ipService,
-          SimpMessagingTemplate messagingTemplate,
-          VpnStatusController statusController,
-          SettingsService settingsService) {
+      TelnetClientWrapper telnet,
+      IpService ipService,
+      SimpMessagingTemplate messagingTemplate,
+      VpnStatusController statusController,
+      SettingsService settingsService) {
     this.telnet = telnet;
     this.ipService = ipService;
     this.messagingTemplate = messagingTemplate;
@@ -110,8 +109,7 @@ public class VpnService {
     final List<Path> configurations = getConfigurations().stream().toList();
 
     final int configCount = configurations.size();
-    if (configCount == 0)
-      throw new FileNotFoundException("Did not find any VPN configurations");
+    if (configCount == 0) throw new FileNotFoundException("Did not find any VPN configurations");
 
     int random = R.nextInt(configCount);
     return configurations.get(random);
@@ -123,17 +121,18 @@ public class VpnService {
 
     final List<Path> configurations = new ArrayList<>();
     Files.walkFileTree(
-            CONFIG_LOCATION,
-            new SimpleFileVisitor<>() {
-              @Override
-              public @NotNull FileVisitResult visitFile(@NotNull Path file, @NotNull BasicFileAttributes attrs) {
-                final String fileName = file.getFileName().toString();
-                if (fileName.startsWith(DEFAULT_VPN_PREFIX) && fileName.endsWith(VPN_FILE_EXT)) {
-                  configurations.add(file);
-                }
-                return FileVisitResult.CONTINUE;
-              }
-            });
+        CONFIG_LOCATION,
+        new SimpleFileVisitor<>() {
+          @Override
+          public @NotNull FileVisitResult visitFile(
+              @NotNull Path file, @NotNull BasicFileAttributes attrs) {
+            final String fileName = file.getFileName().toString();
+            if (fileName.startsWith(DEFAULT_VPN_PREFIX) && fileName.endsWith(VPN_FILE_EXT)) {
+              configurations.add(file);
+            }
+            return FileVisitResult.CONTINUE;
+          }
+        });
 
     return configurations;
   }

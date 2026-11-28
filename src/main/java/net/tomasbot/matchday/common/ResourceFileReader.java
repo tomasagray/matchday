@@ -41,36 +41,35 @@ public class ResourceFileReader {
     final T instance = t_class.getConstructor().newInstance();
     // Read properties file from disk
     final Map<String, String> properties = readPropertiesResource(filename);
-    properties.forEach(
-        (prop, val) -> {
-          try {
-            // Skip comments
-            if (prop.startsWith("#")) {
-              return;
-            }
-            // Parse property key
-            if (prefix != null && prop.startsWith(prefix)) {
-              // remove prefix from key
-              prop = prop.replace(prefix + ".", "");
-            }
-            final String fieldName = dashToCamelCase(prop);
-            // Get field
-            final Field field = t_class.getDeclaredField(fieldName);
-            // Save accessible
-            final boolean accessible = field.canAccess(instance);
-            // Set field
-            field.setAccessible(true);
-            final Long aLong = isLong(val);
-            field.set(instance, Objects.requireNonNullElse(aLong, val));
-            // Restore access state
-            field.setAccessible(accessible);
-          } catch (ReflectiveOperationException e) {
-            final String msg =
-                String.format(
-                    "Property [%s] does not match a field in class %s; skipping...", prop, t_class);
-            logger.error(msg, e);
-          }
-        });
+    properties.forEach((prop, val) -> {
+      try {
+        // Skip comments
+        if (prop.startsWith("#")) {
+          return;
+        }
+        // Parse property key
+        if (prefix != null && prop.startsWith(prefix)) {
+          // remove prefix from key
+          prop = prop.replace(prefix + ".", "");
+        }
+        final String fieldName = dashToCamelCase(prop);
+        // Get field
+        final Field field = t_class.getDeclaredField(fieldName);
+        // Save accessible
+        final boolean accessible = field.canAccess(instance);
+        // Set field
+        field.setAccessible(true);
+        final Long aLong = isLong(val);
+        field.set(instance, Objects.requireNonNullElse(aLong, val));
+        // Restore access state
+        field.setAccessible(accessible);
+      } catch (ReflectiveOperationException e) {
+        final String msg =
+            String.format(
+                "Property [%s] does not match a field in class %s; skipping...", prop, t_class);
+        logger.error(msg, e);
+      }
+    });
     return instance;
   }
 

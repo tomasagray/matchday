@@ -19,10 +19,10 @@
 
 package net.tomasbot.matchday.db.converter;
 
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 import java.sql.Timestamp;
 import java.time.Instant;
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
 
 @Converter
 public class TimestampConverter implements AttributeConverter<Timestamp, Long> {

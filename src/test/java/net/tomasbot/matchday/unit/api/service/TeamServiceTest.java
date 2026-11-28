@@ -25,6 +25,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import net.tomasbot.matchday.TestDataCreator;
+import net.tomasbot.matchday.api.service.TeamService;
+import net.tomasbot.matchday.model.Competition;
+import net.tomasbot.matchday.model.Event;
+import net.tomasbot.matchday.model.Match;
+import net.tomasbot.matchday.model.Team;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -36,12 +42,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import net.tomasbot.matchday.TestDataCreator;
-import net.tomasbot.matchday.api.service.TeamService;
-import net.tomasbot.matchday.model.Competition;
-import net.tomasbot.matchday.model.Event;
-import net.tomasbot.matchday.model.Match;
-import net.tomasbot.matchday.model.Team;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -86,11 +86,10 @@ class TeamServiceTest {
     final Optional<Team> teamOptional = teamService.fetchById(testTeam.getId());
     assertThat(teamOptional).isPresent();
 
-    teamOptional.ifPresent(
-        team -> {
-          logger.info("Got team: {}", team);
-          assertThat(team).isEqualTo(testTeam);
-        });
+    teamOptional.ifPresent(team -> {
+      logger.info("Got team: {}", team);
+      assertThat(team).isEqualTo(testTeam);
+    });
   }
 
   @Test

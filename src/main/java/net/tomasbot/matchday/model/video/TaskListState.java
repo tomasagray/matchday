@@ -19,11 +19,11 @@
 
 package net.tomasbot.matchday.model.video;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
 import java.util.ArrayList;
 import java.util.List;
-import javax.persistence.CascadeType;
-import javax.persistence.Entity;
-import javax.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -51,9 +51,9 @@ public class TaskListState extends StreamJobState {
 
   public void computeState() {
     if (taskStates.isEmpty()) {
-     setStatus(JobStatus.CREATED);
-     setCompletionRatio(0.0);
-     return;
+      setStatus(JobStatus.CREATED);
+      setCompletionRatio(0.0);
+      return;
     }
 
     Double aggregateCompletionTotal = 0.0;

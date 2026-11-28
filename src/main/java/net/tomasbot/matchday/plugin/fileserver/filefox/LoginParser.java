@@ -30,6 +30,7 @@ import net.tomasbot.matchday.common.HttpConnectionManager;
 import net.tomasbot.matchday.model.FileServerUser;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
@@ -64,9 +65,9 @@ public class LoginParser {
 
   private @NotNull ClientResponse evaluateLoginResponse(
       @NotNull final ClientResponse loginResponse) {
-    final HttpStatus statusCode = loginResponse.statusCode();
-    final String body = loginResponse.bodyToMono(String.class).block();
-    final FileFoxPage page = pageEvaluator.getFileFoxPage(body);
+    HttpStatusCode statusCode = loginResponse.statusCode();
+    String body = loginResponse.bodyToMono(String.class).block();
+    FileFoxPage page = pageEvaluator.getFileFoxPage(body);
 
     if (!(page instanceof FileFoxPage.Profile)) {
       return loginResponse

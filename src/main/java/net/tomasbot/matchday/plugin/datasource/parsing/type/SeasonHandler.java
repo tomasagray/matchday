@@ -21,8 +21,8 @@ package net.tomasbot.matchday.plugin.datasource.parsing.type;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.model.Season;
+import org.springframework.stereotype.Component;
 
 @Component
 public class SeasonHandler extends TypeHandler<Season> {

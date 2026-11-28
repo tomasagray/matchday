@@ -25,6 +25,14 @@ import java.net.URL;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import net.tomasbot.matchday.TestDataCreator;
+import net.tomasbot.matchday.api.service.video.VideoFileSelectorService;
+import net.tomasbot.matchday.model.Country;
+import net.tomasbot.matchday.model.Match;
+import net.tomasbot.matchday.model.video.PartIdentifier;
+import net.tomasbot.matchday.model.video.VideoFile;
+import net.tomasbot.matchday.model.video.VideoFilePack;
+import net.tomasbot.matchday.model.video.VideoFileSource;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.Contract;
@@ -36,14 +44,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import net.tomasbot.matchday.TestDataCreator;
-import net.tomasbot.matchday.api.service.video.VideoFileSelectorService;
-import net.tomasbot.matchday.model.Country;
-import net.tomasbot.matchday.model.Match;
-import net.tomasbot.matchday.model.video.PartIdentifier;
-import net.tomasbot.matchday.model.video.VideoFile;
-import net.tomasbot.matchday.model.video.VideoFilePack;
-import net.tomasbot.matchday.model.video.VideoFileSource;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -75,10 +75,9 @@ class VideoFileSelectorServiceTest {
   }
 
   private void setInternalUrls(@NotNull final List<VideoFilePack> videoFiles) {
-    videoFiles.forEach(
-        pack ->
-            pack.forEachVideoFile(
-                (title, videoFile) -> videoFile.setInternalUrl(videoFile.getExternalUrl())));
+    videoFiles.forEach(pack ->
+        pack.forEachVideoFile(
+            (title, videoFile) -> videoFile.setInternalUrl(videoFile.getExternalUrl())));
   }
 
   @Test
@@ -93,14 +92,13 @@ class VideoFileSelectorServiceTest {
 
     final int actualVideoFileCount = testPlaylistFiles.size();
     assertThat(actualVideoFileCount).isEqualTo(expectedVideoFileCount);
-    testPlaylistFiles.forEachVideoFile(
-        (title, videoFile) -> {
-          logger.info("Got VideoFile: {}", videoFile);
-          final URL internalUrl = videoFile.getInternalUrl();
-          logger.info("Internal URL: {}", internalUrl);
-          assertThat(videoFile).isNotNull();
-          assertThat(internalUrl).isNotNull();
-        });
+    testPlaylistFiles.forEachVideoFile((title, videoFile) -> {
+      logger.info("Got VideoFile: {}", videoFile);
+      final URL internalUrl = videoFile.getInternalUrl();
+      logger.info("Internal URL: {}", internalUrl);
+      assertThat(videoFile).isNotNull();
+      assertThat(internalUrl).isNotNull();
+    });
   }
 
   @Test

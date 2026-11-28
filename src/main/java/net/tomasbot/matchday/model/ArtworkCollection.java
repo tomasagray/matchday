@@ -19,11 +19,11 @@
 
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.Set;
-import javax.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.jetbrains.annotations.NotNull;
@@ -86,10 +86,8 @@ public class ArtworkCollection {
     return collection.stream()
         .filter(artwork -> artworkId.equals(artwork.getId()))
         .findFirst()
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    "No artwork in this collection with ID: " + artworkId));
+        .orElseThrow(() ->
+            new IllegalArgumentException("No artwork in this collection with ID: " + artworkId));
   }
 
   public int indexOf(Artwork t) {

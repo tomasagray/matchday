@@ -96,15 +96,13 @@ public class VideoStreamingService {
   public Optional<VideoPlaylist> beginStreamingVideo(
       @NotNull Event event, @NotNull UUID fileSrcId) {
     return getOrCreateVideoStreamPlaylist(event, fileSrcId)
-        .map(
-            playlist -> {
-              Collection<VideoStreamLocator> streamJobs = getStreamJobs(playlist);
-              videoStreamManager.queueStreamJobs(streamJobs);
-              return Optional.of(playlist);
-            })
-        .orElseThrow(
-            () ->
-                new IllegalStateException("Could not start stream for file source: " + fileSrcId));
+        .map(playlist -> {
+          Collection<VideoStreamLocator> streamJobs = getStreamJobs(playlist);
+          videoStreamManager.queueStreamJobs(streamJobs);
+          return Optional.of(playlist);
+        })
+        .orElseThrow(() ->
+            new IllegalStateException("Could not start stream for file source: " + fileSrcId));
   }
 
   public Optional<VideoPlaylist> downloadVideoStream(
@@ -159,7 +157,6 @@ public class VideoStreamingService {
         : Optional.empty();
   }
 
-
   private @NotNull @Unmodifiable Collection<VideoStreamLocator> getStreamJobs(
       @NotNull VideoPlaylist videoPlaylist) {
     final UUID fileSrcId = videoPlaylist.getFileSrcId();
@@ -168,9 +165,8 @@ public class VideoStreamingService {
     VideoStreamLocatorPlaylist locatorPlaylist =
         videoStreamManager
             .getLocalStreamFor(fileSrcId)
-            .orElseThrow(
-                () ->
-                    new IllegalArgumentException("No Video Stream for file source: " + fileSrcId));
+            .orElseThrow(() ->
+                new IllegalArgumentException("No Video Stream for file source: " + fileSrcId));
 
     return locatorPlaylist.getStreamLocators().stream()
         .filter(streamLocator -> requestedLocatorIds.contains(streamLocator.getStreamLocatorId()))
@@ -184,19 +180,17 @@ public class VideoStreamingService {
   }
 
   public @NotNull VideoPlaylist renderPlaylist(
-      @NotNull UUID eventId,
-      @NotNull VideoStreamLocatorPlaylist playlist) {
+      @NotNull UUID eventId, @NotNull VideoStreamLocatorPlaylist playlist) {
     final UUID fileSrcId = playlist.getFileSource().getFileSrcId();
     final VideoPlaylist videoPlaylist = new VideoPlaylist(eventId, fileSrcId);
 
     playlist
         .getStreamLocators()
-        .forEach(
-            locator -> {
-              final Long streamLocatorId = locator.getStreamLocatorId();
-              final PartIdentifier partId = locator.getVideoFile().getTitle();
-              videoPlaylist.addLocator(streamLocatorId, partId);
-            });
+        .forEach(locator -> {
+          final Long streamLocatorId = locator.getStreamLocatorId();
+          final PartIdentifier partId = locator.getVideoFile().getTitle();
+          videoPlaylist.addLocator(streamLocatorId, partId);
+        });
     return videoPlaylist;
   }
 
@@ -256,10 +250,9 @@ public class VideoStreamingService {
     return videoStreamManager
         .getLocalStreamFor(fileSrcId)
         .map(videoStreamManager::killAllStreamsFor)
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    "Cannot kill streams for non-existent VideoFileSource: " + fileSrcId));
+        .orElseThrow(() ->
+            new IllegalArgumentException(
+                "Cannot kill streams for non-existent VideoFileSource: " + fileSrcId));
   }
 
   public void killStreamFor(@NotNull UUID videoFileId) {

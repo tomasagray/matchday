@@ -65,13 +65,12 @@ class CookiesServiceTest {
     final Set<HttpCookie> actualCookies = cookiesService.parseCookies(cookieFile);
     assertThat(actualCookies.size()).isEqualTo(expectedCookieCount);
 
-    actualCookies.forEach(
-        httpCookie -> {
-          logger.info("Testing cookie:\n{}", httpCookie);
-          assertThat(httpCookie).isNotNull();
-          assertThat(httpCookie.getName()).isNotNull().isNotEmpty();
-          assertThat(httpCookie.getValue()).isNotNull().isNotEmpty();
-          logger.info("Cookie passed inspection.");
-        });
+    actualCookies.forEach(httpCookie -> {
+      logger.info("Testing cookie:\n{}", httpCookie);
+      assertThat(httpCookie).isNotNull();
+      assertThat(httpCookie.getName()).isNotNull().isNotEmpty();
+      assertThat(httpCookie.getValue()).isNotNull().isNotEmpty();
+      logger.info("Cookie passed inspection.");
+    });
   }
 }

@@ -47,27 +47,26 @@ class FolderSpliterator<R, T> extends Spliterators.AbstractSpliterator<R> {
   @Override
   public boolean tryAdvance(Consumer<? super R> action) {
     synchronized (currentElement) {
-      return spliterator.tryAdvance(
-          t -> {
-            R r = ref.get();
-            final BiConsumer<T, R> accumulator = folder.accumulator();
-            final boolean lastElement = currentElement.incrementAndGet() >= this.streamSize;
-            final boolean accumulatorFull = folder.isAccumulatorFull().test(t, r);
-            if (!accumulatorFull) {
-              accumulator.accept(t, r);
-            } else {
-              // add accumulator to Stream
-              action.accept(r);
-              // reset accumulator
-              final R r2 = folder.identity().get();
-              accumulator.accept(t, r2);
-              ref.setRelease(r2);
-            }
-            // ensure last element pushed through
-            if (lastElement) {
-              action.accept(ref.get());
-            }
-          });
+      return spliterator.tryAdvance(t -> {
+        R r = ref.get();
+        final BiConsumer<T, R> accumulator = folder.accumulator();
+        final boolean lastElement = currentElement.incrementAndGet() >= this.streamSize;
+        final boolean accumulatorFull = folder.isAccumulatorFull().test(t, r);
+        if (!accumulatorFull) {
+          accumulator.accept(t, r);
+        } else {
+          // add accumulator to Stream
+          action.accept(r);
+          // reset accumulator
+          final R r2 = folder.identity().get();
+          accumulator.accept(t, r2);
+          ref.setRelease(r2);
+        }
+        // ensure last element pushed through
+        if (lastElement) {
+          action.accept(ref.get());
+        }
+      });
     }
   }
 }

@@ -41,14 +41,13 @@ public class SnapshotService {
 
     final EntityService<T, ?> service = registry.getServiceFor(clazz);
     final Stream<T> data = snapshot.getData();
-    data.forEach(
-        datum -> {
-          try {
-            // send to appropriate service
-            service.save(datum);
-          } catch (Throwable e) {
-            logger.info("Did not save Entity of type: [{}]: {}", clazz.getName(), e.getMessage());
-          }
-        });
+    data.forEach(datum -> {
+      try {
+        // send to appropriate service
+        service.save(datum);
+      } catch (Throwable e) {
+        logger.info("Did not save Entity of type: [{}]: {}", clazz.getName(), e.getMessage());
+      }
+    });
   }
 }

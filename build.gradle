@@ -1,9 +1,11 @@
 plugins {
-    id 'org.springframework.boot' version '2.7.6'
-    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+    id 'org.springframework.boot' version '4.2.0'
+    id 'io.spring.dependency-management' version '1.1.7'
     id 'application'
     id "io.freefair.aspectj.post-compile-weaving" version "6.6-rc1"
 }
+
+def jupiterVersion = "6.1.3"
 
 java {
     toolchain {
@@ -28,64 +30,68 @@ configurations {
     }
 }
 
+
 dependencies {
     // Local libraries
-    implementation files('./lib/ffmpeg-wrapper-0.0.2.jar')
+    implementation files("./lib/ffmpeg-wrapper-0.0.2.jar")
 
     // Utilities
-    implementation 'commons-net:commons-net:3.10.0'
+    implementation "commons-net:commons-net:3.10.0"
 
     // Spring Boot
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-security'
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'org.springframework.boot:spring-boot-starter-json'
-    implementation 'org.springframework.boot:spring-boot-starter-webflux'
-    implementation 'org.springframework.boot:spring-boot-starter-websocket'
-    implementation 'org.springframework.boot:spring-boot-starter-hateoas'
-    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
-    implementation 'org.springframework.boot:spring-boot-starter-actuator'
-    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+    implementation "org.springframework.boot:spring-boot-starter-data-jpa"
+    implementation "org.springframework.boot:spring-boot-starter-security"
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "org.springframework.boot:spring-boot-starter-json"
+    implementation "org.springframework.boot:spring-boot-starter-webflux"
+    implementation "org.springframework.boot:spring-boot-starter-websocket"
+    implementation "org.springframework.boot:spring-boot-starter-hateoas"
+    implementation "org.springframework.boot:spring-boot-starter-thymeleaf"
+    implementation "org.springframework.boot:spring-boot-starter-actuator"
+    annotationProcessor "org.springframework.boot:spring-boot-configuration-processor"
 
     // AOP
-    implementation 'org.springframework:spring-aspects'
-    implementation 'org.aspectj:aspectjrt:1.9.24'
-    implementation 'org.aspectj:aspectjweaver:1.9.24'
+    implementation "org.springframework:spring-aspects"
+    implementation "org.aspectj:aspectjrt:1.9.24"
 
     // Database
-    implementation 'mysql:mysql-connector-java'
-    implementation 'org.flywaydb:flyway-mysql:9.12.0'
-    implementation 'org.flywaydb:flyway-core:9.12.0'
-    implementation 'com.h2database:h2'
+    implementation "org.springframework.boot:spring-boot-starter-flyway"
+    implementation "org.flywaydb:flyway-mysql"
+    implementation "com.mysql:mysql-connector-j:26.10.0"
+    implementation "org.flywaydb:flyway-mysql:13.12.2"
+    implementation "org.flywaydb:flyway-core:13.12.2"
+    implementation "com.h2database:h2:2.5.252"
 
     // Annotations
-    implementation 'org.jetbrains:annotations:23.0.0'
+    implementation "org.jetbrains:annotations:23.0.0"
     annotationProcessor "org.springframework.boot:spring-boot-configuration-processor"
 
     // Lombok
-    compileOnly 'org.projectlombok:lombok:1.18.28'
-    testCompileOnly 'org.projectlombok:lombok:1.18.28'
-    annotationProcessor 'org.projectlombok:lombok:1.18.28'
+    compileOnly "org.projectlombok:lombok:1.18.28"
+    testCompileOnly "org.projectlombok:lombok:1.18.28"
+    annotationProcessor "org.projectlombok:lombok:1.18.28"
 
     // Parsing
-    implementation 'com.google.code.gson:gson'
-    implementation 'org.jsoup:jsoup:1.15.3'
-    implementation 'org.brotli:dec:0.1.2'
-    implementation 'javax.activation:activation:1.1.1'
+    implementation "com.google.code.gson:gson:2.15.0"
+    implementation 'org.jsoup:jsoup:1.23.2'
+    implementation "org.brotli:dec:0.1.2"
+    implementation "javax.activation:activation:1.1.1"
+    implementation "jakarta.xml.bind:jakarta.xml.bind-api:4.0.5"
+    runtimeOnly "org.glassfish.jaxb:jaxb-runtime:4.0.9"
 
     // Development
-    implementation 'com.google.code.findbugs:jsr305:3.0.2'
+    implementation "com.google.code.findbugs:jsr305:3.0.2"
     // Remove to eliminate reflective access warning, per: https://stackoverflow.com/a/61007739/4871490
-    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    developmentOnly "org.springframework.boot:spring-boot-devtools"
 
     // Testing
-    testImplementation('org.springframework.boot:spring-boot-starter-test') {
-        exclude group: 'org.junit.vintage', module: 'unit-vintage-engine'
+    testImplementation("org.springframework.boot:spring-boot-starter-test") {
+        exclude group: "org.junit.vintage", module: "unit-vintage-engine"
     }
-    testImplementation 'org.springframework.security:spring-security-test'
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testImplementation 'org.junit.jupiter:junit-jupiter-params'
-    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testImplementation "org.springframework.security:spring-security-test"
+    testImplementation "org.junit.jupiter:junit-jupiter:${jupiterVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter-params:${jupiterVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${jupiterVersion}"
 }
 
 springBoot {

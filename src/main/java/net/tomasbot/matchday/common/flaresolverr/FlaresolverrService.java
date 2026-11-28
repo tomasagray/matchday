@@ -72,6 +72,14 @@ public class FlaresolverrService {
     return new FlaresolverrSolution(url, status, responseData, cookies);
   }
 
+  @Contract("null -> fail")
+  private static void validateResponse(FlaresolverrResponse response) {
+    if (response == null) throw new FlaresolverrException("Response was null");
+    FlaresolverrResponse.Solution solution = response.getSolution();
+    if (solution == null)
+      throw new FlaresolverrException("Could not solve challenge: null solution");
+  }
+
   private @NotNull FlaresolverrRequestData getFlaresolverrRequest(@NotNull URL url) {
     Long timeout = settingsService.getSetting(FLARESOLVERR_TIMEOUT, Long.class);
     return new FlaresolverrRequestData(url, timeout);
@@ -100,27 +108,19 @@ public class FlaresolverrService {
     return solutionFrom(response);
   }
 
-  @Contract("null -> fail")
-  private static void validateResponse(FlaresolverrResponse response) {
-    if (response == null) throw new FlaresolverrException("Response was null");
-    FlaresolverrResponse.Solution solution = response.getSolution();
-    if (solution == null)
-      throw new FlaresolverrException("Could not solve challenge: null solution");
-  }
-
   @Configuration
   public static class WebClientConfig {
 
     private static final int MEM_SIZE = 16 * 1024 * 1024;
 
     @Bean
-    public WebClient flareWebClient(WebClient.Builder builder) {
+    public WebClient flareWebClient() {
       ExchangeStrategies strategies =
           ExchangeStrategies.builder()
               .codecs(codecs -> codecs.defaultCodecs().maxInMemorySize(MEM_SIZE))
               .build();
 
-      return builder
+      return WebClient.builder()
           .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
           .exchangeStrategies(strategies)
           .build();

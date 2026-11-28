@@ -323,13 +323,12 @@ class VideoStreamingServiceTest {
     streamingService.deleteAllVideoData(deletablePlaylist);
 
     // then
-    streamLocators.forEach(
-        streamLocator -> {
-          final Path playlistPath = streamLocator.getPlaylistPath();
-          final boolean exists = playlistPath.toFile().exists();
-          logger.info("Path: {} exists? {}", playlistPath, exists);
-          assertThat(exists).isFalse();
-        });
+    streamLocators.forEach(streamLocator -> {
+      final Path playlistPath = streamLocator.getPlaylistPath();
+      final boolean exists = playlistPath.toFile().exists();
+      logger.info("Path: {} exists? {}", playlistPath, exists);
+      assertThat(exists).isFalse();
+    });
   }
 
   @Test

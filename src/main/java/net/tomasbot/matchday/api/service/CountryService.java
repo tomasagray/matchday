@@ -27,7 +27,6 @@ import java.util.Optional;
 import net.tomasbot.matchday.common.ResourceFileReader;
 import net.tomasbot.matchday.db.CountryRepository;
 import net.tomasbot.matchday.model.Country;
-import org.hibernate.Hibernate;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,15 +42,11 @@ public class CountryService {
   }
 
   public List<Country> getAllCountries() {
-    final List<Country> all = countryRepository.findAll();
-    all.forEach(country -> Hibernate.initialize(country.getLocales()));
-    return all;
+    return countryRepository.findAll();
   }
 
   public Optional<Country> getCountry(@NotNull String name) {
-    final Optional<Country> optional = countryRepository.findById(name);
-    optional.ifPresent(country -> Hibernate.initialize(country.getLocales()));
-    return optional;
+    return countryRepository.findById(name);
   }
 
   public List<Country> saveAll(Collection<Country> countries) {

@@ -119,11 +119,10 @@ public class DataSourceResource extends RepresentationModel<DataSourceResource> 
       StreamSupport.stream(entities.spliterator(), false)
           .map(DataSource::getPluginId)
           .findAny()
-          .ifPresent(
-              pluginId ->
-                  resources.add(
-                      linkTo(methodOn(DataSourceController.class).getDataSourcesForPlugin(pluginId))
-                          .withSelfRel()));
+          .ifPresent(pluginId ->
+              resources.add(
+                  linkTo(methodOn(DataSourceController.class).getDataSourcesForPlugin(pluginId))
+                      .withSelfRel()));
       return resources;
     }
   }

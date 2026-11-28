@@ -1,13 +1,12 @@
 package net.tomasbot.matchday.model;
 
-import java.nio.file.Path;
+import jakarta.persistence.*;
 import java.util.List;
 import java.util.UUID;
-import javax.persistence.*;
 import lombok.*;
-import net.tomasbot.matchday.db.converter.PathConverter;
-import org.hibernate.annotations.GenericGenerator;
-import org.hibernate.annotations.Type;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
 import org.jetbrains.annotations.NotNull;
 
 @Getter
@@ -20,14 +19,11 @@ import org.jetbrains.annotations.NotNull;
 public class ArtworkSanityReport {
 
   @Id
-  @GeneratedValue(generator = "uuid2")
-  @GenericGenerator(name = "uuid2", strategy = "uuid2")
-  @Type(type = "uuid-char")
+  @UuidGenerator
+  @JdbcTypeCode(SqlTypes.VARCHAR)
   private UUID id;
 
-  @ElementCollection
-  @ToString.Exclude
-  private List<String> danglingFiles;
+  @ElementCollection @ToString.Exclude private List<String> danglingFiles;
 
   @OneToMany(cascade = CascadeType.ALL)
   @ToString.Exclude
@@ -43,9 +39,8 @@ public class ArtworkSanityReport {
   public static class DanglingArtwork {
 
     @Id
-    @GeneratedValue(generator = "uuid2")
-    @GenericGenerator(name = "uuid2", strategy = "uuid2")
-    @Type(type = "uuid-char")
+    @UuidGenerator
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID id;
 
     private Long artworkId;

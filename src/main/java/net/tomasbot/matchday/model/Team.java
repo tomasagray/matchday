@@ -23,14 +23,15 @@
  */
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.*;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
-import javax.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.GenericGenerator;
-import org.hibernate.annotations.Type;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -47,9 +48,8 @@ public class Team {
   private final ProperName name;
 
   @Id
-  @GeneratedValue(generator = "uuid2")
-  @GenericGenerator(name = "uuid2", strategy = "uuid2")
-  @Type(type = "uuid-char")
+  @UuidGenerator
+  @JdbcTypeCode(SqlTypes.VARCHAR)
   private UUID id;
 
   @ManyToOne private Country country;

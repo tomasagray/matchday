@@ -19,11 +19,18 @@
 
 package net.tomasbot.matchday.model;
 
+import static java.lang.annotation.ElementType.FIELD;
+import static java.lang.annotation.ElementType.METHOD;
+import static java.lang.annotation.RetentionPolicy.RUNTIME;
+
+import jakarta.persistence.*;
+import java.lang.annotation.Retention;
+import java.lang.annotation.Target;
 import java.util.Objects;
-import javax.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.GenericGenerator;
+import net.tomasbot.matchday.db.SynonymIdGenerator;
+import org.hibernate.annotations.IdGeneratorType;
 import org.jetbrains.annotations.NotNull;
 
 @Getter
@@ -32,13 +39,7 @@ import org.jetbrains.annotations.NotNull;
 public class Synonym {
 
   private final String name;
-
-  @EmbeddedId
-  @GenericGenerator(
-      name = "synonym_id_gen",
-      strategy = "net.tomasbot.matchday.db.SynonymIdGenerator")
-  @GeneratedValue(generator = "synonym_id_gen")
-  private Md5Id id;
+  @EmbeddedId @SynonymId private Md5Id id;
 
   public Synonym() {
     this.id = null;
@@ -66,4 +67,9 @@ public class Synonym {
   public String toString() {
     return String.format("Synonym{id=%s, name='%s'}", id, name);
   }
+
+  @IdGeneratorType(SynonymIdGenerator.class)
+  @Retention(RUNTIME)
+  @Target({FIELD, METHOD})
+  public @interface SynonymId {}
 }

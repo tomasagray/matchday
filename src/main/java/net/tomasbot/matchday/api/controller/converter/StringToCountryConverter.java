@@ -19,17 +19,20 @@
 
 package net.tomasbot.matchday.api.controller.converter;
 
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.type.TypeFactory;
-import com.fasterxml.jackson.databind.util.Converter;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 import net.tomasbot.matchday.model.Country;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.type.TypeFactory;
+import tools.jackson.databind.util.Converter;
 
 @Component
 public class StringToCountryConverter implements Converter<String, Country> {
@@ -37,21 +40,32 @@ public class StringToCountryConverter implements Converter<String, Country> {
   @Value("${artwork.flag-uri-format}")
   private String FLAG_URI_FORMATTER;
 
-  @Override
-  public Country convert(@NotNull String name) {
-    final List<Locale> locales =
+  private @NonNull Country doConversion(String name) {
+    List<Locale> locales =
         Arrays.stream(Locale.getAvailableLocales())
             .filter(locale -> locale.getDisplayCountry().equals(name))
             .filter(locale -> locale.toString().matches("[a-z]{2}_[A-Z]{2}"))
             .collect(Collectors.toList());
+
     if (!locales.isEmpty()) {
-      final Locale primaryLocale = locales.get(0);
-      final String countryCode = primaryLocale.getCountry();
-      final String flagPath = String.format(FLAG_URI_FORMATTER, countryCode);
+      Locale primaryLocale = locales.get(0);
+      String countryCode = primaryLocale.getCountry();
+      String flagPath = String.format(FLAG_URI_FORMATTER, countryCode);
+
       return new Country(name, locales, flagPath);
     } else {
       throw new IllegalArgumentException("No country matching: " + name);
     }
+  }
+
+  @Override
+  public Country convert(DeserializationContext ctxt, String value) {
+    return doConversion(value);
+  }
+
+  @Override
+  public Country convert(SerializationContext ctxt, String value) {
+    return doConversion(value);
   }
 
   @Override

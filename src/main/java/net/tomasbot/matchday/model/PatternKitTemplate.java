@@ -19,18 +19,17 @@
 
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
-import javax.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.LazyCollection;
-import org.hibernate.annotations.LazyCollectionOption;
-import org.hibernate.annotations.Type;
+import org.hibernate.annotations.*;
 import org.jetbrains.annotations.NotNull;
 
 @Getter
@@ -38,7 +37,6 @@ import org.jetbrains.annotations.NotNull;
 @Entity
 public class PatternKitTemplate {
 
-  @Type(type = "java.lang.Class")
   private final Class<?> type;
 
   private final String name;
@@ -46,8 +44,8 @@ public class PatternKitTemplate {
   @ElementCollection(fetch = FetchType.EAGER)
   private final List<Field> fields = new ArrayList<>();
 
-  @OneToMany(cascade = CascadeType.ALL)
-  @LazyCollection(LazyCollectionOption.FALSE)
+  @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+  @Fetch(FetchMode.SUBSELECT)
   private final List<PatternKitTemplate> relatedTemplates = new ArrayList<>();
 
   @Id

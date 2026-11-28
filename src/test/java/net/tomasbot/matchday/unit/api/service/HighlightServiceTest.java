@@ -23,6 +23,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import java.util.Optional;
+import net.tomasbot.matchday.TestDataCreator;
+import net.tomasbot.matchday.api.service.HighlightService;
+import net.tomasbot.matchday.model.Highlight;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -32,9 +35,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import net.tomasbot.matchday.TestDataCreator;
-import net.tomasbot.matchday.api.service.HighlightService;
-import net.tomasbot.matchday.model.Highlight;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -72,12 +72,11 @@ class HighlightServiceTest {
         highlightService.fetchById(testHighlight.getEventId());
     assertThat(highlightOptional).isPresent();
 
-    highlightOptional.ifPresent(
-        highlight -> {
-          logger.info("Retrieved Highlight Show: {}", highlight);
-          final boolean equals = highlight.equals(testHighlight);
-          assertThat(equals).isTrue();
-          assertThat(highlight).isEqualTo(testHighlight);
-        });
+    highlightOptional.ifPresent(highlight -> {
+      logger.info("Retrieved Highlight Show: {}", highlight);
+      final boolean equals = highlight.equals(testHighlight);
+      assertThat(equals).isTrue();
+      assertThat(highlight).isEqualTo(testHighlight);
+    });
   }
 }

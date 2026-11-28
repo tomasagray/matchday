@@ -19,8 +19,8 @@
 
 package net.tomasbot.matchday.db.converter;
 
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 import org.springframework.scheduling.support.CronTrigger;
 
 @Converter

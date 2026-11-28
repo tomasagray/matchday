@@ -19,8 +19,8 @@
 
 package net.tomasbot.matchday.plugin.datasource.parsing.type;
 
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.model.video.Resolution;
+import org.springframework.stereotype.Component;
 
 @Component
 public class ResolutionHandler extends TypeHandler<Resolution> {

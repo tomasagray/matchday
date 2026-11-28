@@ -58,15 +58,14 @@ public class ConditionalStatementResourcePopulator extends ResourceDatabasePopul
       final String cleanedResource =
           reader
               .lines()
-              .map(
-                  line -> {
-                    final Matcher matcher = conditionalPatten.matcher(line);
-                    String cleaned = line;
-                    while (matcher.find() && isLesserVersion(matcher.group(1))) {
-                      cleaned = cleaned.replace(matcher.group(), matcher.group(2));
-                    }
-                    return cleaned;
-                  })
+              .map(line -> {
+                final Matcher matcher = conditionalPatten.matcher(line);
+                String cleaned = line;
+                while (matcher.find() && isLesserVersion(matcher.group(1))) {
+                  cleaned = cleaned.replace(matcher.group(), matcher.group(2));
+                }
+                return cleaned;
+              })
               .collect(Collectors.joining("\n"));
       byte[] bytes = cleanedResource.getBytes(StandardCharsets.UTF_8);
       return new ByteArrayResource(bytes);

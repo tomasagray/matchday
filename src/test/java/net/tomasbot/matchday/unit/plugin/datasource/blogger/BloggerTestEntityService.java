@@ -3,9 +3,9 @@ package net.tomasbot.matchday.unit.plugin.datasource.blogger;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import net.tomasbot.matchday.api.service.EntityService;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
-import net.tomasbot.matchday.api.service.EntityService;
 
 @Service
 public class BloggerTestEntityService implements EntityService<BloggerTestEntity, Long> {

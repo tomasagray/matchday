@@ -1,54 +1,55 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-  <xs:element name="template">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element name="layer" minOccurs="0" maxOccurs="unbounded">
-          <xs:complexType>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+           id="NewDataSet"
+           xmlns="">
+    <xs:element name="template">
+        <xs:complexType>
             <xs:sequence>
-              <xs:element name="shape" minOccurs="0" maxOccurs="unbounded">
-                <xs:complexType>
-                  <xs:sequence>
-                    <xs:element name="coords" minOccurs="0" maxOccurs="unbounded">
-                      <xs:complexType>
-                        <xs:attribute name="x" type="xs:string"/>
-                        <xs:attribute name="y" type="xs:string"/>
-                      </xs:complexType>
-                    </xs:element>
-                  </xs:sequence>
-                  <xs:attribute name="color" type="xs:string"/>
-                </xs:complexType>
-              </xs:element>
-              <xs:element name="image" minOccurs="0" maxOccurs="unbounded">
-                <xs:complexType>
-                  <xs:sequence>
-                    <xs:element name="origin" minOccurs="0" maxOccurs="unbounded">
-                      <xs:complexType>
-                        <xs:attribute name="x" type="xs:string"/>
-                        <xs:attribute name="y" type="xs:string"/>
-                      </xs:complexType>
-                    </xs:element>
-                  </xs:sequence>
-                  <xs:attribute name="height" type="xs:string"/>
-                  <xs:attribute name="src" type="xs:string"/>
-                  <xs:attribute name="width" type="xs:string"/>
-                </xs:complexType>
-              </xs:element>
+                <xs:element name="layer" minOccurs="0" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="shape" minOccurs="0" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="coords" minOccurs="0" maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:attribute name="x" type="xs:string"/>
+                                                <xs:attribute name="y" type="xs:string"/>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                    <xs:attribute name="color" type="xs:string"/>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="image" minOccurs="0" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="origin" minOccurs="0" maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:attribute name="x" type="xs:string"/>
+                                                <xs:attribute name="y" type="xs:string"/>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                    <xs:attribute name="height" type="xs:string"/>
+                                    <xs:attribute name="src" type="xs:string"/>
+                                    <xs:attribute name="width" type="xs:string"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="name" type="xs:string"/>
+                    </xs:complexType>
+                </xs:element>
             </xs:sequence>
-            <xs:attribute name="name" type="xs:string"/>
-          </xs:complexType>
-        </xs:element>
-      </xs:sequence>
-      <xs:attribute name="height" type="xs:string"/>
-      <xs:attribute name="width" type="xs:string"/>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
-    <xs:complexType>
-      <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element ref="template"/>
-      </xs:choice>
-    </xs:complexType>
-  </xs:element>
+            <xs:attribute name="height" type="xs:string"/>
+            <xs:attribute name="width" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+        <xs:complexType>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element ref="template"/>
+            </xs:choice>
+        </xs:complexType>
+    </xs:element>
 </xs:schema>

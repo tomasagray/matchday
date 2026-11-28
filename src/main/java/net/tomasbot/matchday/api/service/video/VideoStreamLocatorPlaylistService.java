@@ -82,12 +82,11 @@ public class VideoStreamLocatorPlaylistService {
     final VideoStreamLocatorPlaylist streamPlaylist =
         new VideoStreamLocatorPlaylist(fileSource, storageLocation);
 
-    playlistFiles.forEachVideoFile(
-        (title, videoFile) -> {
-          final VideoStreamLocator streamLocator =
-              locatorService.createStreamLocator(storageLocation, videoFile);
-          streamPlaylist.addStreamLocator(streamLocator);
-        });
+    playlistFiles.forEachVideoFile((title, videoFile) -> {
+      final VideoStreamLocator streamLocator =
+          locatorService.createStreamLocator(storageLocation, videoFile);
+      streamPlaylist.addStreamLocator(streamLocator);
+    });
     return playlistRepo.saveAndFlush(streamPlaylist);
   }
 

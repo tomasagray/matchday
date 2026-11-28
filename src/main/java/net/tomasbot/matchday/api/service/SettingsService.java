@@ -21,7 +21,6 @@ package net.tomasbot.matchday.api.service;
 
 import static net.tomasbot.matchday.config.settings.plugin.FFmpegAdditionalArgs.FFMPEG_ADDITIONAL_ARGS;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import java.io.*;
 import java.lang.reflect.Type;
 import java.nio.file.Path;
@@ -41,6 +40,7 @@ import org.springframework.context.ApplicationEvent;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import tools.jackson.core.type.TypeReference;
 
 @Service
 public class SettingsService {

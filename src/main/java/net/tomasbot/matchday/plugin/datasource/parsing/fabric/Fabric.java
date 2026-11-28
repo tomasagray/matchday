@@ -49,13 +49,11 @@ public class Fabric {
           @Override
           public boolean tryAdvance(Consumer<? super L> action) {
 
-            return leftSplit.tryAdvance(
-                left ->
-                    rightSplit.tryAdvance(
-                        right -> {
-                          combiner.accept(left, right);
-                          action.accept(left);
-                        }));
+            return leftSplit.tryAdvance(left ->
+                rightSplit.tryAdvance(right -> {
+                  combiner.accept(left, right);
+                  action.accept(left);
+                }));
           }
         },
         leftStream.isParallel() || rightStream.isParallel());
@@ -74,13 +72,11 @@ public class Fabric {
           @Override
           public boolean tryAdvance(Consumer<? super A> action) {
 
-            return leftSplit.tryAdvance(
-                left ->
-                    rightSplit.tryAdvance(
-                        right -> {
-                          final A a = combiner.apply(left, right);
-                          action.accept(a);
-                        }));
+            return leftSplit.tryAdvance(left ->
+                rightSplit.tryAdvance(right -> {
+                  final A a = combiner.apply(left, right);
+                  action.accept(a);
+                }));
           }
         },
         leftStream.isParallel() || rightStream.isParallel());

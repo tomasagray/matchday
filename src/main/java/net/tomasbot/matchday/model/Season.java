@@ -19,6 +19,7 @@
 
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.Embeddable;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -26,7 +27,6 @@ import java.time.Month;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Objects;
-import javax.persistence.Embeddable;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -58,7 +58,7 @@ public final class Season implements Serializable {
 
   /** Default constructor; defaults to the current year, Aug 1 to May 31 of next year. */
   public Season() {
-    this.startDate = LocalDate.from(START_DATE).withYear(LocalDate.now().getYear());
+    this.startDate = START_DATE.withYear(LocalDate.now().getYear());
     this.endDate = this.startDate.plusYears(1);
   }
 
@@ -81,8 +81,8 @@ public final class Season implements Serializable {
       throw new DateTimeParseException(msg, data, 0);
     }
 
-    this.startDate = LocalDate.from(START_DATE).withYear(startYear);
-    this.endDate = LocalDate.from(END_DATE).withYear(endYear);
+    this.startDate = START_DATE.withYear(startYear);
+    this.endDate = END_DATE.withYear(endYear);
   }
 
   @NotNull

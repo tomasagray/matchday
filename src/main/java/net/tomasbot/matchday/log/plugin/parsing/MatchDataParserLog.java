@@ -31,10 +31,8 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.jetbrains.annotations.NotNull;
-import org.springframework.stereotype.Component;
 
 @Aspect
-@Component
 public class MatchDataParserLog {
 
   static final Logger logger = LogManager.getLogger(MatchDataParserLog.class);

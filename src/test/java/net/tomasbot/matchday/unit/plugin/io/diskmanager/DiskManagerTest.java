@@ -28,6 +28,8 @@ import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import net.tomasbot.matchday.model.FileSize;
+import net.tomasbot.matchday.plugin.io.diskmanager.DiskManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -39,8 +41,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import net.tomasbot.matchday.model.FileSize;
-import net.tomasbot.matchday.plugin.io.diskmanager.DiskManager;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest

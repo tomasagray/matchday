@@ -60,7 +60,7 @@ public class CompetitionResource extends RepresentationModel<CompetitionResource
 
   @Component
   public static class CompetitionModeller extends EntityModeller<Competition, CompetitionResource> {
-    
+
     private final ArtworkCollectionModeller artworkModeller;
 
     public CompetitionModeller(ArtworkCollectionModeller artworkModeller) {

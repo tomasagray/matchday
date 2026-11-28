@@ -24,6 +24,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.time.LocalDate;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
+import net.tomasbot.matchday.db.EventRepository;
+import net.tomasbot.matchday.model.Competition;
+import net.tomasbot.matchday.model.Event;
+import net.tomasbot.matchday.model.Fixture;
+import net.tomasbot.matchday.model.Match;
+import net.tomasbot.matchday.model.Season;
+import net.tomasbot.matchday.model.Team;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.DisplayName;
@@ -33,13 +40,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Example;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import net.tomasbot.matchday.db.EventRepository;
-import net.tomasbot.matchday.model.Competition;
-import net.tomasbot.matchday.model.Event;
-import net.tomasbot.matchday.model.Fixture;
-import net.tomasbot.matchday.model.Match;
-import net.tomasbot.matchday.model.Season;
-import net.tomasbot.matchday.model.Team;
 
 @SpringBootTest
 @ExtendWith(SpringExtension.class)

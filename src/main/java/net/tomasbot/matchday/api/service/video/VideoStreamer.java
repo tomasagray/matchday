@@ -79,7 +79,7 @@ public class VideoStreamer {
               .build();
       FFmpegStreamTask streamTask = ffmpegPlugin.streamUri(transcodeRequest);
       streamTask.run();
-      
+
       return CompletableFuture.completedFuture(locatorId);
     } catch (Throwable e) {
       setLocatorErrorState(streamLocator, e);

@@ -2,13 +2,13 @@ package net.tomasbot.matchday.model.validation;
 
 import java.util.*;
 import java.util.stream.Collectors;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.api.service.SynonymService;
 import net.tomasbot.matchday.model.Md5Id;
 import net.tomasbot.matchday.model.ProperName;
 import net.tomasbot.matchday.model.Synonym;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.springframework.stereotype.Component;
 
 @Component
 public class ProperNameValidator implements EntityValidator<ProperName> {
@@ -61,27 +61,24 @@ public class ProperNameValidator implements EntityValidator<ProperName> {
     }
     final Set<Synonym> synonyms = name.getSynonyms();
     final List<Md5Id> synonymIds = getSynonymIds(synonyms);
-    synonyms.forEach(
-        synonym -> {
-          validateSynonym(synonym, synonymIds);
-          validateSynonymIsNotProperName(synonym);
-        });
+    synonyms.forEach(synonym -> {
+      validateSynonym(synonym, synonymIds);
+      validateSynonymIsNotProperName(synonym);
+    });
   }
 
   private void validateProperNameAssociation(@NotNull ProperName properName) {
     final String name = properName.getName();
     synonymService
         .fetchProperName(name)
-        .ifPresent(
-            existing -> {
-              boolean sameId = existing.getId().equals(properName.getId());
-              if (!sameId) {
-                final String msg =
-                    String.format(
-                        "The name \"%s\" is already associated with another entity", name);
-                throw new IllegalArgumentException(msg);
-              }
-            });
+        .ifPresent(existing -> {
+          boolean sameId = existing.getId().equals(properName.getId());
+          if (!sameId) {
+            final String msg =
+                String.format("The name \"%s\" is already associated with another entity", name);
+            throw new IllegalArgumentException(msg);
+          }
+        });
   }
 
   @NotNull

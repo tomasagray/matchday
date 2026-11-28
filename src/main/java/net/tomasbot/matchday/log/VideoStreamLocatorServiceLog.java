@@ -75,7 +75,7 @@ public class VideoStreamLocatorServiceLog {
     logger.info("Creating VideoStreamLocator at: {} for VideoFile: {}", storageLocation, videoFile);
     Object result = jp.proceed();
     logger.info("Created VideoStreamLocator: {}", result);
-    
+
     return result;
   }
 

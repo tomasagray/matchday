@@ -1,11 +1,11 @@
 package net.tomasbot.matchday.model.validation;
 
 import java.util.UUID;
+import net.tomasbot.matchday.model.Competition;
+import net.tomasbot.matchday.model.ProperName;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.springframework.stereotype.Component;
-import net.tomasbot.matchday.model.Competition;
-import net.tomasbot.matchday.model.ProperName;
 
 @Component
 public class CompetitionValidator implements EntityValidator<Competition> {

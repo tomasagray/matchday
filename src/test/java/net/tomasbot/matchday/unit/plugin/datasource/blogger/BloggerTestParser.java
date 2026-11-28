@@ -2,15 +2,15 @@ package net.tomasbot.matchday.unit.plugin.datasource.blogger;
 
 import java.util.List;
 import java.util.stream.Stream;
-import org.jetbrains.annotations.NotNull;
-import org.jsoup.Jsoup;
-import org.jsoup.nodes.Document;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.model.DataSource;
 import net.tomasbot.matchday.model.PatternKit;
 import net.tomasbot.matchday.model.PlaintextDataSource;
 import net.tomasbot.matchday.plugin.datasource.parsing.DataSourceParser;
 import net.tomasbot.matchday.plugin.datasource.parsing.TextParser;
+import org.jetbrains.annotations.NotNull;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.springframework.stereotype.Component;
 
 @Component
 public final class BloggerTestParser implements DataSourceParser<BloggerTestEntity, String> {

@@ -31,18 +31,6 @@ public class MySqlDumpWrapper {
     this.settingsService = settingsService;
   }
 
-  public String getVersion() throws IOException {
-    List<String> commands = List.of("mysqldump", "--version");
-    Process process = new ProcessBuilder().command(commands).start();
-
-    try (InputStreamReader in = new InputStreamReader(process.getInputStream());
-        BufferedReader reader = new BufferedReader(in)) {
-      return reader.readLine();
-    } finally {
-      process.destroy();
-    }
-  }
-
   @Contract("_ -> new")
   private static @NotNull MysqlDump executeDump(@NotNull String cmd) throws IOException {
     final LinkedList<String> data = new LinkedList<>();
@@ -77,6 +65,18 @@ public class MySqlDumpWrapper {
         final String line = datum + "\n";
         fos.write(line.getBytes(StandardCharsets.UTF_8));
       }
+    }
+  }
+
+  public String getVersion() throws IOException {
+    List<String> commands = List.of("mysqldump", "--version");
+    Process process = new ProcessBuilder().command(commands).start();
+
+    try (InputStreamReader in = new InputStreamReader(process.getInputStream());
+        BufferedReader reader = new BufferedReader(in)) {
+      return reader.readLine();
+    } finally {
+      process.destroy();
     }
   }
 

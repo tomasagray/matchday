@@ -88,15 +88,14 @@ public class BackupService {
 
   private static void copy(Path source, Path destination) throws IOException {
     try (final Stream<Path> walker = Files.walk(source)) {
-      walker.forEach(
-          file -> {
-            try {
-              Path resolved = destination.resolve(source.relativize(file));
-              Files.copy(file, resolved, StandardCopyOption.REPLACE_EXISTING);
-            } catch (IOException e) {
-              throw new UncheckedIOException(e);
-            }
-          });
+      walker.forEach(file -> {
+        try {
+          Path resolved = destination.resolve(source.relativize(file));
+          Files.copy(file, resolved, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+          throw new UncheckedIOException(e);
+        }
+      });
     }
   }
 

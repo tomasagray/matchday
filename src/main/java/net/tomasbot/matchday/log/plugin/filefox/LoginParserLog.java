@@ -21,13 +21,13 @@ package net.tomasbot.matchday.log.plugin.filefox;
 
 import java.time.Duration;
 import java.time.Instant;
+import net.tomasbot.matchday.plugin.fileserver.filefox.LoginParser;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.jetbrains.annotations.NotNull;
-import net.tomasbot.matchday.plugin.fileserver.filefox.LoginParser;
 
 @Aspect
 public class LoginParserLog {

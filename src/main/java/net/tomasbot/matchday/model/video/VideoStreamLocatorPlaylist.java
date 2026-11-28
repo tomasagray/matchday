@@ -19,26 +19,19 @@
 
 package net.tomasbot.matchday.model.video;
 
+import jakarta.persistence.*;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
-import javax.persistence.CascadeType;
-import javax.persistence.Convert;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
-import javax.persistence.OneToOne;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import net.tomasbot.matchday.db.converter.PathConverter;
-import org.hibernate.annotations.LazyCollection;
-import org.hibernate.annotations.LazyCollectionOption;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 import org.jetbrains.annotations.NotNull;
 
 @Getter
@@ -49,8 +42,8 @@ public class VideoStreamLocatorPlaylist {
   @ManyToOne(cascade = {CascadeType.MERGE, CascadeType.REFRESH})
   private final VideoFileSource fileSource;
 
-  @OneToMany(cascade = CascadeType.ALL)
-  @LazyCollection(LazyCollectionOption.FALSE)
+  @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+  @Fetch(FetchMode.SUBSELECT)
   private final List<VideoStreamLocator> streamLocators = new ArrayList<>();
 
   @Convert(converter = PathConverter.class)

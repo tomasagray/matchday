@@ -20,21 +20,18 @@
 package net.tomasbot.matchday.log;
 
 import java.sql.Timestamp;
+import net.tomasbot.matchday.model.video.VideoFile;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.jetbrains.annotations.NotNull;
-import org.springframework.stereotype.Component;
-import net.tomasbot.matchday.api.service.video.VideoFileService;
-import net.tomasbot.matchday.model.video.VideoFile;
 
 @Aspect
-@Component
 public class VideoFileServiceLog {
 
-  private static final Logger logger = LogManager.getLogger(VideoFileService.class);
+  private static final Logger logger = LogManager.getLogger(VideoFileServiceLog.class);
 
   @Around(
       "execution(* net.tomasbot.matchday.api.service.video.VideoFileService.refreshVideoFile(..))")

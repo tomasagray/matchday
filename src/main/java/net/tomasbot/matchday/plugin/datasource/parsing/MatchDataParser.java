@@ -122,13 +122,12 @@ public class MatchDataParser implements DataSourceParser<Match, String> {
     final String query = String.format("a[href~=%s]", urlPattern);
     return document.select(query).stream()
         .map(link -> link.attr("href"))
-        .map(
-            link -> {
-              try {
-                return new URL(link);
-              } catch (MalformedURLException e) {
-                return null;
-              }
-            });
+        .map(link -> {
+          try {
+            return new URL(link);
+          } catch (MalformedURLException e) {
+            return null;
+          }
+        });
   }
 }

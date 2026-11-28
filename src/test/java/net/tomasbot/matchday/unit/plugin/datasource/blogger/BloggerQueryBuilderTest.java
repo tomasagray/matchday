@@ -19,12 +19,14 @@
 
 package net.tomasbot.matchday.unit.plugin.datasource.blogger;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static net.tomasbot.matchday.plugin.datasource.blogger.BloggerPlugin.SourceType.HTML;
 import static net.tomasbot.matchday.plugin.datasource.blogger.BloggerPlugin.SourceType.JSON;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 import java.time.LocalDate;
 import java.util.List;
+import net.tomasbot.matchday.model.SnapshotRequest;
+import net.tomasbot.matchday.plugin.datasource.blogger.QueryBuilderService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.BeforeAll;
@@ -34,8 +36,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import net.tomasbot.matchday.model.SnapshotRequest;
-import net.tomasbot.matchday.plugin.datasource.blogger.QueryBuilderService;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest

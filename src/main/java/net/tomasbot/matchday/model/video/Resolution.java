@@ -60,13 +60,11 @@ public enum Resolution {
   @Contract(pure = true)
   public static Resolution fromString(@NotNull String str) {
     return Arrays.stream(Resolution.values())
-        .filter(
-            resolution -> {
-              final boolean nameMatches = resolution.pattern.matcher(str).matches();
-              final boolean heightMatches =
-                  String.format("%sp", resolution.getHeight()).equals(str);
-              return nameMatches || heightMatches;
-            })
+        .filter(resolution -> {
+          final boolean nameMatches = resolution.pattern.matcher(str).matches();
+          final boolean heightMatches = String.format("%sp", resolution.getHeight()).equals(str);
+          return nameMatches || heightMatches;
+        })
         .findFirst()
         .orElse(null);
   }

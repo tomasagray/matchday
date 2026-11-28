@@ -25,6 +25,8 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import net.tomasbot.matchday.model.Artwork;
+import net.tomasbot.matchday.model.ArtworkCollection;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -33,8 +35,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import net.tomasbot.matchday.model.Artwork;
-import net.tomasbot.matchday.model.ArtworkCollection;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest

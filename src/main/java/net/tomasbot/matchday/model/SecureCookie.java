@@ -19,10 +19,9 @@
 
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.*;
 import java.time.Duration;
 import java.util.Objects;
-import javax.persistence.*;
-
 import lombok.*;
 import org.hibernate.Hibernate;
 import org.jetbrains.annotations.NotNull;

@@ -23,6 +23,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import net.tomasbot.matchday.api.service.SynonymService;
+import net.tomasbot.matchday.db.ProperNameRepository;
+import net.tomasbot.matchday.model.ProperName;
+import net.tomasbot.matchday.model.Synonym;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.DisplayName;
@@ -32,10 +36,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import net.tomasbot.matchday.api.service.SynonymService;
-import net.tomasbot.matchday.db.ProperNameRepository;
-import net.tomasbot.matchday.model.ProperName;
-import net.tomasbot.matchday.model.Synonym;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -82,16 +82,15 @@ class SynonymServiceTest {
 
     // then
     assertThat(synonyms.size()).isNotZero();
-    synonyms.forEach(
-        synonym -> {
-          logger.info("Fetching ProperName for: {}", synonym);
-          final ProperName properName = synonymService.fetchProperNameBySynonym(synonym);
-          logger.info("Found ProperName: {} for Synonym: {}", properName, synonym);
-          final List<String> matchingSynonyms =
-              properName.getSynonyms().stream().map(Synonym::getName).collect(Collectors.toList());
-          matchingSynonyms.add(synonym);
-          logger.info("All matching synonyms: {}", matchingSynonyms);
-          assertThat(matchingSynonyms).contains(synonym);
-        });
+    synonyms.forEach(synonym -> {
+      logger.info("Fetching ProperName for: {}", synonym);
+      final ProperName properName = synonymService.fetchProperNameBySynonym(synonym);
+      logger.info("Found ProperName: {} for Synonym: {}", properName, synonym);
+      final List<String> matchingSynonyms =
+          properName.getSynonyms().stream().map(Synonym::getName).collect(Collectors.toList());
+      matchingSynonyms.add(synonym);
+      logger.info("All matching synonyms: {}", matchingSynonyms);
+      assertThat(matchingSynonyms).contains(synonym);
+    });
   }
 }

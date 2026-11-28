@@ -19,6 +19,9 @@
 
 package net.tomasbot.matchday.plugin.artwork.creator;
 
+import jakarta.xml.bind.JAXBContext;
+import jakarta.xml.bind.JAXBException;
+import jakarta.xml.bind.Unmarshaller;
 import java.awt.*;
 import java.awt.geom.GeneralPath;
 import java.awt.image.BufferedImage;
@@ -28,9 +31,6 @@ import java.util.*;
 import java.util.List;
 import java.util.stream.Stream;
 import javax.imageio.ImageIO;
-import javax.xml.bind.JAXBContext;
-import javax.xml.bind.JAXBException;
-import javax.xml.bind.Unmarshaller;
 import javax.xml.validation.Schema;
 import javax.xml.validation.SchemaFactory;
 import net.tomasbot.matchday.common.ResourceFileReader;
@@ -44,6 +44,7 @@ import net.tomasbot.matchday.plugin.Plugin;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.xml.sax.SAXException;
@@ -63,7 +64,7 @@ public class ArtworkCreatorPlugin implements Plugin {
     this.jaxbContext = JAXBContext.newInstance(ArtworkTemplate.class);
   }
 
-  private static <T> Stream<T> reverseStream(@NotNull Stream<T> stream) {
+  private static <T> @NonNull Stream<T> reverseStream(@NotNull Stream<T> stream) {
     final LinkedList<T> stack = new LinkedList<>();
     stream.forEach(stack::push);
     return stack.stream();

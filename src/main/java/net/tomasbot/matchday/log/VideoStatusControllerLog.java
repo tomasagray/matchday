@@ -19,13 +19,13 @@
 
 package net.tomasbot.matchday.log;
 
+import net.tomasbot.matchday.api.controller.VideoStreamStatusController;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.jetbrains.annotations.NotNull;
-import net.tomasbot.matchday.api.controller.VideoStreamStatusController;
 
 @Aspect
 public class VideoStatusControllerLog {

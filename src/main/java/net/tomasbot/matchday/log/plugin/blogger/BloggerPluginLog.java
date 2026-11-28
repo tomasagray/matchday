@@ -19,6 +19,8 @@
 
 package net.tomasbot.matchday.log.plugin.blogger;
 
+import net.tomasbot.matchday.model.DataSource;
+import net.tomasbot.matchday.plugin.datasource.blogger.BloggerPlugin;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.aspectj.lang.JoinPoint;
@@ -27,8 +29,6 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.jetbrains.annotations.NotNull;
-import net.tomasbot.matchday.model.DataSource;
-import net.tomasbot.matchday.plugin.datasource.blogger.BloggerPlugin;
 
 @Aspect
 public class BloggerPluginLog {

@@ -204,10 +204,9 @@ public class EventService implements EntityService<Event, UUID> {
       @NotNull UUID eventId, @NotNull VideoFileSource source) {
     return fetchVideoFileSources(eventId)
         .map(sources -> streamingService.addOrUpdateVideoSource(sources, source))
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    "Trying to update Video source for non-existent Event: " + eventId));
+        .orElseThrow(() ->
+            new IllegalArgumentException(
+                "Trying to update Video source for non-existent Event: " + eventId));
   }
 
   public void deleteVideoFileSource(@NotNull UUID eventId, @NotNull UUID fileSrcId)

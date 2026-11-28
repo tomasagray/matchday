@@ -29,6 +29,14 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import net.tomasbot.matchday.TestDataCreator;
+import net.tomasbot.matchday.api.service.EntityCorrectionService;
+import net.tomasbot.matchday.api.service.EventService;
+import net.tomasbot.matchday.model.*;
+import net.tomasbot.matchday.model.video.PartIdentifier;
+import net.tomasbot.matchday.model.video.VideoFile;
+import net.tomasbot.matchday.model.video.VideoFilePack;
+import net.tomasbot.matchday.model.video.VideoFileSource;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -38,14 +46,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import net.tomasbot.matchday.TestDataCreator;
-import net.tomasbot.matchday.api.service.EntityCorrectionService;
-import net.tomasbot.matchday.api.service.EventService;
-import net.tomasbot.matchday.model.*;
-import net.tomasbot.matchday.model.video.PartIdentifier;
-import net.tomasbot.matchday.model.video.VideoFile;
-import net.tomasbot.matchday.model.video.VideoFilePack;
-import net.tomasbot.matchday.model.video.VideoFileSource;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest

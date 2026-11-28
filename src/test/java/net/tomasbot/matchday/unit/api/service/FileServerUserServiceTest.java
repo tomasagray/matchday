@@ -58,7 +58,7 @@ public class FileServerUserServiceTest {
   public FileServerUserServiceTest(
       @NotNull TestDataCreator testDataCreator,
       FileServerUserService userService,
-      FileServerPlugin testFileServerPlugin)  {
+      FileServerPlugin testFileServerPlugin) {
     this.userService = userService;
     this.testDataCreator = testDataCreator;
     this.testFileServerPlugin = testFileServerPlugin;
@@ -132,11 +132,10 @@ public class FileServerUserServiceTest {
     final Optional<FileServerUser> userOptional = userService.getUserById(testUserId);
     assertThat(userOptional.isPresent()).isTrue();
 
-    userOptional.ifPresent(
-        fileServerUser -> {
-          logger.info("Retrieved user from plugin: {}", fileServerUser);
-          assertThat(fileServerUser).isEqualTo(testUser);
-        });
+    userOptional.ifPresent(fileServerUser -> {
+      logger.info("Retrieved user from plugin: {}", fileServerUser);
+      assertThat(fileServerUser).isEqualTo(testUser);
+    });
 
     userService.logout(testUser.getUserId());
   }

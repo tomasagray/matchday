@@ -19,9 +19,9 @@
 
 package net.tomasbot.matchday.db.converter;
 
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 import java.net.URI;
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
 
 @Converter
 public class UriConverter implements AttributeConverter<URI, String> {

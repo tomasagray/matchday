@@ -2,12 +2,12 @@ package net.tomasbot.matchday.plugin.datasource.forum;
 
 import java.util.List;
 import java.util.UUID;
-import org.jetbrains.annotations.NotNull;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.model.DataSource;
 import net.tomasbot.matchday.model.Match;
 import net.tomasbot.matchday.model.PatternKit;
 import net.tomasbot.matchday.model.PlaintextDataSource;
+import org.jetbrains.annotations.NotNull;
+import org.springframework.stereotype.Component;
 
 @Component
 public class ForumDataSourceValidator {

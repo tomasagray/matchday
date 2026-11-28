@@ -23,7 +23,6 @@ import static net.tomasbot.matchday.model.video.PartIdentifier.*;
 import static net.tomasbot.matchday.model.video.Resolution.R_1080p;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.google.gson.reflect.TypeToken;
 import java.io.File;
 import java.io.IOException;
@@ -53,6 +52,7 @@ import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.core.type.TypeReference;
 
 @Service
 @Scope(value = ConfigurableBeanFactory.SCOPE_SINGLETON)

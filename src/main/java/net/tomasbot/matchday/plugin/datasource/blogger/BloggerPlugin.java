@@ -30,9 +30,6 @@ import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.model.DataSource;
 import net.tomasbot.matchday.model.Snapshot;
 import net.tomasbot.matchday.model.SnapshotRequest;
@@ -41,6 +38,9 @@ import net.tomasbot.matchday.plugin.datasource.blogger.model.Blogger;
 import net.tomasbot.matchday.plugin.datasource.blogger.model.BloggerEntry;
 import net.tomasbot.matchday.plugin.datasource.blogger.model.BloggerFeed;
 import net.tomasbot.matchday.plugin.datasource.parsing.HypertextEntityParser;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.springframework.stereotype.Component;
 
 @Component
 public class BloggerPlugin implements DataSourcePlugin {

@@ -25,6 +25,12 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import net.tomasbot.matchday.TestDataCreator;
+import net.tomasbot.matchday.api.service.video.VideoStreamLocatorService;
+import net.tomasbot.matchday.model.video.PartIdentifier;
+import net.tomasbot.matchday.model.video.VideoFile;
+import net.tomasbot.matchday.model.video.VideoFileSource;
+import net.tomasbot.matchday.model.video.VideoStreamLocator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -39,12 +45,6 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import net.tomasbot.matchday.TestDataCreator;
-import net.tomasbot.matchday.api.service.video.VideoStreamLocatorService;
-import net.tomasbot.matchday.model.video.PartIdentifier;
-import net.tomasbot.matchday.model.video.VideoFile;
-import net.tomasbot.matchday.model.video.VideoFileSource;
-import net.tomasbot.matchday.model.video.VideoStreamLocator;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -90,11 +90,10 @@ class VideoStreamLocatorServiceTest {
       Long locatorId = testStreamLocator.getStreamLocatorId();
       videoStreamLocatorService
           .getStreamLocator(locatorId)
-          .ifPresent(
-              locator -> {
-                logger.info("Deleting test locator from DB...: {}", locatorId);
-                videoStreamLocatorService.deleteStreamLocator(testStreamLocator);
-              });
+          .ifPresent(locator -> {
+            logger.info("Deleting test locator from DB...: {}", locatorId);
+            videoStreamLocatorService.deleteStreamLocator(testStreamLocator);
+          });
     }
   }
 

@@ -27,10 +27,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.stream.Stream;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.api.service.SettingsService;
 import net.tomasbot.matchday.model.FileSize;
+import org.jetbrains.annotations.NotNull;
+import org.springframework.stereotype.Component;
 
 @Getter
 @Component

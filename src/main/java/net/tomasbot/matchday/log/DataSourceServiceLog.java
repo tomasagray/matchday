@@ -127,7 +127,8 @@ public class DataSourceServiceLog {
     logger.info("Deleting: {} DataSources...", sourceList.size());
   }
 
-  @Before("execution(* net.tomasbot.matchday.api.service.DataSourceService.toggleDataSourceEnabled(..))")
+  @Before(
+      "execution(* net.tomasbot.matchday.api.service.DataSourceService.toggleDataSourceEnabled(..))")
   public void logToggleDataSource(@NotNull JoinPoint joinPoint) {
     Object[] args = joinPoint.getArgs();
     if (args.length == 0) return;
@@ -141,7 +142,8 @@ public class DataSourceServiceLog {
     }
   }
 
-  @Before("execution(* net.tomasbot.matchday.api.service.DataSourceService.toggleIsDataSourceFlared(..))")
+  @Before(
+      "execution(* net.tomasbot.matchday.api.service.DataSourceService.toggleIsDataSourceFlared(..))")
   public void logToggleIsDataSourceFlared(@NotNull JoinPoint jp) {
     Object[] args = jp.getArgs();
 

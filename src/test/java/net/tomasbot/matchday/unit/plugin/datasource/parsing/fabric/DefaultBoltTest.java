@@ -24,15 +24,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.List;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 import net.tomasbot.matchday.plugin.datasource.parsing.fabric.Bolt;
 import net.tomasbot.matchday.unit.plugin.datasource.parsing.fabric.model.Bar;
 import net.tomasbot.matchday.unit.plugin.datasource.parsing.fabric.model.Bubble;
 import net.tomasbot.matchday.unit.plugin.datasource.parsing.fabric.model.Foo;
 import net.tomasbot.matchday.unit.plugin.datasource.parsing.fabric.model.Marklar;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 @DisplayName(
     "Testing for the DefaultBolt (default concretion of) fluent interface for Stream zipping & folding")
@@ -55,12 +55,11 @@ class DefaultBoltTest {
             .foldWith(bubbles, new BubbleFolder<>(), Marklar::addBubbles)
             .stream();
 
-    fizzyMarklars.forEach(
-        marklar -> {
-          logger.info("Bolted Fizzy Marklar:\n{}", marklar);
-          assertThat(marklar).isNotNull();
-          assertThat(marklar.getBubbles().size()).isEqualTo(FabricTestDataCreator.MAX_BUBBLES);
-        });
+    fizzyMarklars.forEach(marklar -> {
+      logger.info("Bolted Fizzy Marklar:\n{}", marklar);
+      assertThat(marklar).isNotNull();
+      assertThat(marklar.getBubbles().size()).isEqualTo(FabricTestDataCreator.MAX_BUBBLES);
+    });
   }
 
   @Test
@@ -78,13 +77,12 @@ class DefaultBoltTest {
             .zipWith(bars, (marklar, bar) -> marklar.getFoo().setBar(bar))
             .stream();
 
-    fizzyMarklars.forEach(
-        marklar -> {
-          logger.info("Got Fizzy Marklar:\n{}", marklar);
-          assertThat(marklar).isNotNull();
-          assertThat(marklar.getBubbles().size()).isEqualTo(FabricTestDataCreator.MAX_BUBBLES);
-          logger.info("Reverse zipping & folding works! Eureka!");
-        });
+    fizzyMarklars.forEach(marklar -> {
+      logger.info("Got Fizzy Marklar:\n{}", marklar);
+      assertThat(marklar).isNotNull();
+      assertThat(marklar.getBubbles().size()).isEqualTo(FabricTestDataCreator.MAX_BUBBLES);
+      logger.info("Reverse zipping & folding works! Eureka!");
+    });
   }
 
   @Test
@@ -114,11 +112,10 @@ class DefaultBoltTest {
             .foldWith(genericBubbles.stream(), new BubbleFolder<>(), Marklar::addBubbles)
             .stream();
 
-    genericFizzyMarklars.forEach(
-        marklar -> {
-          logger.info("Got generic Fizzy Marklar:\n{}", marklar);
-          assertThat(marklar).isNotNull();
-          assertThat(marklar.getBubbles().size()).isEqualTo(FabricTestDataCreator.MAX_BUBBLES);
-        });
+    genericFizzyMarklars.forEach(marklar -> {
+      logger.info("Got generic Fizzy Marklar:\n{}", marklar);
+      assertThat(marklar).isNotNull();
+      assertThat(marklar.getBubbles().size()).isEqualTo(FabricTestDataCreator.MAX_BUBBLES);
+    });
   }
 }

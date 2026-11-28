@@ -19,9 +19,9 @@
 
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.Embeddable;
 import java.io.Serializable;
 import java.util.Objects;
-import javax.persistence.Embeddable;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
@@ -29,8 +29,6 @@ import org.jetbrains.annotations.NotNull;
 @Getter
 @Embeddable
 public final class Fixture implements Serializable, Comparable<Fixture> {
-
-  private static final String DEFAULT_TITLE = "Matchday";
 
   public static final Fixture GroupStage = new Fixture("Group Stage", 256);
   public static final Fixture RoundOf64 = new Fixture("Round of 64", 1_024 * 16);
@@ -40,7 +38,7 @@ public final class Fixture implements Serializable, Comparable<Fixture> {
   public static final Fixture SemiFinal = new Fixture("Semi-Final", 1_024 * 1_024 * 4);
   public static final Fixture Playoff = new Fixture("Playoff", 1_024 * 1_024 * 4 * 2);
   public static final Fixture Final = new Fixture("Final", 1_024 * 1_024 * 4 * 4);
-
+  private static final String DEFAULT_TITLE = "Matchday";
   private final String title;
   private final Integer fixtureNumber;
 

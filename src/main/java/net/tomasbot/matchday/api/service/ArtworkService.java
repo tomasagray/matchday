@@ -210,14 +210,13 @@ public class ArtworkService {
   public void repairArtworkFilePaths(@NotNull ArtworkCollection collection) {
     final Set<Artwork> artworks = collection.getCollection();
     if (artworks != null) {
-      artworks.forEach(
-          artwork -> {
-            Optional<Artwork> artworkOptional = artworkRepository.findById(artwork.getId());
-            if (artworkOptional.isPresent()) {
-              Artwork existing = artworkOptional.get();
-              artwork.setFile(existing.getFile());
-            }
-          });
+      artworks.forEach(artwork -> {
+        Optional<Artwork> artworkOptional = artworkRepository.findById(artwork.getId());
+        if (artworkOptional.isPresent()) {
+          Artwork existing = artworkOptional.get();
+          artwork.setFile(existing.getFile());
+        }
+      });
     }
   }
 

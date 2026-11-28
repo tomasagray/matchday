@@ -19,19 +19,20 @@
 
 package net.tomasbot.matchday.model.video;
 
+import jakarta.persistence.*;
 import java.net.URL;
 import java.sql.Timestamp;
 import java.util.Objects;
 import java.util.UUID;
-import javax.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import net.tomasbot.ffmpeg_wrapper.metadata.FFmpegMetadata;
 import net.tomasbot.matchday.db.converter.FFmpegMetadataConverter;
 import net.tomasbot.matchday.db.converter.TimestampConverter;
-import org.hibernate.annotations.GenericGenerator;
-import org.hibernate.annotations.Type;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
 import org.jetbrains.annotations.NotNull;
 
 @Entity
@@ -39,11 +40,10 @@ import org.jetbrains.annotations.NotNull;
 @Setter
 @NoArgsConstructor
 public class VideoFile implements Comparable<VideoFile> {
-  
+
   @Id
-  @GeneratedValue(generator = "uuid2")
-  @GenericGenerator(name = "uuid2", strategy = "uuid2")
-  @Type(type = "uuid-char")
+  @UuidGenerator
+  @JdbcTypeCode(SqlTypes.VARCHAR)
   private UUID fileId;
 
   private URL externalUrl;

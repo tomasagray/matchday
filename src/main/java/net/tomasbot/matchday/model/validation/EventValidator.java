@@ -1,12 +1,12 @@
 package net.tomasbot.matchday.model.validation;
 
 import java.time.LocalDateTime;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.api.service.InvalidEventException;
 import net.tomasbot.matchday.model.Event;
 import net.tomasbot.matchday.model.Match;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.springframework.stereotype.Component;
 
 @Component
 public class EventValidator implements EntityValidator<Event> {

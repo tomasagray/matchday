@@ -21,6 +21,8 @@ package net.tomasbot.matchday.log;
 
 import java.util.List;
 import java.util.stream.StreamSupport;
+import net.tomasbot.matchday.api.service.EventService;
+import net.tomasbot.matchday.model.Event;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.aspectj.lang.JoinPoint;
@@ -30,8 +32,6 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.data.domain.Page;
-import net.tomasbot.matchday.api.service.EventService;
-import net.tomasbot.matchday.model.Event;
 
 @Aspect
 public class EventServiceLog {

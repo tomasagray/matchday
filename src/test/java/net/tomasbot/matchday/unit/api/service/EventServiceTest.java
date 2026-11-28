@@ -184,12 +184,11 @@ class EventServiceTest {
     // Fetch data from database
     final Optional<Event> eventOptional = eventService.fetchById(testMatch.getEventId());
     assertThat(eventOptional).isPresent();
-    eventOptional.ifPresent(
-        event -> {
-          // normalize date times
-          event.setDate(testMatch.getDate());
-          assertThat(event).isEqualTo(testMatch);
-        });
+    eventOptional.ifPresent(event -> {
+      // normalize date times
+      event.setDate(testMatch.getDate());
+      assertThat(event).isEqualTo(testMatch);
+    });
   }
 
   @Test

@@ -24,10 +24,10 @@ import java.net.URL;
 import java.util.regex.Pattern;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import net.tomasbot.matchday.plugin.PluginProperties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
-import net.tomasbot.matchday.plugin.PluginProperties;
 
 @EqualsAndHashCode(callSuper = true)
 @Data

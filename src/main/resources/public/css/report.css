@@ -18,57 +18,57 @@
  */
 
 body {
-  margin: 3rem 10%;
-  font-family: Gill Sans Extrabold, sans-serif;
+    margin: 3rem 10%;
+    font-family: Gill Sans Extrabold, sans-serif;
 }
 
 h1, h2, h3 {
-  background-color: whitesmoke;
-  padding: 1rem;
+    background-color: whitesmoke;
+    padding: 1rem;
 }
 
 table {
-  background-color: rgba(160, 160, 160, .2);
+    background-color: rgba(160, 160, 160, .2);
 }
 
 .Info-display-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .Info-display {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  margin: 1rem;
-  max-width: 20vw;
-  background-color: lightgray;
-  font-size: small;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    margin: 1rem;
+    max-width: 20vw;
+    background-color: lightgray;
+    font-size: small;
 }
 
 .Dangling-image {
-  max-width: 300px;
+    max-width: 300px;
 }
 
 .Entity-data {
-  list-style: none;
+    list-style: none;
 }
 
 .Entity-data td {
-  padding: .75rem;
+    padding: .75rem;
 }
 
 .Entity-data tr:nth-child(even) {
-  background-color: #aaa;
+    background-color: #aaa;
 }
 
 .Entity-data td:nth-child(even) {
-  background-color: rgba(180, 180, 180, .5);
+    background-color: rgba(180, 180, 180, .5);
 }
 
 .Entity-data td:nth-child(odd) {
-  font-weight: bolder;
+    font-weight: bolder;
 }

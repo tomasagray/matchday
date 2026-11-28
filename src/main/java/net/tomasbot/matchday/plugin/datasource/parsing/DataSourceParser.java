@@ -20,8 +20,8 @@
 package net.tomasbot.matchday.plugin.datasource.parsing;
 
 import java.util.stream.Stream;
-import org.jetbrains.annotations.NotNull;
 import net.tomasbot.matchday.model.DataSource;
+import org.jetbrains.annotations.NotNull;
 
 public interface DataSourceParser<T, D> {
 

@@ -19,13 +19,13 @@
 
 package net.tomasbot.matchday.model;
 
+import jakarta.persistence.*;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.Objects;
-import javax.persistence.*;
 import lombok.*;
-import org.hibernate.Hibernate;
 import net.tomasbot.matchday.db.converter.PathConverter;
+import org.hibernate.Hibernate;
 
 @Entity
 @Getter

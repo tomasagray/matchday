@@ -20,20 +20,19 @@
 package net.tomasbot.matchday.log;
 
 import java.util.UUID;
+import net.tomasbot.matchday.model.Event;
+import net.tomasbot.matchday.model.video.VideoFileSource;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.jetbrains.annotations.NotNull;
-import net.tomasbot.matchday.api.service.video.VideoFileSelectorService;
-import net.tomasbot.matchday.model.Event;
-import net.tomasbot.matchday.model.video.VideoFileSource;
 
 @Aspect
 public class VideoFileSelectorServiceLog {
 
-  private static final Logger logger = LogManager.getLogger(VideoFileSelectorService.class);
+  private static final Logger logger = LogManager.getLogger(VideoFileSelectorServiceLog.class);
 
   @Around(
       "execution(* net.tomasbot.matchday.api.service.video.VideoFileSelectorService.getBestFileSource(..))")

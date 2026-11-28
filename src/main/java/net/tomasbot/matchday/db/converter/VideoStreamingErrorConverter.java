@@ -1,11 +1,11 @@
 package net.tomasbot.matchday.db.converter;
 
-import com.fasterxml.jackson.core.type.TypeReference;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 import java.lang.reflect.Type;
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
 import net.tomasbot.matchday.common.JsonParser;
 import net.tomasbot.matchday.model.video.VideoStreamingError;
+import tools.jackson.core.type.TypeReference;
 
 @Converter
 public class VideoStreamingErrorConverter

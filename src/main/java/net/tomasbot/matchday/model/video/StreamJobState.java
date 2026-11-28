@@ -19,8 +19,8 @@
 
 package net.tomasbot.matchday.model.video;
 
+import jakarta.persistence.*;
 import java.util.Objects;
-import javax.persistence.*;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;

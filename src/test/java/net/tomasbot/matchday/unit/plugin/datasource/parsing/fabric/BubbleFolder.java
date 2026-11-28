@@ -24,10 +24,10 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
 import java.util.function.Supplier;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
 import net.tomasbot.matchday.plugin.datasource.parsing.fabric.Folder;
 import net.tomasbot.matchday.unit.plugin.datasource.parsing.fabric.model.Bubble;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
 
 public class BubbleFolder<T extends Bubble> extends Folder<T, List<Bubble>> {
 

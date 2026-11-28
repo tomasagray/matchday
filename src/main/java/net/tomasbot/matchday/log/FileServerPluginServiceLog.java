@@ -68,7 +68,7 @@ public class FileServerPluginServiceLog {
     logger.info("Attempting to Get FileServerPlugin with ID: {}", pluginId);
     Optional<FileServerPlugin> pluginOptional = (Optional<FileServerPlugin>) jp.proceed();
     pluginOptional.ifPresentOrElse(
-        (plugin) -> logger.info("Found FileServerPlugin: {}", plugin),
+        plugin -> logger.info("Found FileServerPlugin: {}", plugin),
         () -> logger.info("No FileServerPlugin found for ID: {}", pluginId));
     return pluginOptional;
   }

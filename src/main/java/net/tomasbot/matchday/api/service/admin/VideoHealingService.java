@@ -59,12 +59,11 @@ public class VideoHealingService {
     Long locatorId = danglingLocator.getStreamLocatorId();
     streamingService
         .getVideoStreamLocator(locatorId)
-        .ifPresent(
-            locator -> {
-              playlistService
-                  .getVideoStreamPlaylistContaining(locatorId)
-                  .ifPresent(playlist -> playlist.removeStreamLocator(locator));
-              streamingService.deleteVideoStreamLocator(locator);
-            });
+        .ifPresent(locator -> {
+          playlistService
+              .getVideoStreamPlaylistContaining(locatorId)
+              .ifPresent(playlist -> playlist.removeStreamLocator(locator));
+          streamingService.deleteVideoStreamLocator(locator);
+        });
   }
 }

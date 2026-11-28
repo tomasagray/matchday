@@ -135,12 +135,11 @@ public class PageEvaluator {
 
     // Parse inputs
     final Map<String, String> hiddenValues = new LinkedHashMap<>();
-    hiddenInputs.forEach(
-        element -> {
-          final String name = element.attr("name");
-          final String value = element.attr("value");
-          hiddenValues.put(name, value);
-        });
+    hiddenInputs.forEach(element -> {
+      final String name = element.attr("name");
+      final String value = element.attr("value");
+      hiddenValues.put(name, value);
+    });
     return hiddenValues;
   }
 
@@ -151,14 +150,13 @@ public class PageEvaluator {
         .filter(this::isDirectDownloadLink)
         .findFirst()
         .map(element -> element.attr(HREF))
-        .map(
-            href -> {
-              try {
-                return new URL(href);
-              } catch (MalformedURLException e) {
-                throw new FileFoxParsingException(e);
-              }
-            });
+        .map(href -> {
+          try {
+            return new URL(href);
+          } catch (MalformedURLException e) {
+            throw new FileFoxParsingException(e);
+          }
+        });
   }
 
   private boolean isDirectDownloadLink(@NotNull final Element link) {
@@ -174,10 +172,10 @@ public class PageEvaluator {
     if (matcher.find()) {
       int traffic = Integer.parseInt(matcher.group(1));
       return FileFoxPage.Profile.builder()
-              .text(pageText)
-              .premium(true)
-              .trafficAvailable(traffic / 100.0f)
-              .build();
+          .text(pageText)
+          .premium(true)
+          .trafficAvailable(traffic / 100.0f)
+          .build();
     } else {
       return FileFoxPage.Profile.builder().premium(false).text(pageText).build();
     }

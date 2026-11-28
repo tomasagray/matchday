@@ -30,12 +30,12 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import net.tomasbot.matchday.plugin.datasource.blogger.model.BloggerFeed;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 import org.jsoup.select.Evaluator;
-import net.tomasbot.matchday.plugin.datasource.blogger.model.BloggerFeed;
 
 class BloggerEntryParser {
 
@@ -67,13 +67,12 @@ class BloggerEntryParser {
     final Elements metas = element.select("meta");
     return metas.stream()
         .findFirst()
-        .map(
-            meta -> {
-              if (eval.matches(element, meta)) {
-                return Generic.of(meta.attr("content"));
-              }
-              return null;
-            })
+        .map(meta -> {
+          if (eval.matches(element, meta)) {
+            return Generic.of(meta.attr("content"));
+          }
+          return null;
+        })
         .orElse(null);
   }
 
@@ -119,24 +118,22 @@ class BloggerEntryParser {
     return element.select("span").stream()
         .filter(elem -> eval.matches(element, elem))
         .map(Element::text)
-        .map(
-            auth -> {
-              final Author author = new Author();
-              author.setName(Generic.of(auth));
-              return author;
-            })
+        .map(auth -> {
+          final Author author = new Author();
+          author.setName(Generic.of(auth));
+          return author;
+        })
         .collect(Collectors.toList());
   }
 
   List<Term> getTerms() {
     return element.select("span.post-labels > a").stream()
         .map(Element::text)
-        .map(
-            t -> {
-              final Term term = new Term();
-              term.setTerm(t);
-              return term;
-            })
+        .map(t -> {
+          final Term term = new Term();
+          term.setTerm(t);
+          return term;
+        })
         .collect(Collectors.toList());
   }
 }

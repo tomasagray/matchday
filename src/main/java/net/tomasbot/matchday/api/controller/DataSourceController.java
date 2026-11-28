@@ -61,12 +61,12 @@ public class DataSourceController {
   }
 
   @RequestMapping(
-          value = "/refresh/all",
-          method = {RequestMethod.POST, RequestMethod.GET},
-          consumes = MediaType.APPLICATION_JSON_VALUE,
-          produces = MediaType.APPLICATION_JSON_VALUE)
+      value = "/refresh/all",
+      method = {RequestMethod.POST, RequestMethod.GET},
+      consumes = MediaType.APPLICATION_JSON_VALUE,
+      produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<SnapshotRequest> refreshAllSources(
-          @RequestBody SnapshotRequest snapshotRequest) throws IOException {
+      @RequestBody SnapshotRequest snapshotRequest) throws IOException {
     SnapshotRequest status = dataSourceService.refreshAllDataSources(snapshotRequest);
     return ResponseEntity.ok().body(status);
   }
@@ -81,24 +81,24 @@ public class DataSourceController {
   }
 
   @RequestMapping(
-          value = "/data-source/{dataSourceId}",
-          method = RequestMethod.GET,
-          produces = MediaType.APPLICATION_JSON_VALUE)
+      value = "/data-source/{dataSourceId}",
+      method = RequestMethod.GET,
+      produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<DataSourceResource> getDataSource(
-          @PathVariable("dataSourceId") UUID dataSourceId) {
+      @PathVariable("dataSourceId") UUID dataSourceId) {
     return dataSourceService
-            .fetchById(dataSourceId)
-            .map(dataSourceResourceAssembler::toModel)
-            .map(ResponseEntity::ok)
-            .orElse(ResponseEntity.notFound().build());
+        .fetchById(dataSourceId)
+        .map(dataSourceResourceAssembler::toModel)
+        .map(ResponseEntity::ok)
+        .orElse(ResponseEntity.notFound().build());
   }
 
   @RequestMapping(
-          value = "/plugin/{pluginId}",
-          method = RequestMethod.GET,
-          produces = MediaType.APPLICATION_JSON_VALUE)
+      value = "/plugin/{pluginId}",
+      method = RequestMethod.GET,
+      produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<CollectionModel<DataSourceResource>> getDataSourcesForPlugin(
-          @PathVariable("pluginId") UUID pluginId) {
+      @PathVariable("pluginId") UUID pluginId) {
     List<DataSource<?>> dataSources = dataSourceService.getDataSourcesForPlugin(pluginId);
     return ResponseEntity.ok(dataSourceResourceAssembler.toCollectionModel(dataSources));
   }

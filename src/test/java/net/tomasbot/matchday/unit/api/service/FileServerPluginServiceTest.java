@@ -19,8 +19,8 @@
 
 package net.tomasbot.matchday.unit.api.service;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static net.tomasbot.matchday.config.settings.EnabledFileServerPlugins.ENABLED_FILESERVERS;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
 import java.net.URL;
@@ -28,6 +28,13 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import net.tomasbot.matchday.TestDataCreator;
+import net.tomasbot.matchday.TestFileServerPlugin;
+import net.tomasbot.matchday.api.service.FileServerPluginService;
+import net.tomasbot.matchday.api.service.FileServerUserService;
+import net.tomasbot.matchday.api.service.PluginService;
+import net.tomasbot.matchday.model.FileServerUser;
+import net.tomasbot.matchday.plugin.fileserver.FileServerPlugin;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -38,13 +45,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import net.tomasbot.matchday.TestDataCreator;
-import net.tomasbot.matchday.TestFileServerPlugin;
-import net.tomasbot.matchday.api.service.FileServerPluginService;
-import net.tomasbot.matchday.api.service.FileServerUserService;
-import net.tomasbot.matchday.api.service.PluginService;
-import net.tomasbot.matchday.model.FileServerUser;
-import net.tomasbot.matchday.plugin.fileserver.FileServerPlugin;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -66,7 +66,8 @@ class FileServerPluginServiceTest {
       @NotNull TestDataCreator testDataCreator,
       FileServerPluginService fileServerPluginService,
       FileServerUserService userService,
-      TestFileServerPlugin testFileServerPlugin) throws IOException {
+      TestFileServerPlugin testFileServerPlugin)
+      throws IOException {
     this.testDataCreator = testDataCreator;
     this.fileServerPluginService = fileServerPluginService;
     this.userService = userService;
@@ -85,14 +86,13 @@ class FileServerPluginServiceTest {
         fileServerPluginService.getPluginById(testFileServerPlugin.getPluginId());
     assertThat(pluginOptional).isPresent();
 
-    pluginOptional.ifPresent(
-        fileServerPlugin -> {
-          logger.info("Successfully found plugin: {}", fileServerPlugin);
-          assertThat(fileServerPlugin.getPluginId()).isEqualTo(testFileServerPlugin.getPluginId());
-          assertThat(fileServerPlugin.getTitle()).isEqualTo(testFileServerPlugin.getTitle());
-          assertThat(fileServerPlugin.getDescription())
-              .isEqualTo(testFileServerPlugin.getDescription());
-        });
+    pluginOptional.ifPresent(fileServerPlugin -> {
+      logger.info("Successfully found plugin: {}", fileServerPlugin);
+      assertThat(fileServerPlugin.getPluginId()).isEqualTo(testFileServerPlugin.getPluginId());
+      assertThat(fileServerPlugin.getTitle()).isEqualTo(testFileServerPlugin.getTitle());
+      assertThat(fileServerPlugin.getDescription())
+          .isEqualTo(testFileServerPlugin.getDescription());
+    });
   }
 
   @Test
@@ -139,11 +139,10 @@ class FileServerPluginServiceTest {
 
     final Optional<URL> optionalURL = fileServerPluginService.getDownloadUrl(firstHalfUrl);
     assertThat(optionalURL.isPresent()).isTrue();
-    optionalURL.ifPresent(
-        url -> {
-          logger.info("Got download URL from plugin: {}", url);
-          assertThat(url).isNotNull();
-        });
+    optionalURL.ifPresent(url -> {
+      logger.info("Got download URL from plugin: {}", url);
+      assertThat(url).isNotNull();
+    });
   }
 
   @Test

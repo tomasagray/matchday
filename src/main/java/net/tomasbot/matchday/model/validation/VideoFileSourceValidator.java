@@ -2,17 +2,17 @@ package net.tomasbot.matchday.model.validation;
 
 import java.util.List;
 import java.util.Map;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.springframework.stereotype.Component;
 import net.tomasbot.matchday.api.service.InvalidEventException;
 import net.tomasbot.matchday.api.service.InvalidVideoFileSourceException;
 import net.tomasbot.matchday.model.video.PartIdentifier;
 import net.tomasbot.matchday.model.video.VideoFile;
 import net.tomasbot.matchday.model.video.VideoFilePack;
 import net.tomasbot.matchday.model.video.VideoFileSource;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.springframework.stereotype.Component;
 
 @Component
 public class VideoFileSourceValidator implements EntityValidator<VideoFileSource> {

@@ -219,10 +219,9 @@ public class TeamService implements EntityService<Team, UUID> {
     return teamRepository
         .findById(teamId)
         .map(team -> getArtworkCollection(team, role))
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    String.format("Could not find %s artwork for Team: %s", role, teamId)));
+        .orElseThrow(() ->
+            new IllegalArgumentException(
+                String.format("Could not find %s artwork for Team: %s", role, teamId)));
   }
 
   private ArtworkCollection getArtworkCollection(@NotNull Team team, @NotNull ArtworkRole role) {
@@ -247,12 +246,11 @@ public class TeamService implements EntityService<Team, UUID> {
     return fetchArtworkCollection(teamId, role).getCollection().stream()
         .filter(artwork -> artworkId.equals(artwork.getId()))
         .findFirst()
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    String.format(
-                        "No artwork with ID %s in %s collection for Team: %s",
-                        artworkId, role, teamId)));
+        .orElseThrow(() ->
+            new IllegalArgumentException(
+                String.format(
+                    "No artwork with ID %s in %s collection for Team: %s",
+                    artworkId, role, teamId)));
   }
 
   public Image fetchArtworkImageData(

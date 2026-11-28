@@ -118,10 +118,9 @@ public class VideoStreamLocatorService {
     return videoFileRepository
         .findById(videoFileId)
         .map(videoFile -> createStreamLocator(storageLocation, videoFile))
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    "Cannot create stream: no VideoFile with ID: " + videoFileId));
+        .orElseThrow(() ->
+            new IllegalArgumentException(
+                "Cannot create stream: no VideoFile with ID: " + videoFileId));
   }
 
   public void updateStreamLocator(@NotNull VideoStreamLocator streamLocator) {

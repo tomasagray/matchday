@@ -21,8 +21,8 @@ package net.tomasbot.matchday.plugin.datasource.parsing.strategy;
 
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
-import org.jetbrains.annotations.NotNull;
 import net.tomasbot.matchday.plugin.datasource.parsing.CreationStrategy;
+import org.jetbrains.annotations.NotNull;
 
 public class UseStaticStringMethod implements CreationStrategy {
 
@@ -32,21 +32,19 @@ public class UseStaticStringMethod implements CreationStrategy {
   public Object apply(String data, @NotNull final Class<?> clazz) {
     return Arrays.stream(clazz.getDeclaredMethods())
         .filter(method -> Modifier.isStatic(method.getModifiers()))
-        .filter(
-            method -> {
-              final Class<?>[] parameterTypes = method.getParameterTypes();
-              return parameterTypes.length == 1 && parameterTypes[0].equals(String.class);
-            })
+        .filter(method -> {
+          final Class<?>[] parameterTypes = method.getParameterTypes();
+          return parameterTypes.length == 1 && parameterTypes[0].equals(String.class);
+        })
         .findAny()
-        .map(
-            method -> {
-              try {
-                method.setAccessible(true);
-                return method.invoke(null, data);
-              } catch (ReflectiveOperationException e) {
-                throw new RuntimeException(e);
-              }
-            })
+        .map(method -> {
+          try {
+            method.setAccessible(true);
+            return method.invoke(null, data);
+          } catch (ReflectiveOperationException e) {
+            throw new RuntimeException(e);
+          }
+        })
         .orElseThrow(() -> new RuntimeException(ERROR_MSG));
   }
 }
