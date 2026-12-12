@@ -13,7 +13,7 @@ CREATE TABLE `secure_cookie`
     `cookie_value` longtext,
     `domain`       varchar(255) DEFAULT NULL,
     `http_only`    bit(1) NOT NULL,
-    `max_age`      bigint       DEFAULT NULL,
+    `max_age` decimal DEFAULT NULL,
     `name`         varchar(255) DEFAULT NULL,
     `path`         varchar(255) DEFAULT NULL,
     `same_site`    varchar(255) DEFAULT NULL,
@@ -90,7 +90,6 @@ CREATE TABLE `artwork_collection_collection`
     `collection_id`         bigint NOT NULL,
     PRIMARY KEY (`artwork_collection_id`, `collection_id`),
     UNIQUE KEY `collection_id` (`collection_id`),
-    UNIQUE KEY `UK_oo3ir0e0me5dp6w7c18orgrwk` (`collection_id`),
     CONSTRAINT `fk_artcolcol_on_artwork` FOREIGN KEY (`collection_id`) REFERENCES `artwork` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
     CONSTRAINT `fk_artcolcol_on_artwork_collection` FOREIGN KEY (`artwork_collection_id`) REFERENCES `artwork_collection` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE = InnoDB
@@ -206,7 +205,6 @@ CREATE TABLE `event_file_sources`
     `file_sources_file_src_id` varchar(255) NOT NULL,
     PRIMARY KEY (`event_event_id`, `file_sources_file_src_id`),
     UNIQUE KEY `file_sources_file_src_id` (`file_sources_file_src_id`),
-    UNIQUE KEY `UK_p19jblix0gwony1k70hle5aq3` (`file_sources_file_src_id`),
     CONSTRAINT `FK32qvdypbk57j8h2syo7flmh4q` FOREIGN KEY (`event_event_id`) REFERENCES `event` (`event_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
     CONSTRAINT `FK6r97wciosdj9xv6gbesqr0d7b` FOREIGN KEY (`file_sources_file_src_id`) REFERENCES `video_file_source` (`file_src_id`) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE = InnoDB
@@ -231,7 +229,6 @@ CREATE TABLE `file_server_user_cookies`
     `file_server_user_user_id` varchar(255) NOT NULL,
     `cookies_id`               bigint       NOT NULL,
     UNIQUE KEY `cookies_id` (`cookies_id`),
-    UNIQUE KEY `UK_6ghaw1c3cqv4lhkleqdcmegb2` (`cookies_id`),
     KEY `fk_filserusecoo_on_file_server_user` (`file_server_user_user_id`),
     CONSTRAINT `fk_filserusecoo_on_file_server_user` FOREIGN KEY (`file_server_user_user_id`) REFERENCES `file_server_user` (`user_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
     CONSTRAINT `fk_filserusecoo_on_secure_cookie` FOREIGN KEY (`cookies_id`) REFERENCES `secure_cookie` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
@@ -362,7 +359,6 @@ CREATE TABLE `pattern_kit_template_related_templates`
     `pattern_kit_template_id` bigint NOT NULL,
     `related_templates_id`    bigint NOT NULL,
     UNIQUE KEY `related_templates_id` (`related_templates_id`),
-    UNIQUE KEY `UK_5hwr2p0p07dx3q4inrr0akoi4` (`related_templates_id`),
     KEY `fk_patkittemreltem_on_patternkittemplate` (`pattern_kit_template_id`),
     CONSTRAINT `fk_patkittemreltem_on_relatedtemplates` FOREIGN KEY (`related_templates_id`) REFERENCES `pattern_kit_template` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
     CONSTRAINT `FKg61g3brg68shwxdd9hccy29e8` FOREIGN KEY (`pattern_kit_template_id`) REFERENCES `pattern_kit_template` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
@@ -385,7 +381,6 @@ CREATE TABLE `plaintext_data_source_pattern_kits`
     `plaintext_data_source_data_source_id` varchar(255) NOT NULL,
     `pattern_kits_id`                      bigint       NOT NULL,
     UNIQUE KEY `pattern_kits_id` (`pattern_kits_id`),
-    UNIQUE KEY `UK_js89psmcbi3lnmslqbus28af6` (`pattern_kits_id`),
     KEY `fk_pladatsoupatkit_on_plaintext_data_source` (`plaintext_data_source_data_source_id`),
     CONSTRAINT `FKe6ps13c9hodidxa0fg3ccomg8` FOREIGN KEY (`pattern_kits_id`) REFERENCES `pattern_kit` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
     CONSTRAINT `FKtdk2i8onxouj5p6o4jipm0yr5` FOREIGN KEY (`plaintext_data_source_data_source_id`) REFERENCES `plaintext_data_source` (`data_source_id`) ON DELETE RESTRICT ON UPDATE RESTRICT
@@ -407,7 +402,6 @@ CREATE TABLE `proper_name_synonyms`
     `proper_name_id` bigint NOT NULL,
     `synonyms_id`    varchar(32) DEFAULT NULL,
     UNIQUE KEY `synonyms_id` (`synonyms_id`),
-    UNIQUE KEY `UK_5akihr665b665erpg16xrd3n4` (`synonyms_id`),
     KEY `fk_pronamsyn_on_proper_name` (`proper_name_id`),
     CONSTRAINT `fk_pronamsyn_on_proper_name` FOREIGN KEY (`proper_name_id`) REFERENCES `proper_name` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
     CONSTRAINT `proper_name_synonyms_ibfk_1` FOREIGN KEY (`synonyms_id`) REFERENCES `synonym` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
@@ -465,7 +459,6 @@ CREATE TABLE `task_list_state_task_states`
     `task_list_state_id` bigint NOT NULL,
     `task_states_id`     bigint NOT NULL,
     UNIQUE KEY `task_states_id` (`task_states_id`),
-    UNIQUE KEY `UK_43oc3hqetmbf7luiwigws79d8` (`task_states_id`),
     KEY `fk_taslisstatassta_on_task_list_state` (`task_list_state_id`),
     CONSTRAINT `fk_taslisstatassta_on_task_state` FOREIGN KEY (`task_states_id`) REFERENCES `task_state` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
     CONSTRAINT `FKno6l627k9ab0im6fypkpmbml1` FOREIGN KEY (`task_list_state_id`) REFERENCES `task_list_state` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
@@ -643,7 +636,6 @@ CREATE TABLE `video_file_pack_video_files`
     `pack_id`             int          NOT NULL,
     PRIMARY KEY (`video_file_pack_id`, `pack_id`),
     UNIQUE KEY `video_files_file_id` (`video_files_file_id`),
-    UNIQUE KEY `UK_78ny9kdj4bik5nkdq5v661r0p` (`video_files_file_id`),
     CONSTRAINT `fk_vidfilpacvidfil_on_video_file` FOREIGN KEY (`video_files_file_id`) REFERENCES `video_file` (`file_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
     CONSTRAINT `FKm3cibg22cya8tdm8vt7omwsvd` FOREIGN KEY (`video_file_pack_id`) REFERENCES `video_file_pack` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE = InnoDB
@@ -655,7 +647,6 @@ CREATE TABLE `video_file_source_video_file_packs`
     `video_file_source_file_src_id` varchar(255) NOT NULL,
     `video_file_packs_id`           varchar(255) NOT NULL,
     UNIQUE KEY `video_file_packs_id` (`video_file_packs_id`),
-    UNIQUE KEY `UK_drlh232gb6yaxey1bg2vdbw38` (`video_file_packs_id`),
     KEY `fk_vidfilsouvidfilpac_on_video_file_source` (`video_file_source_file_src_id`),
     CONSTRAINT `fk_vidfilsouvidfilpac_on_video_file_source` FOREIGN KEY (`video_file_source_file_src_id`) REFERENCES `video_file_source` (`file_src_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
     CONSTRAINT `FKmuvre4ml6u44nmmpeg12gph62` FOREIGN KEY (`video_file_packs_id`) REFERENCES `video_file_pack` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
@@ -684,10 +675,65 @@ CREATE TABLE `video_stream_locator_playlist_stream_locators`
     `video_stream_locator_playlist_id`  bigint NOT NULL,
     `stream_locators_stream_locator_id` bigint NOT NULL,
     UNIQUE KEY `stream_locators_stream_locator_id` (`stream_locators_stream_locator_id`),
-    UNIQUE KEY `UK_6lmdsrngipj3bs9tglm9uts81` (`stream_locators_stream_locator_id`),
     KEY `fk_vidstrlocplastrloc_on_video_stream_locator_playlist` (`video_stream_locator_playlist_id`),
     CONSTRAINT `FK4v1q4jsdry74em6b60ynuhrjl` FOREIGN KEY (`video_stream_locator_playlist_id`) REFERENCES `video_stream_locator_playlist` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
     CONSTRAINT `fk_vidstrlocplastrloc_on_video_stream_locator` FOREIGN KEY (`stream_locators_stream_locator_id`) REFERENCES `video_stream_locator` (`stream_locator_id`) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci;
+
+# Sequence tables
+CREATE TABLE video_stream_locator_playlist_seq
+(
+    next_val bigint
+) ENGINE = InnoDB;
+
+CREATE TABLE video_stream_locator_seq
+(
+    next_val bigint
+) ENGINE = InnoDB;
+
+CREATE TABLE stream_job_state_seq
+(
+    next_val bigint
+) ENGINE = InnoDB;
+
+CREATE TABLE secure_cookie_seq
+(
+    next_val bigint
+) ENGINE = InnoDB;
+
+CREATE TABLE proper_name_seq
+(
+    next_val bigint
+) ENGINE = InnoDB;
+
+CREATE TABLE pattern_kit_template_seq
+(
+    next_val bigint
+) ENGINE = InnoDB;
+
+CREATE TABLE pattern_kit_seq
+(
+    next_val bigint
+) ENGINE = InnoDB;
+
+CREATE TABLE artwork_collection_seq
+(
+    next_val bigint
+) ENGINE = InnoDB;
+
+CREATE TABLE artwork_seq
+(
+    next_val bigint
+) ENGINE = InnoDB;
+
+CREATE TABLE blogger_feed_seq
+(
+    next_val bigint
+) ENGINE = InnoDB;
+
+CREATE TABLE blogger_seq
+(
+    next_val bigint
+) ENGINE = InnoDB;
