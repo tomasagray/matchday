@@ -52,7 +52,6 @@ public class FileServerUserService {
   }
 
   // === Login ===
-
   /**
    * Log a file server user (FileServerUser) into the appropriate file server.
    *
@@ -179,7 +178,6 @@ public class FileServerUserService {
   }
 
   // === Users ===
-
   public List<FileServerUser> getAllUsers() {
     return userRepo.findAll();
   }
@@ -202,6 +200,10 @@ public class FileServerUserService {
    */
   public Optional<FileServerUser> getUserById(@NotNull final UUID userId) {
     return userRepo.findById(userId);
+  }
+
+  public Optional<FileServerUser> getUserByName(@NotNull String username) {
+    return userRepo.findByUsername(username);
   }
 
   /**

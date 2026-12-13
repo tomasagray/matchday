@@ -31,11 +31,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import net.tomasbot.matchday.api.controller.EventController;
 import net.tomasbot.matchday.api.controller.VideoStreamingController;
 import net.tomasbot.matchday.api.resource.VideoFileResource.VideoFileResourceModeller;
-import net.tomasbot.matchday.db.EventRepository;
-import net.tomasbot.matchday.model.Event;
 import net.tomasbot.matchday.model.video.*;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -73,24 +70,19 @@ public class VideoFileSourceResource extends RepresentationModel<VideoFileSource
       extends EntityModeller<VideoFileSource, VideoFileSourceResource> {
 
     private final VideoFileResourceModeller videoFileModeller;
-    private final EventRepository eventRepository;
 
-    public VideoSourceModeller(
-        VideoFileResourceModeller videoFileModeller, EventRepository eventRepository) {
+    public VideoSourceModeller(VideoFileResourceModeller videoFileModeller) {
       super(VideoStreamingController.class, VideoFileSourceResource.class);
       this.videoFileModeller = videoFileModeller;
-      this.eventRepository = eventRepository;
     }
 
     @Override
     public @NotNull VideoFileSourceResource toModel(@NotNull VideoFileSource entity) {
+      VideoFileSourceResource resource = instantiateModel(entity);
 
-      final VideoFileSourceResource resource = instantiateModel(entity);
-
-      final UUID eventId = getEventId(entity);
-      final UUID fileSrcId = entity.getFileSrcId();
-      final int framerate = entity.getFramerate();
-      final Resolution resolution = entity.getResolution();
+      UUID fileSrcId = entity.getFileSrcId();
+      int framerate = entity.getFramerate();
+      Resolution resolution = entity.getResolution();
 
       // Add metadata
       resource.setId(fileSrcId);
@@ -115,22 +107,16 @@ public class VideoFileSourceResource extends RepresentationModel<VideoFileSource
       }
 
       resource.add(
-          linkTo(methodOn(EventController.class).getVideoStreamPlaylist(eventId, fileSrcId))
+          linkTo(methodOn(VideoStreamingController.class).getVideoStreamPlaylist(fileSrcId))
               .withRel(LinkRelations.PLAYLIST_REL));
 
       return resource;
     }
 
-    @Nullable
-    private UUID getEventId(@NotNull VideoFileSource entity) {
-      return eventRepository.fetchEventForFileSource(entity).map(Event::getEventId).orElse(null);
-    }
-
     private @Nullable Map<PartIdentifier, VideoFileResource> getVideoFiles(
         @NotNull VideoFileSource fileSource) {
-      final UUID eventId = getEventId(fileSource);
-      final UUID fileSrcId = fileSource.getFileSrcId();
-      final List<VideoFilePack> filePacks = fileSource.getVideoFilePacks();
+      UUID fileSrcId = fileSource.getFileSrcId();
+      List<VideoFilePack> filePacks = fileSource.getVideoFilePacks();
 
       if (filePacks != null && !filePacks.isEmpty()) {
         final VideoFilePack filePack =
@@ -146,8 +132,8 @@ public class VideoFileSourceResource extends RepresentationModel<VideoFileSource
                           VideoFileResource resource = videoFileModeller.toModel(videoFile);
                           resource.add(
                               linkTo(
-                                      methodOn(EventController.class)
-                                          .downloadVideoStream(eventId, fileSrcId, videoFileId))
+                                      methodOn(VideoStreamingController.class)
+                                          .downloadVideoStream(fileSrcId, videoFileId))
                                   .withRel(LinkRelations.STREAM_REL));
                           return resource;
                         }));
@@ -162,7 +148,7 @@ public class VideoFileSourceResource extends RepresentationModel<VideoFileSource
 
       // Add link to master playlist
       resources.add(
-          linkTo(methodOn(EventController.class).getPreferredPlaylist(eventId))
+          linkTo(methodOn(VideoStreamingController.class).getPreferredPlaylist(eventId))
               .withRel(LinkRelations.PREFERRED_PLAYLIST_REL));
       return resources;
     }

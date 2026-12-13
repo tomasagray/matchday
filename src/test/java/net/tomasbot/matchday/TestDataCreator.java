@@ -32,7 +32,6 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Pattern;
 import net.tomasbot.matchday.api.service.*;
 import net.tomasbot.matchday.common.JsonParser;
@@ -87,7 +86,7 @@ public class TestDataCreator {
   }
 
   private static int getRandomNumber(int min, int max) {
-    final int number = (int) ((Math.random() * (min - max)) + min);
+    int number = (int) ((Math.random() * (min - max)) + min);
     return Math.abs(number);
   }
 
@@ -95,9 +94,9 @@ public class TestDataCreator {
       throws IOException {
     logger.info("Attempting to delete: {} test-generated files...", cleanupData.size());
     for (Event event : cleanupData) {
-      final File file = event.getArtwork().getFile().toFile();
+      File file = event.getArtwork().getFile().toFile();
       logger.info("Deleting test-generated Artwork file: {}", file);
-      final boolean deleted = file.delete();
+      boolean deleted = file.delete();
       if (deleted || !file.exists()) {
         logger.info("Successfully deleted file: {}", file);
       } else {
@@ -107,7 +106,7 @@ public class TestDataCreator {
   }
 
   public static String getRandomizedName(@NotNull String name, int start, int end) {
-    final int seed = getRandomNumber(start, end);
+    int seed = getRandomNumber(start, end);
     return String.format("Test Competition %s [%d]", name, seed);
   }
 
@@ -121,21 +120,17 @@ public class TestDataCreator {
 
   private <T> @NotNull DataSource<T> readTestDataSource(@NotNull String filename)
       throws IOException {
-    final String dataSourceJson = ResourceFileReader.readTextResource(filename);
-    final Type type = new TypeReference<PlaintextDataSource<T>>() {}.getType();
-    final PlaintextDataSource<T> testDataSource = JsonParser.fromJson(dataSourceJson, type);
+    String dataSourceJson = ResourceFileReader.readTextResource(filename);
+    Type type = new TypeReference<PlaintextDataSource<T>>() {}.getType();
+    PlaintextDataSource<T> testDataSource = JsonParser.fromJson(dataSourceJson, type);
     assertThat(testDataSource).isNotNull();
 
-    // randomize IDs to avoid collisions
-    testDataSource
-        .getPatternKits()
-        .forEach(patternKit -> patternKit.setId(ThreadLocalRandom.current().nextLong()));
     logger.info("Read test datasource:\n{}", testDataSource);
     return testDataSource;
   }
 
   public @NotNull PatternKit<Event> createEventPatternKitManually(@NotNull String regex) {
-    final PatternKit<Event> patternKit = new PatternKit<>(Event.class);
+    PatternKit<Event> patternKit = new PatternKit<>(Event.class);
     patternKit.setPattern(Pattern.compile(regex, Pattern.UNICODE_CASE));
 
     Map<Integer, String> indexes = new HashMap<>();
@@ -150,9 +145,8 @@ public class TestDataCreator {
   }
 
   public PatternKit<Event> createEventPatternKitFromFile() throws IOException {
-    final String patternKitData =
-        ResourceFileReader.readTextResource("data/test_event_pattern_kit.json");
-    final Type type = new TypeToken<PatternKit<Event>>() {}.getType();
+    String patternKitData = ResourceFileReader.readTextResource("data/test_event_pattern_kit.json");
+    Type type = new TypeToken<PatternKit<Event>>() {}.getType();
     return JsonParser.fromJson(patternKitData, type);
   }
 
@@ -160,7 +154,7 @@ public class TestDataCreator {
 
   @NotNull
   public PatternKit<VideoFileSource> createFileSourcePatternKitManually() {
-    final Pattern pattern =
+    Pattern pattern =
         Pattern.compile(
             "Channel[\\s\\p{L}]*:? ([\\p{L}\\s+-]*) Source[\\p{L}\\s]*:? ([\\p{L}\\d-]*) "
                 + "Language[\\p{L}\\s]*:? ([\\p{L}\\s./]*) Video[\\p{L}\\s]*:? (\\d+) [KkMmbps]* "
@@ -168,7 +162,7 @@ public class TestDataCreator {
                 + "‖ ([\\p{L}\\d]+) ‖ ([\\d.]+) [chanelstro]* Duration[\\p{L}\\s]*:? (\\d+\\p{L}*) "
                 + "Size[\\p{L}\\s]*:? ~?(\\d+)[GgMmBb]* Release[\\p{L}\\s]*:? [HhDd]* (\\d+[pi])",
             Pattern.UNICODE_CASE);
-    final Map<Integer, String> indexes =
+    Map<Integer, String> indexes =
         new HashMap<>(
             Map.of(
                 1,
@@ -193,16 +187,16 @@ public class TestDataCreator {
                 "audioChannels"));
     indexes.putAll(Map.of(11, "approximateDuration", 12, "filesize", 13, "resolution"));
 
-    final PatternKit<VideoFileSource> patternKit = new PatternKit<>(VideoFileSource.class);
+    PatternKit<VideoFileSource> patternKit = new PatternKit<>(VideoFileSource.class);
     patternKit.setPattern(pattern);
     patternKit.setFields(indexes);
     return patternKit;
   }
 
   public PatternKit<VideoFileSource> createFileSourcePatternFromFile() throws IOException {
-    final String patternKitData =
+    String patternKitData =
         ResourceFileReader.readTextResource("data/datasource/test_filesource_pattern_kit.json");
-    final Type type = new TypeToken<PatternKit<VideoFileSource>>() {}.getType();
+    Type type = new TypeToken<PatternKit<VideoFileSource>>() {}.getType();
     return JsonParser.fromJson(patternKitData, type);
   }
 
@@ -215,11 +209,11 @@ public class TestDataCreator {
   @Transactional
   @NotNull
   public Match createTestMatch(@NotNull String name) {
-    final Competition testCompetition =
+    Competition testCompetition =
         createTestCompetition("Competition " + getRandomizedName(name, 100, 1000));
-    final Team homeTeam = createTestTeam("Home Team " + getRandomizedName(name, 10_000, 100_000));
-    final Team awayTeam = createTestTeam("Away Team " + getRandomizedName(name, 10_000, 100_000));
-    final Event testEvent =
+    Team homeTeam = createTestTeam("Home Team " + getRandomizedName(name, 10_000, 100_000));
+    Team awayTeam = createTestTeam("Away Team " + getRandomizedName(name, 10_000, 100_000));
+    Event testEvent =
         Match.builder()
             .date(LocalDateTime.now())
             .competition(testCompetition)
@@ -230,7 +224,7 @@ public class TestDataCreator {
             .build();
 
     // Create file source & event files
-    final VideoFileSource testFileSource = createVideoFileSource();
+    VideoFileSource testFileSource = createVideoFileSource();
     testEvent.getFileSources().add(testFileSource);
     logger.info("Created test Event: {}", testEvent);
     return (Match) eventService.save(testEvent);
@@ -248,14 +242,14 @@ public class TestDataCreator {
   @Transactional
   @NotNull
   public Competition createTestCompetition() {
-    final String name = "TEST COMPETITION " + numGen.nextInt();
+    String name = "TEST COMPETITION " + numGen.nextInt();
     return this.createTestCompetition(name);
   }
 
   @Transactional
   @NotNull
   public Competition createTestCompetition(@NotNull String name) {
-    final Competition competition = new Competition(name);
+    Competition competition = new Competition(name);
     logger.info("Created test competition: {}", competition);
     return competitionService.save(competition);
   }
@@ -263,7 +257,7 @@ public class TestDataCreator {
   @Transactional
   @NotNull
   public Team createTestTeam(@NotNull String name) {
-    final Team team = new Team(name);
+    Team team = new Team(name);
     return teamService.save(team);
   }
 
@@ -274,9 +268,9 @@ public class TestDataCreator {
   }
 
   public VideoFileSource createVideoFileSource() {
-    final int fileSetCount = 1;
-    final List<VideoFilePack> videoFilePacks = createTestVideoFiles(fileSetCount);
-    final String testChannel = "Test Channel " + getRandomNumber(0, 10);
+    int fileSetCount = 1;
+    List<VideoFilePack> videoFilePacks = createTestVideoFiles(fileSetCount);
+    String testChannel = "Test Channel " + getRandomNumber(0, 10);
     Long filesize = FileSize.ofGigabytes(getRandomNumber(8, 16));
     long videoBitrate = getRandomNumber(8, 10) * 1_000L;
     return VideoFileSource.builder()
@@ -289,7 +283,7 @@ public class TestDataCreator {
         .build();
   }
 
-  public @NotNull List<VideoFilePack> createTestVideoFiles(final int count) {
+  public @NotNull List<VideoFilePack> createTestVideoFiles(int count) {
     List<VideoFilePack> videoFiles = new ArrayList<>();
     for (int i = 0; i < count; ++i) {
       URL preMatchUrl = getPreMatchUrl();
@@ -302,11 +296,11 @@ public class TestDataCreator {
       assertThat(secondHalfUrl).isNotNull();
       assertThat(postMatchUrl).isNotNull();
 
-      final VideoFile preMatch = new VideoFile(PRE_MATCH, preMatchUrl);
-      final VideoFile firstHalf = new VideoFile(FIRST_HALF, firstHalfUrl);
-      final VideoFile secondHalf = new VideoFile(SECOND_HALF, secondHalfUrl);
-      final VideoFile postMatch = new VideoFile(POST_MATCH, postMatchUrl);
-      final VideoFilePack pack = new VideoFilePack();
+      VideoFile preMatch = new VideoFile(PRE_MATCH, preMatchUrl);
+      VideoFile firstHalf = new VideoFile(FIRST_HALF, firstHalfUrl);
+      VideoFile secondHalf = new VideoFile(SECOND_HALF, secondHalfUrl);
+      VideoFile postMatch = new VideoFile(POST_MATCH, postMatchUrl);
+      VideoFilePack pack = new VideoFilePack();
       pack.put(preMatch);
       pack.put(firstHalf);
       pack.put(secondHalf);
@@ -336,9 +330,9 @@ public class TestDataCreator {
         BASE_URL + "/data/Euro_2020_-_France_vs._Switzerland/20210628-FRA-SWI-EK20_ETPEN.ts");
   }
 
-  private @Nullable URL getTestUrl(@NotNull final String url) {
+  private @Nullable URL getTestUrl(@NotNull String url) {
     try {
-      final String seed = "?rSeed=" + UUID.randomUUID();
+      String seed = "?rSeed=" + UUID.randomUUID();
       return new URL(url + seed);
     } catch (MalformedURLException e) {
       logger.error("Error creating test URL: {}", e.getMessage(), e);
@@ -353,11 +347,9 @@ public class TestDataCreator {
   public FileServerUser createTestFileServerUser() {
     try {
       // ensure different userdata each time
-      final String username =
-          String.format("user-%s@server.com", numGen.nextInt(Integer.MAX_VALUE));
-      final String password = String.format("password-%s", numGen.nextInt(Integer.MAX_VALUE));
-      final FileServerUser user =
-          new FileServerUser(username, password, TestFileServerPlugin.PLUGIN_ID);
+      String username = String.format("user-%s@server.com", numGen.nextInt(Integer.MAX_VALUE));
+      String password = String.format("password-%s", numGen.nextInt(Integer.MAX_VALUE));
+      FileServerUser user = new FileServerUser(username, password, TestFileServerPlugin.PLUGIN_ID);
       //    user.setLoggedIntoServer(TestFileServerPlugin.pluginId, new ArrayList<>());
       return userService.login(user);
     } catch (IOException e) {
@@ -368,11 +360,11 @@ public class TestDataCreator {
   @Transactional
   public Highlight createHighlightShow() {
     // Create test highlight show
-    final Competition testCompetition = createTestCompetition();
-    final Fixture testFixture = new Fixture(numGen.nextInt(34));
-    final Season testSeason = new Season();
+    Competition testCompetition = createTestCompetition();
+    Fixture testFixture = new Fixture(numGen.nextInt(34));
+    Season testSeason = new Season();
 
-    final Highlight highlight =
+    Highlight highlight =
         Highlight.highlightBuilder()
             .competition(testCompetition)
             .fixture(testFixture)

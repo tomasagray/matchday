@@ -19,7 +19,6 @@
 
 package net.tomasbot.matchday.api.service;
 
-import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
@@ -30,9 +29,6 @@ import net.tomasbot.matchday.model.Event;
 import net.tomasbot.matchday.model.Event.EventSorter;
 import net.tomasbot.matchday.model.Highlight;
 import net.tomasbot.matchday.model.Match;
-import net.tomasbot.matchday.model.video.VideoFileSource;
-import net.tomasbot.matchday.model.video.VideoPlaylist;
-import net.tomasbot.matchday.model.video.VideoStreamLocatorPlaylist;
 import org.hibernate.Hibernate;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.data.domain.Example;
@@ -123,10 +119,6 @@ public class EventService implements EntityService<Event, UUID> {
     return events;
   }
 
-  public Optional<Collection<VideoFileSource>> fetchVideoFileSources(@NotNull UUID eventId) {
-    return fetchById(eventId).map(Event::getFileSources);
-  }
-
   public Optional<Event> fetchEventLike(@NotNull Event event) {
     return eventRepository.findOne(Example.of(event));
   }
@@ -188,48 +180,5 @@ public class EventService implements EntityService<Event, UUID> {
   @Override
   public void deleteAll(@NotNull Iterable<? extends Event> events) {
     eventRepository.deleteAll(events);
-  }
-
-  public Optional<VideoPlaylist> getPreferredPlaylist(@NotNull UUID eventId) {
-    return fetchById(eventId).flatMap(streamingService::getBestVideoStreamPlaylist);
-  }
-
-  public Optional<VideoPlaylist> getVideoStreamPlaylist(
-      @NotNull UUID eventId, @NotNull UUID fileSrcId) {
-    return fetchById(eventId)
-        .flatMap(event -> streamingService.beginStreamingVideo(event, fileSrcId));
-  }
-
-  public VideoFileSource updateVideoFileSource(
-      @NotNull UUID eventId, @NotNull VideoFileSource source) {
-    return fetchVideoFileSources(eventId)
-        .map(sources -> streamingService.addOrUpdateVideoSource(sources, source))
-        .orElseThrow(() ->
-            new IllegalArgumentException(
-                "Trying to update Video source for non-existent Event: " + eventId));
-  }
-
-  public void deleteVideoFileSource(@NotNull UUID eventId, @NotNull UUID fileSrcId)
-      throws IOException {
-    Optional<Event> eventOptional = fetchById(eventId);
-    if (eventOptional.isPresent()) {
-      Set<VideoFileSource> fileSources = eventOptional.get().getFileSources();
-      fileSources.removeIf(source -> fileSrcId.equals(source.getFileSrcId()));
-
-      Optional<VideoStreamLocatorPlaylist> playlistOptional =
-          streamingService.getPlaylistForFileSource(fileSrcId);
-      if (playlistOptional.isPresent()) {
-        VideoStreamLocatorPlaylist playlist = playlistOptional.get();
-        streamingService.deleteAllVideoData(playlist);
-      }
-    } else {
-      throw new IllegalArgumentException("Event does not exist: " + eventId);
-    }
-  }
-
-  public Optional<VideoPlaylist> downloadVideoStream(
-      UUID eventId, UUID fileSrcId, UUID videoFileID) {
-    return fetchById(eventId)
-        .flatMap(event -> videoStreamingService.downloadVideoStream(event, fileSrcId, videoFileID));
   }
 }

@@ -23,19 +23,11 @@ import static net.tomasbot.matchday.common.Constants.LinkRelations.NEXT_LINK;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
-import java.io.IOException;
-import java.util.UUID;
 import net.tomasbot.matchday.api.resource.EventsResource;
 import net.tomasbot.matchday.api.resource.EventsResource.EventsModeller;
-import net.tomasbot.matchday.api.resource.VideoFileSourceResource;
-import net.tomasbot.matchday.api.resource.VideoPlaylistResource;
 import net.tomasbot.matchday.api.service.EventService;
 import net.tomasbot.matchday.model.Event;
-import net.tomasbot.matchday.model.video.VideoFileSource;
-import org.jetbrains.annotations.NotNull;
 import org.springframework.data.domain.Page;
-import org.springframework.hateoas.CollectionModel;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -45,24 +37,10 @@ public class EventController {
 
   private final EventService eventService;
   private final EventsModeller eventAssembler;
-  private final VideoFileSourceResource.VideoSourceModeller fileSourceAssembler;
-  private final VideoPlaylistResource.VideoPlaylistResourceAssembler playlistAssembler;
 
-  EventController(
-      EventService eventService,
-      EventsModeller eventAssembler,
-      VideoFileSourceResource.VideoSourceModeller fileSourceAssembler,
-      VideoPlaylistResource.VideoPlaylistResourceAssembler playlistAssembler) {
+  EventController(EventService eventService, EventsModeller eventAssembler) {
     this.eventService = eventService;
     this.eventAssembler = eventAssembler;
-    this.fileSourceAssembler = fileSourceAssembler;
-    this.playlistAssembler = playlistAssembler;
-  }
-
-  @NotNull
-  private static RuntimeException getPlaylistError(UUID fileSrcId) {
-    final String msg = "Could not create playlist for VideoFileSource: " + fileSrcId;
-    return new IllegalArgumentException(msg);
   }
 
   @ResponseBody
@@ -81,81 +59,5 @@ public class EventController {
               .withRel(NEXT_LINK));
 
     return ResponseEntity.ok(resource);
-  }
-
-  // TODO: move to VideoStreamingController
-  @RequestMapping(
-      value = {"/event/{eventId}/video"},
-      method = RequestMethod.GET)
-  public ResponseEntity<CollectionModel<VideoFileSourceResource>> getVideoResources(
-      @PathVariable final UUID eventId) {
-    return eventService
-        .fetchVideoFileSources(eventId)
-        .map(sources -> fileSourceAssembler.toCollectionModel(eventId, sources))
-        .map(ResponseEntity::ok)
-        .orElse(ResponseEntity.notFound().build());
-  }
-
-  @RequestMapping(
-      value = "/event/{eventId}/video/stream/update",
-      method = RequestMethod.PATCH,
-      produces = MediaType.APPLICATION_JSON_VALUE,
-      consumes = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<VideoFileSourceResource> updateVideoStream(
-      @PathVariable UUID eventId, @RequestBody VideoFileSourceResource resource) {
-    VideoFileSource source = fileSourceAssembler.fromModel(resource);
-    VideoFileSource updated = eventService.updateVideoFileSource(eventId, source);
-    VideoFileSourceResource model = fileSourceAssembler.toModel(updated);
-    return ResponseEntity.ok(model);
-  }
-
-  @RequestMapping(
-      value = "/event/{eventId}/video/stream/{fileSrcId}/delete",
-      method = RequestMethod.DELETE)
-  public ResponseEntity<?> deleteVideoSource(
-      @PathVariable UUID eventId, @PathVariable UUID fileSrcId) throws IOException {
-    eventService.deleteVideoFileSource(eventId, fileSrcId);
-    return ResponseEntity.ok().build();
-  }
-
-  @RequestMapping(
-      value = "/event/{eventId}/video/playlist/preferred",
-      method = RequestMethod.GET,
-      produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<VideoPlaylistResource> getPreferredPlaylist(
-      @PathVariable final UUID eventId) {
-    return eventService
-        .getPreferredPlaylist(eventId)
-        .map(playlistAssembler::toModel)
-        .map(ResponseEntity::ok)
-        .orElse(ResponseEntity.notFound().build());
-  }
-
-  @RequestMapping(
-      value = "/event/{eventId}/video/stream/{fileSrcId}/playlist",
-      method = RequestMethod.GET,
-      produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<VideoPlaylistResource> getVideoStreamPlaylist(
-      @PathVariable("eventId") UUID eventId, @PathVariable("fileSrcId") UUID fileSrcId) {
-    return eventService
-        .getVideoStreamPlaylist(eventId, fileSrcId)
-        .map(playlistAssembler::toModel)
-        .map(ResponseEntity::ok)
-        .orElseThrow(() -> getPlaylistError(fileSrcId));
-  }
-
-  @RequestMapping(
-      value = "/event/{eventId}/video/stream/{fileSrcId}/{videoFileId}/stream",
-      method = RequestMethod.POST,
-      produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<?> downloadVideoStream(
-      @PathVariable("eventId") UUID eventId,
-      @PathVariable("fileSrcId") UUID fileSrcId,
-      @PathVariable("videoFileId") UUID videoFileID) {
-    return eventService
-        .downloadVideoStream(eventId, fileSrcId, videoFileID)
-        .map(playlistAssembler::toModel)
-        .map(ResponseEntity::ok)
-        .orElseThrow(() -> getPlaylistError(fileSrcId));
   }
 }

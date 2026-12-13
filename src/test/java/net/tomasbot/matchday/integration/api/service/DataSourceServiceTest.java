@@ -48,13 +48,13 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 @TestMethodOrder(OrderAnnotation.class)
 class DataSourceServiceTest {
 
-  private static final Logger logger = LogManager.getLogger(DataSourceServiceTest.class);
+  private static Logger logger = LogManager.getLogger(DataSourceServiceTest.class);
 
-  private final TestDataCreator testDataCreator;
-  private final DataSourceService dataSourceService;
-  private final EventService eventService;
-  private final EntityServiceRegistry serviceRegistry;
-  private final BloggerTestEntityService testEntityService;
+  private TestDataCreator testDataCreator;
+  private DataSourceService dataSourceService;
+  private EventService eventService;
+  private EntityServiceRegistry serviceRegistry;
+  private BloggerTestEntityService testEntityService;
 
   @Autowired
   public DataSourceServiceTest(
@@ -78,27 +78,25 @@ class DataSourceServiceTest {
   @Order(1)
   @SuppressWarnings("unchecked cast")
   void addDataSource() throws IOException {
-    final List<DataSource<?>> preliminaryDataSources = dataSourceService.fetchAll();
+    List<DataSource<?>> preliminaryDataSources = dataSourceService.fetchAll();
     logger.info("Before adding, there are: {} DataSources", preliminaryDataSources.size());
     logger.info("Preliminary DataSources:\n{}", preliminaryDataSources);
 
-    final PlaintextDataSource<?> testDataSource =
+    PlaintextDataSource<?> testDataSource =
         (PlaintextDataSource<?>) testDataCreator.readTestLiveDataSource();
     logger.info("Read test DataSource:\n{}", testDataSource);
-    final List<PatternKit<?>> testPatternKitPack = testDataSource.getPatternKits();
+    List<PatternKit<?>> testPatternKitPack = testDataSource.getPatternKits();
     assertThat(testPatternKitPack).isNotNull();
 
-    final DataSource<Event> addedDataSource =
-        (DataSource<Event>) dataSourceService.save(testDataSource);
+    DataSource<Event> addedDataSource = (DataSource<Event>) dataSourceService.save(testDataSource);
     logger.info("Added DataSource to database:\n{}", addedDataSource);
 
     assertThat(addedDataSource).isNotNull();
     assertThat(addedDataSource.getBaseUri()).isEqualTo(testDataSource.getBaseUri());
-    final PlaintextDataSource<Event> plaintextDataSource =
-        (PlaintextDataSource<Event>) addedDataSource;
-    final List<PatternKit<?>> patternKitPack = plaintextDataSource.getPatternKits();
+    PlaintextDataSource<Event> plaintextDataSource = (PlaintextDataSource<Event>) addedDataSource;
+    List<PatternKit<?>> patternKitPack = plaintextDataSource.getPatternKits();
     assertThat(patternKitPack).isNotNull();
-    final List<PatternKit<? extends Event>> eventPatternKits =
+    List<PatternKit<? extends Event>> eventPatternKits =
         plaintextDataSource.getPatternKitsFor(Event.class);
     assertThat(eventPatternKits).isNotNull();
     assertThat(eventPatternKits.size())
@@ -110,17 +108,17 @@ class DataSourceServiceTest {
   @Order(2)
   @Disabled
   void refreshAllDataSources() throws IOException {
-    final int expectedEventCount = 1;
+    int expectedEventCount = 1;
 
-    final SnapshotRequest testRequest = SnapshotRequest.builder().build();
+    SnapshotRequest testRequest = SnapshotRequest.builder().build();
     logger.info("Testing Data Source Service refresh with Snapshot Request:\n{}", testRequest);
 
-    final SnapshotRequest testResult = dataSourceService.refreshAllDataSources(testRequest);
+    SnapshotRequest testResult = dataSourceService.refreshAllDataSources(testRequest);
     assertThat(testResult).isEqualTo(testRequest);
 
     // Ensure some data was collected by request
-    final List<Event> events = eventService.fetchAll();
-    final int actualEventCount = events.size();
+    List<Event> events = eventService.fetchAll();
+    int actualEventCount = events.size();
     assertThat(actualEventCount).isGreaterThanOrEqualTo(expectedEventCount);
   }
 
@@ -130,7 +128,11 @@ class DataSourceServiceTest {
   void testUrlRefresh() throws IOException {
     // given
     DataSource<BloggerTestEntity> dataSource = testDataCreator.readTestBloggerDataSource();
+    // save only if necessary
+    //    if (dataSource.getDataSourceId() == null)
+    dataSource.setDataSourceId(null);
     dataSourceService.save(dataSource);
+
     serviceRegistry.registerService(BloggerTestEntity.class, testEntityService);
     URL testUrl = new URL("https://mdbloggertest1.blogspot.com/2023/09/post-9.html");
 

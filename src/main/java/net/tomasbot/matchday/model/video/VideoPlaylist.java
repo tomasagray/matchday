@@ -29,12 +29,10 @@ import org.jetbrains.annotations.NotNull;
 public class VideoPlaylist {
 
   private final Map<Long, PartIdentifier> locatorIds = new HashMap<>();
-  private UUID eventId;
   private UUID fileSrcId;
   private String title;
 
-  public VideoPlaylist(@NotNull UUID eventId, @NotNull UUID fileSrcId) {
-    this.eventId = eventId;
+  public VideoPlaylist(@NotNull UUID fileSrcId) {
     this.fileSrcId = fileSrcId;
   }
 

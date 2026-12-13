@@ -89,11 +89,6 @@
       "name": "system.vpn.management.port",
       "type": "java.lang.String",
       "description": "Telnet port for control of the VPN service."
-    },
-    {
-      "name": "application.api.version",
-      "type": "java.lang.String",
-      "description": "Version string for the API."
     }
   ]
 }

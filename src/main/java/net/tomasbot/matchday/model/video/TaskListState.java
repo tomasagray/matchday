@@ -21,6 +21,7 @@ package net.tomasbot.matchday.model.video;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +38,7 @@ import org.jetbrains.annotations.NotNull;
 @Entity
 public class TaskListState extends StreamJobState {
 
-  @OneToMany(cascade = CascadeType.ALL)
+  @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
   private final List<TaskState> taskStates = new ArrayList<>();
 
   public void addTaskState(@NotNull TaskState state) {

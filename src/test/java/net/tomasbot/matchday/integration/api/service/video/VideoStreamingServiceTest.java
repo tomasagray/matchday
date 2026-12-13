@@ -187,7 +187,7 @@ class VideoStreamingServiceTest {
         testFileSrcId);
 
     final Optional<VideoPlaylist> playlistOptional =
-        streamingService.beginStreamingVideo(testMatch, testFileSrcId);
+        streamingService.beginStreamingVideo(testFileSrcId);
     assertThat(playlistOptional).isPresent();
     videoStorageDirs.add(baseVideoStorage + "\\" + testFileSrcId); // for cleanup
 
@@ -198,7 +198,7 @@ class VideoStreamingServiceTest {
     assertThat(videoPlaylist.getLocatorIds().size()).isNotZero();
 
     final Optional<VideoPlaylist> afterCreatingStreamPlaylist =
-        streamingService.beginStreamingVideo(testMatch, testFileSrcId);
+        streamingService.beginStreamingVideo(testFileSrcId);
     assertThat(afterCreatingStreamPlaylist).isNotNull().isPresent();
     if (afterCreatingStreamPlaylist.isPresent()) {
       final VideoPlaylist playlist = afterCreatingStreamPlaylist.get();
@@ -346,7 +346,7 @@ class VideoStreamingServiceTest {
         "Beginning test stream for file source stream killing with file source ID: {}", fileSrcId);
 
     final Optional<VideoPlaylist> playlistOptional =
-        streamingService.beginStreamingVideo(testMatch, fileSrcId);
+        streamingService.beginStreamingVideo(fileSrcId);
     assertThat(playlistOptional).isPresent();
     final VideoPlaylist videoPlaylist = playlistOptional.get();
     logger.info("Using playlist: {}", videoPlaylist);

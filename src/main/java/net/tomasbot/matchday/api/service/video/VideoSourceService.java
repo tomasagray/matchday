@@ -1,5 +1,6 @@
 package net.tomasbot.matchday.api.service.video;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -49,6 +50,18 @@ public class VideoSourceService implements EntityService<VideoFileSource, UUID> 
   @Override
   public List<VideoFileSource> fetchAll() {
     return repository.findAll();
+  }
+
+  public Collection<VideoFileSource> fetchContaining(@NotNull UUID sourceId) {
+    return fetchById(sourceId)
+        .map(repository::findContaining)
+        .orElseThrow(() ->
+            new IllegalArgumentException(
+                "Could not find collection containing Video File Source: " + sourceId));
+  }
+
+  public Collection<VideoFileSource> fetchContaining(@NotNull VideoFileSource source) {
+    return repository.findContaining(source);
   }
 
   @Override

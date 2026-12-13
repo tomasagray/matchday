@@ -19,10 +19,17 @@
 
 package net.tomasbot.matchday.db;
 
+import java.util.Collection;
 import java.util.UUID;
 import net.tomasbot.matchday.model.video.VideoFileSource;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface VideoFileSrcRepository extends JpaRepository<VideoFileSource, UUID> {}
+public interface VideoFileSrcRepository extends JpaRepository<VideoFileSource, UUID> {
+
+  @Query("SELECT ev.fileSources FROM Event ev WHERE :source MEMBER OF ev.fileSources")
+  Collection<VideoFileSource> findContaining(@NotNull VideoFileSource source);
+}

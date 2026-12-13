@@ -44,7 +44,7 @@ public class VideoStreamLocatorPlaylist {
 
   @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
   @Fetch(FetchMode.SUBSELECT)
-  private final List<VideoStreamLocator> streamLocators = new ArrayList<>();
+  private List<VideoStreamLocator> streamLocators = new ArrayList<>();
 
   @Convert(converter = PathConverter.class)
   private final Path storageLocation;

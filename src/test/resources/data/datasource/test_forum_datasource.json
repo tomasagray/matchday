@@ -1,6 +1,5 @@
 {
   "pluginId": "7e230b0d-45a3-4738-8a43-c3b1d6f61df4",
-  "dataSourceId": "481826b7-6622-4690-bba2-ddc6119e1725",
   "clazz": "net.tomasbot.matchday.model.Match",
   "title": "Test DataSource for Forum Plugin",
   "baseUri": "http://hal9000:7000/forum/forum_event_list.htm",
@@ -9,7 +8,6 @@
   "patternKits": [
     {
       "clazz": "net.tomasbot.matchday.model.video.VideoFile",
-      "id": 1,
       "pattern": {
         "pattern": "[1st2ndFirSeco-]+ Half|[Postre]+-Match|Extra-[Tt]ime [\\/ Penalties]*",
         "flags": 64
@@ -20,7 +18,6 @@
     },
     {
       "clazz": "net.tomasbot.matchday.model.Match",
-      "id": 3,
       "pattern": {
         "pattern": "([\\p{L}\\s\\d\\.-]+) (\\d{2,4}\\/\\d{2,4}) [-Matchdy\\s]* (\\d+) - (\\d{2}\\/\\d{2}\\/\\d{2,4})[\\s-]* ([\\p{L}\\s\\d\\.-]+) v[s\\.] ([\\p{L}\\s\\d\\.-]+)",
         "flags": 64
@@ -36,7 +33,6 @@
     },
     {
       "clazz": "net.tomasbot.matchday.model.Match",
-      "id": 4,
       "pattern": {
         "pattern": "([\\p{L}\\s\\d\\.-]+) (\\d{2}\\/\\d{2}) -([SemiFinalLegstndrdth\\d\\s-]*) (\\d{1,2}[\\p{L}\\s]+) - ([\\p{L}\\s\\d\\.-]+) v[s\\.] ([\\p{L}\\s\\d\\.-]+) - (\\d{1,2}\\/\\d{1,2}\\/\\d{2,4})",
         "flags": 64
@@ -52,7 +48,6 @@
     },
     {
       "clazz": "net.tomasbot.matchday.model.Match",
-      "id": 5,
       "pattern": {
         "pattern": "([\\p{L}\\s\\d\\.-]+) (\\d{2,4}\\/\\d{2,4}) [-Matchdy\\s]*(\\d+) - ([\\p{L}\\s\\d\\.-]+) v[s\\.] ([\\p{L}\\s\\d\\.-]+) - (\\d{2}\\/\\d{2}\\/\\d{2,4})",
         "flags": 64
@@ -68,7 +63,6 @@
     },
     {
       "clazz": "net.tomasbot.matchday.model.Match",
-      "id": 6,
       "pattern": {
         "pattern": "([\\p{L}\\s\\d\\.-]+) (\\d{2,4}\\/\\d{2,4}) - ([\\w\\d\\s]+) - (\\d{2}\\/\\d{2}\\/\\d{2,4}) ([\\p{L}\\s\\d\\.-]+) v[s\\.] ([\\p{L}\\s\\d\\.-]+)",
         "flags": 64
@@ -84,7 +78,6 @@
     },
     {
       "clazz": "net.tomasbot.matchday.model.Match",
-      "id": 7,
       "pattern": {
         "pattern": "([\\p{L}\\s\\d\\.-]+) (\\d{2,4}\\/\\d{2,4}) - ([\\w\\s]+) - (\\d{2}\\/\\d{2}\\/\\d{2,4}) ([\\p{L}\\s\\d\\.-]+) v[s\\.] ([\\p{L}\\s\\d\\.-]+)",
         "flags": 64
@@ -100,7 +93,6 @@
     },
     {
       "clazz": "java.net.URL",
-      "id": 8,
       "pattern": {
         "pattern": "^http[s]?://[\\p{L}.]*filefox.cc/[\\w]+/[\\w-]*.(mkv|ts)",
         "flags": 64
@@ -111,7 +103,6 @@
     },
     {
       "clazz": "net.tomasbot.matchday.model.Match",
-      "id": 9,
       "pattern": {
         "pattern": "([\\p{L}\\s\\d\\.-]+) (\\d{2}\\/\\d{2}) - ([\\w\\d\\s-]*\\d*) - (\\d{1,2}\\/\\d{1,2}\\/\\d{2,4}) ([\\p{L}\\s\\d\\.-]+) v[s\\.] ([\\p{L}\\s\\d\\.-]+)",
         "flags": 64
@@ -127,7 +118,6 @@
     },
     {
       "clazz": "net.tomasbot.matchday.model.Match",
-      "id": 10,
       "pattern": {
         "pattern": "([\\p{L}\\s\\d\\.-]+) (\\d{2}\\/\\d{2}) - ([\\w\\s-]+) - (\\d{2}\\/\\d{2}\\/\\d{2,4}) ([\\p{L}\\d\\s\\.-]+) v[s\\.]? ([\\p{L}\\d\\s\\.-]+)",
         "flags": 64
@@ -143,7 +133,6 @@
     },
     {
       "clazz": "net.tomasbot.matchday.model.Match",
-      "id": 11,
       "pattern": {
         "pattern": "([\\p{L}\\s\\d\\.-]+) (\\d{2,4}\\/\\d{2,4}) - [\\w\\s]+([\\d]+) - ([\\w\\s]+) - (\\d{2}\\/\\d{2}\\/\\d{2,4}) ([\\p{L}\\s\\d\\.-]+) v[s\\.]+ ([\\p{L}\\s\\d\\.-]+)",
         "flags": 64
@@ -159,7 +148,6 @@
     },
     {
       "clazz": "net.tomasbot.matchday.model.Match",
-      "id": 12,
       "pattern": {
         "pattern": "([\\p{L}\\s\\.-]+) (\\d{2,4}\\/\\d{2,4}) - ([\\w\\s-]+) - (\\d{2}\\/\\d{2}\\/\\d{2,4}) ([\\p{L}\\s\\d\\.-]+) v[s\\.]+ ([\\p{L}\\s\\d\\.-]+)",
         "flags": 64
@@ -175,7 +163,6 @@
     },
     {
       "clazz": "net.tomasbot.matchday.model.Match",
-      "id": 13,
       "pattern": {
         "pattern": "([\\p{L}\\s\\d\\.-]+) - (\\d{2}\\/\\d{2}\\/\\d{2,4}) ([\\p{L}\\s\\d\\.-]+) v[s\\.]+ ([\\p{L}\\s\\d\\.-]+)",
         "flags": 64
@@ -189,7 +176,6 @@
     },
     {
       "clazz": "net.tomasbot.matchday.model.video.VideoFileSource",
-      "id": 14,
       "pattern": {
         "pattern": "Channel[\\s\\p{L}]*:? ([\\p{L}\\d\\s\\.+-]*) Source[\\p{L}\\s]*:? ([\\p{L}\\s\\d-]*) Language[\\p{L}\\s]*:? [\\d.\\s]*([\\p{L}]+)[\\/\\s\\d\\.\\p{L}]* Video[\\p{L}\\s]*:? (\\d+) [KkMmbps]* \\| ([\\w\\.]+) \\| (\\d+)[fps]* Audio[\\s]*:? (\\d+)[\\sKkMmbps]+ \\| ([\\p{L}\\d\\s]+) \\| ([\\d.]+) [chanelstro]* Duration[\\p{L}\\s]*:? (\\d+\\p{L}*) Size[\\p{L}\\s]*:? ~?(\\d+)[GgMmBb]* Release[\\p{L}\\s]*:? [\\w\\s\\d(]+([\\d]{4}[pi])\\)?",
         "flags": 64
@@ -212,7 +198,6 @@
     },
     {
       "clazz": "net.tomasbot.matchday.model.video.VideoFile",
-      "id": 15,
       "pattern": {
         "pattern": "Full Coverage",
         "flags": 64

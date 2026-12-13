@@ -1,5 +1,4 @@
 {
-  "dataSourceId": "718d9c24-8b26-44fa-9fa9-f5c7bfb4ca42",
   "clazz": "net.tomasbot.matchday.unit.plugin.datasource.blogger.BloggerTestEntity",
   "title": "Blogger Plugin Test DataSource",
   "baseUri": "https://mdbloggertest1.blogspot.com/",
@@ -7,7 +6,6 @@
   "enabled": true,
   "patternKits": [
     {
-      "id": 1,
       "clazz": "net.tomasbot.matchday.unit.plugin.datasource.blogger.BloggerTestEntity",
       "pattern": {
         "pattern": "Title: ([^\\n]*) Text: ([^\\n]*) Published: (\\d+\\/\\d+\\/\\d+)"

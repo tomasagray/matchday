@@ -19,6 +19,8 @@ import net.tomasbot.matchday.model.video.VideoFile;
 import net.tomasbot.matchday.model.video.VideoStreamLocator;
 import net.tomasbot.matchday.model.video.VideoStreamingError;
 import net.tomasbot.matchday.plugin.io.ffmpeg.FFmpegPlugin;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
@@ -26,6 +28,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class VideoStreamer {
 
+  private static final Logger logger = LogManager.getLogger(VideoStreamer.class);
   private static final int STREAM_DELAY_MS = 50;
 
   private final VideoFileService videoFileService;
@@ -82,8 +85,12 @@ public class VideoStreamer {
 
       return CompletableFuture.completedFuture(locatorId);
     } catch (Throwable e) {
-      setLocatorErrorState(streamLocator, e);
-      throw new VideoStreamingException(e);
+      // log error first before updating locator state, or the log message is lost
+      VideoStreamingException error = new VideoStreamingException(e);
+      logger.error("Video streaming error: {}", e.getMessage(), error);
+
+      setLocatorErrorState(streamLocator, error);
+      throw error;
     } finally {
       if (onComplete != null) onComplete.run();
     }

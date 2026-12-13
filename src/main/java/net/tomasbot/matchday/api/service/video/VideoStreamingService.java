@@ -33,6 +33,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
 public class VideoStreamingService {
 
   private final VideoFileSelectorService selectorService;
@@ -60,6 +61,7 @@ public class VideoStreamingService {
     return videoFile != null && videoFileId.equals(videoFile.getFileId());
   }
 
+  // === Retrieval ===
   public List<VideoStreamLocatorPlaylist> fetchAllPlaylists() {
     return playlistService.getAllVideoStreamPlaylists();
   }
@@ -69,12 +71,14 @@ public class VideoStreamingService {
   }
 
   public Optional<VideoPlaylist> getBestVideoStreamPlaylist(@NotNull Event event) {
-    final Optional<VideoStreamLocatorPlaylist> existingStream = findExistingStream(event);
-    final VideoFileSource fileSource =
+    Optional<VideoStreamLocatorPlaylist> existingStream = findExistingStream(event);
+
+    VideoFileSource fileSource =
         existingStream.isPresent()
             ? existingStream.get().getFileSource()
             : selectorService.getBestFileSource(event);
-    return beginStreamingVideo(event, fileSource.getFileSrcId());
+
+    return beginStreamingVideo(fileSource.getFileSrcId());
   }
 
   /**
@@ -93,9 +97,21 @@ public class VideoStreamingService {
         .findFirst();
   }
 
-  public Optional<VideoPlaylist> beginStreamingVideo(
-      @NotNull Event event, @NotNull UUID fileSrcId) {
-    return getOrCreateVideoStreamPlaylist(event, fileSrcId)
+  public int getActiveStreamingTaskCount() {
+    return videoStreamManager.getActiveStreamCount();
+  }
+
+  public Optional<VideoStreamLocatorPlaylist> getPlaylistForFileSource(@NotNull UUID fileSrcId) {
+    return playlistService.getVideoStreamPlaylistFor(fileSrcId);
+  }
+
+  public Optional<VideoStreamLocator> getVideoStreamLocator(Long streamLocatorId) {
+    return locatorService.getStreamLocator(streamLocatorId);
+  }
+
+  // === Streaming ===
+  public Optional<VideoPlaylist> beginStreamingVideo(@NotNull UUID fileSrcId) {
+    return getOrCreateVideoStreamPlaylist(fileSrcId)
         .map(playlist -> {
           Collection<VideoStreamLocator> streamJobs = getStreamJobs(playlist);
           videoStreamManager.queueStreamJobs(streamJobs);
@@ -106,8 +122,8 @@ public class VideoStreamingService {
   }
 
   public Optional<VideoPlaylist> downloadVideoStream(
-      @NotNull Event event, @NotNull UUID fileSrcId, @NotNull UUID videoFileId) {
-    Optional<VideoPlaylist> playlistOptional = getOrCreateVideoStreamPlaylist(event, fileSrcId);
+      @NotNull UUID fileSrcId, @NotNull UUID videoFileId) {
+    Optional<VideoPlaylist> playlistOptional = getOrCreateVideoStreamPlaylist(fileSrcId);
 
     if (playlistOptional.isPresent()) {
       final VideoPlaylist videoPlaylist = playlistOptional.get();
@@ -121,6 +137,7 @@ public class VideoStreamingService {
               .orElse(createLocatorFor(fileSrcId, videoFileId));
       videoStreamManager.queueStreamJob(streamLocator);
     }
+
     return playlistOptional;
   }
 
@@ -142,19 +159,16 @@ public class VideoStreamingService {
   /**
    * Get the most recent video stream playlist for the given file source
    *
-   * @param fileSrcId The ID of the VideoFileSource
+   * @param sourceId The ID of the VideoFileSource
    * @return An Optional containing the playlist, if one was found; empty indicates one is being
    *     created
    */
-  private Optional<VideoPlaylist> getOrCreateVideoStreamPlaylist(
-      @NotNull Event event, @NotNull UUID fileSrcId) {
-    final VideoFileSource videoFileSource = event.getFileSource(fileSrcId);
-    return videoFileSource != null
-        ? videoStreamManager
-            .getLocalStreamFor(fileSrcId)
-            .or(() -> Optional.of(createVideoStream(videoFileSource)))
-            .map(playlist -> renderPlaylist(event.getEventId(), playlist))
-        : Optional.empty();
+  private Optional<VideoPlaylist> getOrCreateVideoStreamPlaylist(@NotNull UUID sourceId) {
+    videoSourceService.fetchById(sourceId);
+    return videoStreamManager
+        .getLocalStreamFor(sourceId)
+        .or(() -> videoSourceService.fetchById(sourceId).map(this::createVideoStream))
+        .map(this::renderPlaylist);
   }
 
   private @NotNull @Unmodifiable Collection<VideoStreamLocator> getStreamJobs(
@@ -179,10 +193,20 @@ public class VideoStreamingService {
         && !videoStreamManager.isStreaming(locator.getStreamLocatorId());
   }
 
-  public @NotNull VideoPlaylist renderPlaylist(
-      @NotNull UUID eventId, @NotNull VideoStreamLocatorPlaylist playlist) {
+  /**
+   * Create playlist & asynchronously begin playlist stream
+   *
+   * @param videoFileSource Video source from which to create playlist
+   * @return The video playlist
+   */
+  public @NotNull VideoStreamLocatorPlaylist createVideoStream(
+      @NotNull VideoFileSource videoFileSource) {
+    return videoStreamManager.createVideoStreamFrom(videoFileSource);
+  }
+
+  public @NotNull VideoPlaylist renderPlaylist(@NotNull VideoStreamLocatorPlaylist playlist) {
     final UUID fileSrcId = playlist.getFileSource().getFileSrcId();
-    final VideoPlaylist videoPlaylist = new VideoPlaylist(eventId, fileSrcId);
+    final VideoPlaylist videoPlaylist = new VideoPlaylist(fileSrcId);
 
     playlist
         .getStreamLocators()
@@ -192,17 +216,6 @@ public class VideoStreamingService {
           videoPlaylist.addLocator(streamLocatorId, partId);
         });
     return videoPlaylist;
-  }
-
-  /**
-   * Create playlist & asynchronously begin playlist stream
-   *
-   * @param videoFileSource Video source from which to create playlist
-   * @return The video playlist
-   */
-  public @NotNull VideoStreamLocatorPlaylist createVideoStream(
-      @NotNull final VideoFileSource videoFileSource) {
-    return videoStreamManager.createVideoStreamFrom(videoFileSource);
   }
 
   public String readPlaylistFile(@NotNull Long fileId) throws Exception {
@@ -216,31 +229,22 @@ public class VideoStreamingService {
    * @param segmentId The filename of the requested segment (.ts extension assumed)
    * @return The video data as a Resource
    */
-  public Resource getVideoSegmentResource(
-      @NotNull final Long partId, @NotNull final String segmentId) {
-
-    final Optional<VideoStreamLocator> locatorOptional = locatorService.getStreamLocator(partId);
+  public Resource getVideoSegmentResource(@NotNull Long partId, @NotNull String segmentId) {
+    Optional<VideoStreamLocator> locatorOptional = locatorService.getStreamLocator(partId);
     if (locatorOptional.isPresent()) {
 
       // Get path to video data
-      final VideoStreamLocator streamLocator = locatorOptional.get();
-      final Path storageLocation = streamLocator.getPlaylistPath().getParent();
-      final String segmentFilename = String.format("%s.ts", segmentId);
-      final Path segmentPath = storageLocation.resolve(segmentFilename);
+      VideoStreamLocator streamLocator = locatorOptional.get();
+      Path storageLocation = streamLocator.getPlaylistPath().getParent();
+      String segmentFilename = String.format("%s.ts", segmentId);
+      Path segmentPath = storageLocation.resolve(segmentFilename);
       return new FileSystemResource(segmentPath);
     }
     // Resource not found
     return null;
   }
 
-  public int getActiveStreamingTaskCount() {
-    return videoStreamManager.getActiveStreamCount();
-  }
-
-  public Optional<VideoStreamLocatorPlaylist> getPlaylistForFileSource(@NotNull UUID fileSrcId) {
-    return playlistService.getVideoStreamPlaylistFor(fileSrcId);
-  }
-
+  // === Stop streams ===
   /** Destroy all currently-running video streaming tasks */
   public int killAllStreamingTasks() {
     return videoStreamManager.killAllStreams();
@@ -266,7 +270,47 @@ public class VideoStreamingService {
             });
   }
 
-  @Transactional
+  // == Update/add ===
+  public VideoFileSource addOrUpdateVideoSource(
+      @NotNull Collection<VideoFileSource> sources, @NotNull VideoFileSource source) {
+    Optional<UUID> existing =
+        sources.stream()
+            .map(VideoFileSource::getFileSrcId)
+            .filter(id -> id.equals(source.getFileSrcId()))
+            .findAny();
+    if (existing.isPresent()) {
+      return videoSourceService.update(source);
+    } else {
+      removeIds(source);
+      sources.add(source);
+      return source;
+    }
+  }
+
+  public VideoFileSource updateVideoFileSource(@NotNull VideoFileSource source) {
+    // find collection containing this source
+    Collection<VideoFileSource> sources = videoSourceService.fetchContaining(source);
+
+    if (sources == null || sources.isEmpty())
+      throw new IllegalArgumentException(
+          "Could not update un-associated Video File Source: " + source);
+
+    return addOrUpdateVideoSource(sources, source);
+  }
+
+  // === Delete data ===
+  public void deleteVideoFileSource(@NotNull UUID fileSrcId) throws IOException {
+    Collection<VideoFileSource> fileSources = videoSourceService.fetchContaining(fileSrcId);
+    fileSources.removeIf(source -> fileSrcId.equals(source.getFileSrcId()));
+
+    Optional<VideoStreamLocatorPlaylist> playlistOptional = getPlaylistForFileSource(fileSrcId);
+
+    if (playlistOptional.isPresent()) {
+      VideoStreamLocatorPlaylist playlist = playlistOptional.get();
+      deleteAllVideoData(playlist);
+    }
+  }
+
   public void deleteAllVideoData(@NotNull UUID fileSrcId) throws IOException {
     Optional<VideoStreamLocatorPlaylist> playlistOptional = getPlaylistForFileSource(fileSrcId);
     if (playlistOptional.isPresent()) {
@@ -284,13 +328,11 @@ public class VideoStreamingService {
    * @param streamPlaylist The video stream playlist for the video data
    * @throws IOException If any problems with deleting data
    */
-  @Transactional
-  public void deleteAllVideoData(@NotNull final VideoStreamLocatorPlaylist streamPlaylist)
+  public void deleteAllVideoData(@NotNull VideoStreamLocatorPlaylist streamPlaylist)
       throws IOException {
     videoStreamManager.deleteLocalStreams(streamPlaylist);
   }
 
-  @Transactional
   public void deleteVideoData(@NotNull UUID videoFileId) throws IOException {
     Optional<VideoStreamLocator> locatorOptional = locatorService.getStreamLocatorFor(videoFileId);
     if (locatorOptional.isPresent()) {
@@ -309,30 +351,12 @@ public class VideoStreamingService {
       throw new IllegalArgumentException("No stream locator exists for VideoFile: " + videoFileId);
   }
 
-  @Transactional
   public void deleteVideoStreamPlaylist(@NotNull VideoStreamLocatorPlaylist playlist) {
     playlistService.deleteVideoStreamPlaylist(playlist);
   }
 
-  @Transactional
   public void deleteVideoStreamLocator(@NotNull VideoStreamLocator locator) {
     locatorService.deleteStreamLocator(locator);
-  }
-
-  public VideoFileSource addOrUpdateVideoSource(
-      @NotNull Collection<VideoFileSource> sources, @NotNull VideoFileSource source) {
-    Optional<UUID> existing =
-        sources.stream()
-            .map(VideoFileSource::getFileSrcId)
-            .filter(id -> id.equals(source.getFileSrcId()))
-            .findAny();
-    if (existing.isPresent()) {
-      return videoSourceService.update(source);
-    } else {
-      removeIds(source);
-      sources.add(source);
-      return source;
-    }
   }
 
   private void removeIds(@NotNull VideoFileSource source) {
@@ -340,9 +364,5 @@ public class VideoStreamingService {
     source
         .getVideoFilePacks()
         .forEach(pack -> pack.allFiles().forEach((title, file) -> file.setFileId(null)));
-  }
-
-  public Optional<VideoStreamLocator> getVideoStreamLocator(Long streamLocatorId) {
-    return locatorService.getStreamLocator(streamLocatorId);
   }
 }

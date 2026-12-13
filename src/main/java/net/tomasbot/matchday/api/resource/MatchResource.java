@@ -34,8 +34,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import net.tomasbot.matchday.api.controller.EventController;
 import net.tomasbot.matchday.api.controller.MatchController;
+import net.tomasbot.matchday.api.controller.VideoStreamingController;
 import net.tomasbot.matchday.api.resource.CompetitionResource.CompetitionModeller;
 import net.tomasbot.matchday.api.resource.TeamResource.TeamModeller;
 import net.tomasbot.matchday.model.*;
@@ -105,7 +105,7 @@ public class MatchResource extends RepresentationModel<MatchResource> {
                   .withRel(ARTWORK_REL));
 
         resource.add(
-            linkTo(methodOn(EventController.class).getVideoResources(eventId))
+            linkTo(methodOn(VideoStreamingController.class).getVideoResources(eventId))
                 .withRel(VIDEO_LINK_REL));
 
         return resource;

@@ -31,8 +31,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import net.tomasbot.matchday.api.controller.EventController;
 import net.tomasbot.matchday.api.controller.HighlightController;
+import net.tomasbot.matchday.api.controller.VideoStreamingController;
 import net.tomasbot.matchday.api.resource.CompetitionResource.CompetitionModeller;
 import net.tomasbot.matchday.model.Competition;
 import net.tomasbot.matchday.model.Fixture;
@@ -86,7 +86,7 @@ public class HighlightResource extends RepresentationModel<HighlightResource> {
       resource.setFixture(entity.getFixture());
       resource.setDate(entity.getDate());
       resource.add(
-          linkTo(methodOn(EventController.class).getVideoResources(eventId))
+          linkTo(methodOn(VideoStreamingController.class).getVideoResources(eventId))
               .withRel(VIDEO_LINK_REL));
       resource.add(
           linkTo(methodOn(HighlightController.class).fetchHighlightById(eventId)).withSelfRel());

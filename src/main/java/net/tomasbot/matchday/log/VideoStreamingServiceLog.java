@@ -56,7 +56,7 @@ public class VideoStreamingServiceLog {
         "Reading video segment resource for Locator ID: {}, Segment: {}",
         jp.getArgs()[0],
         jp.getArgs()[1]);
-    final Object result = jp.proceed();
+    Object result = jp.proceed();
     logger.debug("Read: {} for Locator: {}", result, jp.getArgs()[0]);
     return result;
   }
@@ -64,20 +64,20 @@ public class VideoStreamingServiceLog {
   @Around(
       "execution(* net.tomasbot.matchday.api.service.video.VideoStreamingService.renderPlaylist(..))")
   public Object logRenderPlaylist(@NotNull ProceedingJoinPoint jp) throws Throwable {
-    final Object[] args = jp.getArgs();
-    logger.info("Rendering playlist for Event: {}, locator playlist: {}", args[0], args[1]);
-    final Object result = jp.proceed();
-    logger.info("Rendered playlist: {} for File Source: {}", result, args[1]);
+    Object[] args = jp.getArgs();
+    logger.info("Rendering playlist for Video locator playlist: {}", args[0]);
+    Object result = jp.proceed();
+    logger.info("Rendered playlist: {} for File Source: {}", result, args[0]);
     return result;
   }
 
   @Around(
       "execution(* net.tomasbot.matchday.api.service.video.VideoStreamingService.createVideoStream(..))")
   public Object logCreatePlaylist(@NotNull ProceedingJoinPoint jp) throws Throwable {
-    final VideoFileSource fileSource = (VideoFileSource) jp.getArgs()[0];
-    final UUID fileSrcId = fileSource.getFileSrcId();
+    VideoFileSource fileSource = (VideoFileSource) jp.getArgs()[0];
+    UUID fileSrcId = fileSource.getFileSrcId();
     logger.info("Creating playlist for VideoFileSource: {}", fileSrcId);
-    final Object result = jp.proceed();
+    Object result = jp.proceed();
     logger.info("Created playlist: {} for VideoFileSource: {}", result, fileSrcId);
     return result;
   }
@@ -85,11 +85,8 @@ public class VideoStreamingServiceLog {
   @Around(
       "execution(* net.tomasbot.matchday.api.service.video.VideoStreamingService.getOrCreateVideoStreamPlaylist(..))")
   public Object logGetVideoStreamPlaylist(@NotNull ProceedingJoinPoint jp) throws Throwable {
-    logger.info(
-        "Getting VideoStreamPlaylist for Event: {}, File Source: {}",
-        jp.getArgs()[0],
-        jp.getArgs()[1]);
-    final Object result = jp.proceed();
+    logger.info("Getting VideoStreamPlaylist for File Source: {}", jp.getArgs()[0]);
+    Object result = jp.proceed();
     logger.info("Found: {}", result);
     return result;
   }
@@ -98,8 +95,8 @@ public class VideoStreamingServiceLog {
       "execution(* net.tomasbot.matchday.api.service.video.VideoStreamingService.readPlaylistFile(..))")
   public Object logReadPlaylistFile(@NotNull ProceedingJoinPoint jp) throws Throwable {
     logger.trace("Attempting to read playlist file for Locator ID: {}", jp.getArgs()[0]);
-    final String result = (String) jp.proceed();
-    final int byteCount = result.getBytes(StandardCharsets.UTF_8).length;
+    String result = (String) jp.proceed();
+    int byteCount = result.getBytes(StandardCharsets.UTF_8).length;
     logger.debug("Read {} bytes of playlist file", byteCount);
     return result;
   }
@@ -116,7 +113,7 @@ public class VideoStreamingServiceLog {
       "execution(* net.tomasbot.matchday.api.service.video.VideoStreamingService.killAllStreamingTasks())")
   public Object logKillAllStreamingTasks(@NotNull ProceedingJoinPoint jp) throws Throwable {
     logger.info("Attempting to kill all streaming tasks...");
-    final Object result = jp.proceed();
+    Object result = jp.proceed();
     logger.info("Killed: {} tasks", result);
     return result;
   }
