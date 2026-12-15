@@ -45,6 +45,8 @@ public class RootController {
     EntityModel<RootResource> root = EntityModel.of(new RootResource());
 
     // attach top-level links
+    // TODO: add data sources, file servers, etc. so that all routes
+    //  may be discovered from root
     root.add(
         linkTo(methodOn(EventController.class).fetchAllEvents(DEFAULT_PAGE, DEFAULT_PAGE_SIZE))
             .withRel(LinkRelations.EVENTS_REL));

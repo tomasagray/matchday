@@ -17,7 +17,7 @@
  * along with Matchday.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package net.tomasbot.matchday.api.controller;
+package net.tomasbot.matchday.api.controller.admin;
 
 import static net.tomasbot.matchday.api.resource.DataSourceResource.DataSourceResourceAssembler;
 
@@ -38,7 +38,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping(value = "/data-sources")
+@RequestMapping(value = "/admin/data-sources")
 public class DataSourceController {
 
   private final DataSourceService dataSourceService;
@@ -47,9 +47,51 @@ public class DataSourceController {
   DataSourceController(
       DataSourceService dataSourceService,
       DataSourceResourceAssembler dataSourceResourceAssembler) {
-
     this.dataSourceService = dataSourceService;
     this.dataSourceResourceAssembler = dataSourceResourceAssembler;
+  }
+
+  @RequestMapping(
+      value = "/",
+      method = RequestMethod.GET,
+      produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<CollectionModel<DataSourceResource>> getAllDataSources() {
+    final List<DataSource<?>> dataSources = dataSourceService.fetchAll();
+    return ResponseEntity.ok(dataSourceResourceAssembler.toCollectionModel(dataSources));
+  }
+
+  @RequestMapping(
+          value = "/data-source/{dataSourceId}",
+          method = RequestMethod.GET,
+          produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<DataSourceResource> getDataSource(
+          @PathVariable("dataSourceId") UUID dataSourceId) {
+    return dataSourceService
+            .fetchById(dataSourceId)
+            .map(dataSourceResourceAssembler::toModel)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+  }
+
+  @RequestMapping(
+          value = "/for-plugin/{pluginId}",
+          method = RequestMethod.GET,
+          produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<CollectionModel<DataSourceResource>> getDataSourcesForPlugin(
+          @PathVariable("pluginId") UUID pluginId) {
+    List<DataSource<?>> dataSources = dataSourceService.getDataSourcesForPlugin(pluginId);
+    return ResponseEntity.ok(dataSourceResourceAssembler.toCollectionModel(dataSources));
+  }
+
+  @RequestMapping(
+          value = "/refresh",
+          method = RequestMethod.POST,
+          consumes = MediaType.APPLICATION_JSON_VALUE,
+          produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<SnapshotRequest> refreshAllSources(
+          @RequestBody SnapshotRequest snapshotRequest) throws IOException {
+    SnapshotRequest status = dataSourceService.refreshAllDataSources(snapshotRequest);
+    return ResponseEntity.ok().body(status);
   }
 
   @RequestMapping(
@@ -61,51 +103,8 @@ public class DataSourceController {
   }
 
   @RequestMapping(
-      value = "/refresh/all",
-      method = {RequestMethod.POST, RequestMethod.GET},
-      consumes = MediaType.APPLICATION_JSON_VALUE,
-      produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<SnapshotRequest> refreshAllSources(
-      @RequestBody SnapshotRequest snapshotRequest) throws IOException {
-    SnapshotRequest status = dataSourceService.refreshAllDataSources(snapshotRequest);
-    return ResponseEntity.ok().body(status);
-  }
-
-  @RequestMapping(
-      value = "/all",
-      method = RequestMethod.GET,
-      produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<CollectionModel<DataSourceResource>> getAllDataSources() {
-    final List<DataSource<?>> dataSources = dataSourceService.fetchAll();
-    return ResponseEntity.ok(dataSourceResourceAssembler.toCollectionModel(dataSources));
-  }
-
-  @RequestMapping(
-      value = "/data-source/{dataSourceId}",
-      method = RequestMethod.GET,
-      produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<DataSourceResource> getDataSource(
-      @PathVariable("dataSourceId") UUID dataSourceId) {
-    return dataSourceService
-        .fetchById(dataSourceId)
-        .map(dataSourceResourceAssembler::toModel)
-        .map(ResponseEntity::ok)
-        .orElse(ResponseEntity.notFound().build());
-  }
-
-  @RequestMapping(
-      value = "/plugin/{pluginId}",
-      method = RequestMethod.GET,
-      produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<CollectionModel<DataSourceResource>> getDataSourcesForPlugin(
-      @PathVariable("pluginId") UUID pluginId) {
-    List<DataSource<?>> dataSources = dataSourceService.getDataSourcesForPlugin(pluginId);
-    return ResponseEntity.ok(dataSourceResourceAssembler.toCollectionModel(dataSources));
-  }
-
-  @RequestMapping(
-      value = "/data-source/add",
-      method = RequestMethod.POST,
+      value = "/data-source",
+      method = RequestMethod.PUT,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<DataSource<?>> addPlaintextDataSource(
@@ -115,7 +114,7 @@ public class DataSourceController {
   }
 
   @RequestMapping(
-      value = "/data-source/{dataSourceId}/update",
+      value = "/data-source",
       method = RequestMethod.PATCH,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
@@ -125,24 +124,24 @@ public class DataSourceController {
     return ResponseEntity.ok(dataSourceResourceAssembler.toModel(updatedDataSource));
   }
 
-  @RequestMapping(value = "/data-source/{dataSourceId}/delete", method = RequestMethod.DELETE)
-  public ResponseEntity<UUID> deleteDataSource(@PathVariable("dataSourceId") UUID dataSourceID) {
-    dataSourceService.delete(dataSourceID);
-    return ResponseEntity.ok(dataSourceID);
-  }
-
-  @RequestMapping(value = "/data-source/{id}/status", method = RequestMethod.PATCH)
+  @RequestMapping(value = "/data-source/{id}/status", method = RequestMethod.POST)
   public ResponseEntity<Boolean> toggleDataSourceEnabled(
       @PathVariable UUID id, @RequestParam boolean enabled) {
     boolean isEnabled = dataSourceService.toggleDataSourceEnabled(id, enabled);
     return ResponseEntity.ok(isEnabled);
   }
 
-  @RequestMapping(value = "/data-source/{id}/use-flaresolverr", method = RequestMethod.PATCH)
+  @RequestMapping(value = "/data-source/{id}/use-flaresolverr", method = RequestMethod.POST)
   public ResponseEntity<Boolean> toggleDataSourceIsFlared(
       @PathVariable UUID id, @RequestParam boolean enabled) {
     boolean isFlared = dataSourceService.toggleIsDataSourceFlared(id, enabled);
     return ResponseEntity.ok(isFlared);
+  }
+
+  @RequestMapping(value = "/data-source/{dataSourceId}", method = RequestMethod.DELETE)
+  public ResponseEntity<UUID> deleteDataSource(@PathVariable("dataSourceId") UUID dataSourceID) {
+    dataSourceService.delete(dataSourceID);
+    return ResponseEntity.ok(dataSourceID);
   }
 
   @Data

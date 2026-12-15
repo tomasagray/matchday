@@ -7,7 +7,7 @@ import java.util.UUID;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import net.tomasbot.matchday.api.controller.BackupController;
+import net.tomasbot.matchday.api.controller.admin.BackupController;
 import net.tomasbot.matchday.model.RestorePoint;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.hateoas.RepresentationModel;

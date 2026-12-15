@@ -34,6 +34,7 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -82,18 +83,20 @@ class ArtworkLifeCycleTest {
     deleteList.add(artworkId);
   }
 
-  private String getEmblemCollectionUri(UUID id) {
-    return String.format("http://localhost:%d/competitions/competition/%s/EMBLEM", port, id);
+  @Contract(pure = true)
+  private @NonNull String getEmblemCollectionUri(UUID id) {
+    return String.format("http://localhost:%d/competitions/competition/%s/artwork/EMBLEM", port, id);
   }
 
   @Contract(pure = true)
   private @NotNull String getAddEmblemUri(UUID id) {
-    return getEmblemCollectionUri(id) + "/add";
+    return getEmblemCollectionUri(id);
   }
 
-  private String getRemoveEmblemUri(UUID id, Long artworkId) {
+  @Contract(pure = true)
+  private @NonNull String getRemoveEmblemUri(UUID id, Long artworkId) {
     return String.format(
-        "http://localhost:%d/competitions/competition/%s/EMBLEM/%d/remove", port, id, artworkId);
+        "http://localhost:%d/competitions/competition/%s/artwork/EMBLEM/%d", port, id, artworkId);
   }
 
   @Test

@@ -24,6 +24,7 @@ import java.util.List;
 import net.tomasbot.matchday.api.resource.CountryResource;
 import net.tomasbot.matchday.api.resource.CountryResource.CountryResourceAssembler;
 import net.tomasbot.matchday.api.service.CountryService;
+import net.tomasbot.matchday.api.validation.CountryNameValidator;
 import net.tomasbot.matchday.model.Country;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.http.MediaType;
@@ -40,15 +41,20 @@ public class CountryController {
   public static final String MEDIA_TYPE_SVG_IMAGE = "image/svg+xml";
 
   private final CountryService service;
+  private final CountryNameValidator nameValidator;
   private final CountryResourceAssembler resourceAssembler;
 
-  public CountryController(CountryService service, CountryResourceAssembler resourceAssembler) {
+  public CountryController(
+      CountryService service,
+      CountryNameValidator nameValidator,
+      CountryResourceAssembler resourceAssembler) {
     this.service = service;
+    this.nameValidator = nameValidator;
     this.resourceAssembler = resourceAssembler;
   }
 
   @RequestMapping(
-      value = "/all",
+      value = "/",
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<CollectionModel<CountryResource>> getAllCountries() {
@@ -61,9 +67,9 @@ public class CountryController {
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<CountryResource> getCountry(@PathVariable String name) {
-
+    String validated = nameValidator.validate(name);
     return service
-        .getCountry(name)
+        .getCountry(validated)
         .map(resourceAssembler::toModel)
         .map(ResponseEntity::ok)
         .orElse(ResponseEntity.notFound().build());
@@ -74,7 +80,8 @@ public class CountryController {
       method = RequestMethod.GET,
       produces = MEDIA_TYPE_SVG_IMAGE)
   public ResponseEntity<byte[]> getFlagForCountry(@PathVariable String name) throws IOException {
-    final byte[] flag = service.getFlag(name);
+    String validated = nameValidator.validate(name);
+    byte[] flag = service.getFlag(validated);
     return ResponseEntity.ok(flag);
   }
 }

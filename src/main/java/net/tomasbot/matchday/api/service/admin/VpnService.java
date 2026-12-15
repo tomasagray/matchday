@@ -1,6 +1,6 @@
 package net.tomasbot.matchday.api.service.admin;
 
-import static net.tomasbot.matchday.api.controller.VpnStatusController.VPN_STATUS_EMIT_ENDPOINT;
+import static net.tomasbot.matchday.api.controller.admin.VpnStatusController.VPN_STATUS_EMIT_ENDPOINT;
 import static net.tomasbot.matchday.config.settings.UnprotectedAddress.UNPROTECTED_ADDR;
 
 import java.io.FileNotFoundException;
@@ -17,7 +17,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
-import net.tomasbot.matchday.api.controller.VpnStatusController;
+import net.tomasbot.matchday.api.controller.admin.VpnStatusController;
 import net.tomasbot.matchday.api.service.SettingsService;
 import net.tomasbot.matchday.common.TelnetClientWrapper;
 import net.tomasbot.matchday.model.VpnStatus;

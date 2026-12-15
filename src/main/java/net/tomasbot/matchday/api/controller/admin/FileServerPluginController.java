@@ -17,7 +17,7 @@
  * along with Matchday.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package net.tomasbot.matchday.api.controller;
+package net.tomasbot.matchday.api.controller.admin;
 
 import java.io.IOException;
 import java.util.UUID;
@@ -34,7 +34,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping(value = "/file-servers")
+@RequestMapping(value = "/admin/file-servers")
 public class FileServerPluginController {
 
   private static final Logger logger = LogManager.getLogger(FileServerPluginController.class);
@@ -45,13 +45,12 @@ public class FileServerPluginController {
   public FileServerPluginController(
       FileServerPluginService fileServerPluginService,
       FileServerResourceAssembler serverResourceAssembler) {
-
     this.fileServerPluginService = fileServerPluginService;
     this.serverResourceAssembler = serverResourceAssembler;
   }
 
   @RequestMapping(
-      value = "/all",
+      value = "/",
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public CollectionModel<FileServerPluginResource> getAllFileServerPlugins() {
@@ -60,7 +59,7 @@ public class FileServerPluginController {
   }
 
   @RequestMapping(
-      value = "/all/enabled",
+      value = "/enabled",
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public CollectionModel<FileServerPluginResource> getEnabledFileServers() {
@@ -83,7 +82,7 @@ public class FileServerPluginController {
 
   @RequestMapping(
       value = "/file-server/{id}/enable",
-      method = {RequestMethod.POST, RequestMethod.GET},
+      method = RequestMethod.PUT,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public @ResponseBody UUID enableFileServerPlugin(@PathVariable("id") final UUID pluginId) {
@@ -93,7 +92,7 @@ public class FileServerPluginController {
 
   @RequestMapping(
       value = "/file-server/{id}/disable",
-      method = {RequestMethod.POST, RequestMethod.GET},
+      method = RequestMethod.PUT,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public @ResponseBody UUID disableFileServerPlugin(@PathVariable("id") final UUID pluginId) {

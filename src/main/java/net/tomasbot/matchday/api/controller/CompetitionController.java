@@ -83,7 +83,6 @@ public class CompetitionController {
       EventsModeller eventsModeller,
       ArtworkModeller artworkModeller,
       ArtworkCollectionModeller collectionModeller) {
-
     this.competitionService = competitionService;
     this.competitionModeller = competitionModeller;
     this.teamService = teamService;
@@ -131,56 +130,8 @@ public class CompetitionController {
         .orElse(ResponseEntity.notFound().build());
   }
 
-  /**
-   * Gets all Events associated with the given Competition from the local database.
-   *
-   * @param competitionId The name of the Competition.
-   * @return A ResponseEntity containing the CollectionModel of Events.
-   */
   @RequestMapping(
-      value = "/competition/{competitionId}/events",
-      method = RequestMethod.GET,
-      produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<EventsResource> fetchCompetitionEvents(
-      @PathVariable final UUID competitionId,
-      @RequestParam(name = "page", defaultValue = "0") int page,
-      @RequestParam(name = "size", defaultValue = "16") int size) {
-
-    final Page<Event> eventPage = eventService.fetchEventsForCompetition(competitionId, page, size);
-    final EventsResource model = eventsModeller.toModel(eventPage.getContent());
-    if (eventPage.hasNext()) {
-      model.add(
-          linkTo(
-                  methodOn(CompetitionController.class)
-                      .fetchCompetitionEvents(competitionId, eventPage.getNumber() + 1, size))
-              .withRel(NEXT_LINK));
-    }
-    return ResponseEntity.ok(model);
-  }
-
-  /**
-   * Retrieve Teams for a given Competition from the database.
-   *
-   * @param competitionId The name of the competition
-   * @return A CollectionModel containing the Teams.
-   */
-  @RequestMapping(
-      value = "/competition/{competitionId}/teams",
-      method = RequestMethod.GET,
-      produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<CollectionModel<TeamResource>> fetchCompetitionTeams(
-      @PathVariable final UUID competitionId) {
-
-    final List<Team> teams = teamService.fetchTeamsByCompetitionId(competitionId);
-    final CollectionModel<TeamResource> model = teamModeller.toCollectionModel(teams);
-    model.add(
-        linkTo(methodOn(CompetitionController.class).fetchCompetitionTeams(competitionId))
-            .withSelfRel());
-    return ResponseEntity.ok(model);
-  }
-
-  @RequestMapping(
-      value = "/competition/add",
+      value = "/competition",
       method = RequestMethod.POST,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
@@ -193,7 +144,7 @@ public class CompetitionController {
   }
 
   @RequestMapping(
-      value = "/competition/update",
+      value = "/competition",
       method = RequestMethod.PATCH,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
@@ -206,13 +157,61 @@ public class CompetitionController {
   }
 
   @RequestMapping(
-      value = "/competition/{competitionId}/delete",
+      value = "/competition/{competitionId}",
       method = RequestMethod.DELETE,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<UUID> deleteCompetition(@PathVariable UUID competitionId)
       throws IOException {
     competitionService.delete(competitionId);
     return ResponseEntity.ok(competitionId);
+  }
+
+  /**
+   * Gets all Events associated with the given Competition from the local database.
+   *
+   * @param competitionId The name of the Competition.
+   * @return A ResponseEntity containing the CollectionModel of Events.
+   */
+  @RequestMapping(
+          value = "/competition/{competitionId}/events",
+          method = RequestMethod.GET,
+          produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<EventsResource> fetchCompetitionEvents(
+          @PathVariable final UUID competitionId,
+          @RequestParam(name = "page", defaultValue = "0") int page,
+          @RequestParam(name = "size", defaultValue = "16") int size) {
+
+    final Page<Event> eventPage = eventService.fetchEventsForCompetition(competitionId, page, size);
+    final EventsResource model = eventsModeller.toModel(eventPage.getContent());
+    if (eventPage.hasNext()) {
+      model.add(
+              linkTo(
+                      methodOn(CompetitionController.class)
+                              .fetchCompetitionEvents(competitionId, eventPage.getNumber() + 1, size))
+                      .withRel(NEXT_LINK));
+    }
+    return ResponseEntity.ok(model);
+  }
+
+  /**
+   * Retrieve Teams for a given Competition from the database.
+   *
+   * @param competitionId The name of the competition
+   * @return A CollectionModel containing the Teams.
+   */
+  @RequestMapping(
+          value = "/competition/{competitionId}/teams",
+          method = RequestMethod.GET,
+          produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<CollectionModel<TeamResource>> fetchCompetitionTeams(
+          @PathVariable final UUID competitionId) {
+
+    final List<Team> teams = teamService.fetchTeamsByCompetitionId(competitionId);
+    final CollectionModel<TeamResource> model = teamModeller.toCollectionModel(teams);
+    model.add(
+            linkTo(methodOn(CompetitionController.class).fetchCompetitionTeams(competitionId))
+                    .withSelfRel());
+    return ResponseEntity.ok(model);
   }
 
   /**
@@ -223,7 +222,7 @@ public class CompetitionController {
    * @return A byte array of the data.
    */
   @RequestMapping(
-      value = "/competition/{competitionId}/{role}",
+      value = "/competition/{competitionId}/artwork/{role}",
       produces = MediaType.APPLICATION_JSON_VALUE,
       method = RequestMethod.GET)
   public ResponseEntity<CollectionModel<ArtworkResource>> fetchCompetitionArtworkCollection(
@@ -243,7 +242,7 @@ public class CompetitionController {
   }
 
   @RequestMapping(
-      value = "/competition/{competitionId}/{role}/selected",
+      value = "/competition/{competitionId}/artwork/{role}/selected",
       method = RequestMethod.GET,
       produces = {MediaType.IMAGE_PNG_VALUE, MediaType.IMAGE_JPEG_VALUE, IMAGE_SVG_VALUE})
   public ResponseEntity<byte[]> fetchSelectedArtwork(
@@ -256,7 +255,7 @@ public class CompetitionController {
   }
 
   @RequestMapping(
-      value = "/competition/{competitionId}/{role}/selected/metadata",
+      value = "/competition/{competitionId}/artwork/{role}/selected/metadata",
       produces = MediaType.APPLICATION_JSON_VALUE,
       method = RequestMethod.GET)
   public ResponseEntity<ArtworkResource> fetchSelectedArtworkMetadata(
@@ -280,7 +279,7 @@ public class CompetitionController {
   }
 
   @RequestMapping(
-      value = "/competition/{competitionId}/{role}/{artworkId}",
+      value = "/competition/{competitionId}/artwork/{role}/{artworkId}",
       method = RequestMethod.GET,
       produces = {MediaType.IMAGE_PNG_VALUE, MediaType.IMAGE_JPEG_VALUE, IMAGE_SVG_VALUE})
   @ResponseBody
@@ -295,7 +294,7 @@ public class CompetitionController {
   }
 
   @RequestMapping(
-      value = "/competition/{competitionId}/{role}/{artworkId}/metadata",
+      value = "/competition/{competitionId}/artwork/{role}/{artworkId}/metadata",
       produces = MediaType.APPLICATION_JSON_VALUE,
       method = RequestMethod.GET)
   public ResponseEntity<ArtworkResource> fetchArtworkMetadata(
@@ -320,7 +319,7 @@ public class CompetitionController {
   }
 
   @RequestMapping(
-      value = "/competition/{competitionId}/{role}/add",
+      value = "/competition/{competitionId}/artwork/{role}",
       method = RequestMethod.POST,
       consumes = {MediaType.MULTIPART_FORM_DATA_VALUE, MediaType.APPLICATION_JSON_VALUE},
       produces = MediaType.APPLICATION_JSON_VALUE)
@@ -347,7 +346,7 @@ public class CompetitionController {
   }
 
   @RequestMapping(
-      value = "/competition/{competitionId}/{role}/{artworkId}/remove",
+      value = "/competition/{competitionId}/artwork/{role}/{artworkId}",
       method = RequestMethod.DELETE,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<ArtworkCollectionResource> removeCompetitionArtwork(

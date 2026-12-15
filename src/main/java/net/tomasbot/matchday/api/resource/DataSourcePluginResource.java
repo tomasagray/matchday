@@ -30,7 +30,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import net.tomasbot.matchday.api.controller.DataSourcePluginController;
+import net.tomasbot.matchday.api.controller.admin.DataSourcePluginController;
 import net.tomasbot.matchday.api.service.PluginService;
 import net.tomasbot.matchday.plugin.datasource.DataSourcePlugin;
 import org.jetbrains.annotations.NotNull;

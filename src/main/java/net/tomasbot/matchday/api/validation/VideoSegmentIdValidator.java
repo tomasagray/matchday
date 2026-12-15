@@ -1,4 +1,4 @@
-package net.tomasbot.matchday.api.service.video;
+package net.tomasbot.matchday.api.validation;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -27,7 +27,11 @@ public class VideoSegmentIdValidator {
   @Contract(pure = true)
   private static @NonNull String getErrorMsg(@Nullable String segmentId) {
     if (segmentId == null) return ERR_PREFIX + "null";
-    else return ERR_PREFIX + segmentId.substring(0, SAFETY_LIMIT);
+    else {
+      String msg =
+          segmentId.length() > SAFETY_LIMIT ? segmentId.substring(0, SAFETY_LIMIT) : segmentId;
+      return ERR_PREFIX + msg;
+    }
   }
 
   /**

@@ -28,7 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import net.tomasbot.matchday.api.controller.PatternKitTemplateController;
+import net.tomasbot.matchday.api.controller.admin.PatternKitTemplateController;
 import net.tomasbot.matchday.model.PatternKitTemplate;
 import net.tomasbot.matchday.model.PatternKitTemplate.Field;
 import org.jetbrains.annotations.NotNull;

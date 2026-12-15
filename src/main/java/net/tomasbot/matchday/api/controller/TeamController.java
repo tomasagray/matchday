@@ -143,48 +143,8 @@ public class TeamController {
         .orElse(ResponseEntity.notFound().build());
   }
 
-  /**
-   * Retrieves all Events associated with the specified Team, and publishes to the API.
-   *
-   * @param teamId The name of the Team.
-   * @return A CollectionModel of Events.
-   */
   @RequestMapping(
-      value = "/team/{teamId}/matches",
-      method = RequestMethod.GET,
-      produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<EventsResource> fetchEventsForTeam(
-      @PathVariable final UUID teamId,
-      @RequestParam(name = "page", defaultValue = "0") int page,
-      @RequestParam(name = "size", defaultValue = "16") int size) {
-    Page<Match> events = matchService.fetchMatchesForTeam(teamId, page, size);
-    int pageNum = events.getNumber();
-
-    // add links
-    EventsResource eventResources = eventsModeller.toModel(events.getContent());
-    eventResources.add(
-        linkTo(methodOn(TeamController.class).fetchEventsForTeam(teamId, pageNum, size))
-            .withSelfRel());
-    if (events.hasNext())
-      eventResources.add(
-          linkTo(methodOn(TeamController.class).fetchEventsForTeam(teamId, pageNum + 1, size))
-              .withRel(LinkRelations.NEXT_LINK));
-
-    return ResponseEntity.ok(eventResources);
-  }
-
-  @RequestMapping(
-      value = "/team/{teamId}/competitions",
-      method = RequestMethod.GET,
-      produces = MediaType.APPLICATION_JSON_VALUE)
-  public CollectionModel<CompetitionResource> fetchCompetitionsForTeam(
-      @PathVariable final UUID teamId) {
-    return competitionModeller.toCollectionModel(
-        competitionService.fetchCompetitionsForTeam(teamId));
-  }
-
-  @RequestMapping(
-      value = "/team/add",
+      value = "/team",
       method = RequestMethod.POST,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
@@ -196,7 +156,7 @@ public class TeamController {
   }
 
   @RequestMapping(
-      value = "/team/update",
+      value = "/team",
       method = RequestMethod.PATCH,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
@@ -208,7 +168,7 @@ public class TeamController {
   }
 
   @RequestMapping(
-      value = "/team/{teamId}/delete",
+      value = "/team/{teamId}",
       method = RequestMethod.DELETE,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<UUID> deleteTeam(@PathVariable UUID teamId) throws IOException {
@@ -216,8 +176,48 @@ public class TeamController {
     return ResponseEntity.ok(teamId);
   }
 
+  /**
+   * Retrieves all Events associated with the specified Team, and publishes to the API.
+   *
+   * @param teamId The name of the Team.
+   * @return A CollectionModel of Events.
+   */
   @RequestMapping(
-      value = "/team/{teamId}/{role}",
+          value = "/team/{teamId}/matches",
+          method = RequestMethod.GET,
+          produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<EventsResource> fetchEventsForTeam(
+          @PathVariable final UUID teamId,
+          @RequestParam(name = "page", defaultValue = "0") int page,
+          @RequestParam(name = "size", defaultValue = "16") int size) {
+    Page<Match> events = matchService.fetchMatchesForTeam(teamId, page, size);
+    int pageNum = events.getNumber();
+
+    // add links
+    EventsResource eventResources = eventsModeller.toModel(events.getContent());
+    eventResources.add(
+            linkTo(methodOn(TeamController.class).fetchEventsForTeam(teamId, pageNum, size))
+                    .withSelfRel());
+    if (events.hasNext())
+      eventResources.add(
+              linkTo(methodOn(TeamController.class).fetchEventsForTeam(teamId, pageNum + 1, size))
+                      .withRel(LinkRelations.NEXT_LINK));
+
+    return ResponseEntity.ok(eventResources);
+  }
+
+  @RequestMapping(
+          value = "/team/{teamId}/competitions",
+          method = RequestMethod.GET,
+          produces = MediaType.APPLICATION_JSON_VALUE)
+  public CollectionModel<CompetitionResource> fetchCompetitionsForTeam(
+          @PathVariable final UUID teamId) {
+    return competitionModeller.toCollectionModel(
+            competitionService.fetchCompetitionsForTeam(teamId));
+  }
+
+  @RequestMapping(
+      value = "/team/{teamId}/artwork/{role}",
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<CollectionModel<ArtworkResource>> fetchTeamArtworkCollection(
@@ -232,7 +232,7 @@ public class TeamController {
   }
 
   @RequestMapping(
-      value = "/team/{teamId}/{role}/selected",
+      value = "/team/{teamId}/artwork/{role}/selected",
       method = RequestMethod.GET,
       produces = {MediaType.IMAGE_PNG_VALUE, MediaType.IMAGE_JPEG_VALUE, IMAGE_SVG_VALUE})
   public ResponseEntity<byte[]> fetchSelectedArtwork(
@@ -244,7 +244,7 @@ public class TeamController {
   }
 
   @RequestMapping(
-      value = "/team/{teamId}/{role}/selected/metadata",
+      value = "/team/{teamId}/artwork/{role}/selected/metadata",
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<ArtworkResource> fetchSelectedArtworkMetadata(
@@ -261,7 +261,7 @@ public class TeamController {
   }
 
   @RequestMapping(
-      value = "/team/{teamId}/{role}/{artworkId}",
+      value = "/team/{teamId}/artwork/{role}/{artworkId}",
       method = RequestMethod.GET,
       produces = {MediaType.IMAGE_PNG_VALUE, MediaType.IMAGE_JPEG_VALUE, IMAGE_SVG_VALUE})
   public ResponseEntity<byte[]> fetchTeamArtworkImageData(
@@ -274,7 +274,7 @@ public class TeamController {
   }
 
   @RequestMapping(
-      value = "/team/{teamId}/{role}/{artworkId}",
+      value = "/team/{teamId}/artwork/{role}/{artworkId}",
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<ArtworkResource> fetchTeamArtworkMetadata(
@@ -292,7 +292,7 @@ public class TeamController {
   }
 
   @RequestMapping(
-      value = "/team/{teamId}/{role}/add",
+      value = "/team/{teamId}/artwork/{role}",
       method = RequestMethod.POST,
       consumes = {MediaType.MULTIPART_FORM_DATA_VALUE, MediaType.APPLICATION_JSON_VALUE},
       produces = MediaType.APPLICATION_JSON_VALUE)
@@ -311,7 +311,7 @@ public class TeamController {
   }
 
   @RequestMapping(
-      value = "/team/{teamId}/{role}/{artworkId}/remove",
+      value = "/team/{teamId}/artwork/{role}/{artworkId}",
       method = RequestMethod.DELETE,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<ArtworkCollectionResource> removeTeamArtwork(

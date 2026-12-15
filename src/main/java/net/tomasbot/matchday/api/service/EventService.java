@@ -22,7 +22,6 @@ package net.tomasbot.matchday.api.service;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
-import net.tomasbot.matchday.api.service.video.VideoStreamingService;
 import net.tomasbot.matchday.db.EventRepository;
 import net.tomasbot.matchday.model.Competition;
 import net.tomasbot.matchday.model.Event;
@@ -49,22 +48,16 @@ public class EventService implements EntityService<Event, UUID> {
   private final MatchService matchService;
   private final HighlightService highlightService;
   private final CompetitionService competitionService;
-  private final VideoStreamingService streamingService;
-  private final VideoStreamingService videoStreamingService;
 
   EventService(
       EventRepository eventRepository,
       MatchService matchService,
       HighlightService highlightService,
-      CompetitionService competitionService,
-      VideoStreamingService streamingService,
-      VideoStreamingService videoStreamingService) {
+      CompetitionService competitionService) {
     this.eventRepository = eventRepository;
     this.matchService = matchService;
     this.highlightService = highlightService;
     this.competitionService = competitionService;
-    this.streamingService = streamingService;
-    this.videoStreamingService = videoStreamingService;
   }
 
   @Override

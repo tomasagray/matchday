@@ -1,4 +1,4 @@
-package net.tomasbot.matchday.api.controller;
+package net.tomasbot.matchday.api.controller.admin;
 
 import java.io.IOException;
 import net.tomasbot.matchday.api.service.admin.VpnService;

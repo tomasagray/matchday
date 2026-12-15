@@ -24,7 +24,7 @@ import java.util.UUID;
 import net.tomasbot.matchday.api.resource.VideoFileSourceResource;
 import net.tomasbot.matchday.api.resource.VideoPlaylistResource;
 import net.tomasbot.matchday.api.service.EventService;
-import net.tomasbot.matchday.api.service.video.VideoSegmentIdValidator;
+import net.tomasbot.matchday.api.validation.VideoSegmentIdValidator;
 import net.tomasbot.matchday.api.service.video.VideoStreamingService;
 import net.tomasbot.matchday.model.Event;
 import net.tomasbot.matchday.model.video.VideoFileSource;

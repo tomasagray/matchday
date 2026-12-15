@@ -17,7 +17,7 @@
  * along with Matchday.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package net.tomasbot.matchday.api.controller;
+package net.tomasbot.matchday.api.controller.admin;
 
 import java.io.IOException;
 import java.util.UUID;
@@ -33,7 +33,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("/sanity-report")
+@RequestMapping("/admin/sanity-report")
 public class SanityReportController {
 
   private final SanityCheckService sanityCheckService;
@@ -42,7 +42,7 @@ public class SanityReportController {
     this.sanityCheckService = sanityCheckService;
   }
 
-  @GetMapping(value = "/generate/html", produces = MediaType.TEXT_HTML_VALUE)
+  @GetMapping(value = "/html", produces = MediaType.TEXT_HTML_VALUE)
   public String generateSanityReport(@NotNull Model model) {
     final SanityReport report = sanityCheckService.createSanityReport();
     model.addAttribute("report", report);
@@ -65,18 +65,18 @@ public class SanityReportController {
         .collect(Collectors.joining(", "));
   }
 
-  @GetMapping(value = "/generate/json", produces = MediaType.APPLICATION_JSON_VALUE)
+  @GetMapping(value = "/json", produces = MediaType.APPLICATION_JSON_VALUE)
   @ResponseBody
   public SanityReport generateSanityReportJson() {
     return sanityCheckService.createSanityReport();
   }
 
   @PostMapping(
-      value = "/auto-heal",
+      value = "/auto-heal/{reportId}",
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
   @ResponseBody
-  public SanityReport attemptAutoHeal(@RequestParam("reportId") UUID reportId) throws IOException {
+  public SanityReport attemptAutoHeal(@PathVariable("reportId") UUID reportId) throws IOException {
     return sanityCheckService.autoHealSystem(reportId);
   }
 }

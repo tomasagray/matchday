@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.StreamSupport;
 import lombok.*;
-import net.tomasbot.matchday.api.controller.DataSourceController;
+import net.tomasbot.matchday.api.controller.admin.DataSourceController;
 import net.tomasbot.matchday.model.DataSource;
 import net.tomasbot.matchday.model.PatternKit;
 import net.tomasbot.matchday.model.PlaintextDataSource;

@@ -28,7 +28,7 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import java.util.UUID;
 import lombok.*;
-import net.tomasbot.matchday.api.controller.FileServerPluginController;
+import net.tomasbot.matchday.api.controller.admin.FileServerPluginController;
 import net.tomasbot.matchday.api.service.PluginService;
 import net.tomasbot.matchday.plugin.fileserver.FileServerPlugin;
 import org.jetbrains.annotations.NotNull;

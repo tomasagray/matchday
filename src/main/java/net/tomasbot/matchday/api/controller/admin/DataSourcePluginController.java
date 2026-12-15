@@ -17,7 +17,7 @@
  * along with Matchday.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package net.tomasbot.matchday.api.controller;
+package net.tomasbot.matchday.api.controller.admin;
 
 import java.util.UUID;
 import net.tomasbot.matchday.api.resource.DataSourcePluginResource;
@@ -29,7 +29,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/data-source-plugins")
+@RequestMapping("/admin/data-source-plugins")
 public class DataSourcePluginController {
 
   private final DataSourcePluginService dataSourcePluginService;
@@ -43,7 +43,7 @@ public class DataSourcePluginController {
   }
 
   @RequestMapping(
-      value = {"/all"},
+      value = {"/"},
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public CollectionModel<DataSourcePluginResource> getAllPlugins() {
@@ -56,7 +56,7 @@ public class DataSourcePluginController {
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<DataSourcePluginResource> getDataSourcePlugin(
-      @PathVariable("pluginId") final UUID pluginId) {
+      @PathVariable("pluginId") UUID pluginId) {
 
     return dataSourcePluginService
         .getDataSourcePlugin(pluginId)
@@ -67,17 +67,17 @@ public class DataSourcePluginController {
 
   @RequestMapping(
       value = "/plugin/{pluginId}/enable",
-      method = {RequestMethod.POST, RequestMethod.GET},
+      method = RequestMethod.PUT,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
-  public @ResponseBody UUID enablePlugin(@PathVariable("pluginId") final UUID pluginId) {
+  public @ResponseBody UUID enablePlugin(@PathVariable("pluginId") UUID pluginId) {
     dataSourcePluginService.enablePlugin(pluginId);
     return pluginId;
   }
 
   @RequestMapping(
       value = "/plugin/{pluginId}/disable",
-      method = {RequestMethod.POST, RequestMethod.GET},
+      method = RequestMethod.PUT,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public @ResponseBody UUID disablePlugin(@PathVariable("pluginId") final UUID pluginId) {

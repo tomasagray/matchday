@@ -17,7 +17,7 @@
  * along with Matchday.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package net.tomasbot.matchday.api.controller;
+package net.tomasbot.matchday.api.controller.admin;
 
 import java.io.IOException;
 import net.tomasbot.matchday.api.service.SettingsService;
@@ -30,7 +30,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/settings")
+@RequestMapping("/admin/settings")
 public class SettingsController {
 
   private final SettingsService settingsService;
@@ -49,8 +49,8 @@ public class SettingsController {
   }
 
   @RequestMapping(
-      value = "/update",
-      method = RequestMethod.POST,
+      value = "/",
+      method = RequestMethod.PATCH,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<?> updateSettings(@RequestBody ApplicationSettings settings)

@@ -48,13 +48,13 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 @TestMethodOrder(OrderAnnotation.class)
 class DataSourceServiceTest {
 
-  private static Logger logger = LogManager.getLogger(DataSourceServiceTest.class);
+  private static final Logger logger = LogManager.getLogger(DataSourceServiceTest.class);
 
-  private TestDataCreator testDataCreator;
-  private DataSourceService dataSourceService;
-  private EventService eventService;
-  private EntityServiceRegistry serviceRegistry;
-  private BloggerTestEntityService testEntityService;
+  private final TestDataCreator testDataCreator;
+  private final DataSourceService dataSourceService;
+  private final EventService eventService;
+  private final EntityServiceRegistry serviceRegistry;
+  private final BloggerTestEntityService testEntityService;
 
   @Autowired
   public DataSourceServiceTest(
@@ -128,8 +128,7 @@ class DataSourceServiceTest {
   void testUrlRefresh() throws IOException {
     // given
     DataSource<BloggerTestEntity> dataSource = testDataCreator.readTestBloggerDataSource();
-    // save only if necessary
-    //    if (dataSource.getDataSourceId() == null)
+    // ensure no dangling entity exceptions
     dataSource.setDataSourceId(null);
     dataSourceService.save(dataSource);
 
