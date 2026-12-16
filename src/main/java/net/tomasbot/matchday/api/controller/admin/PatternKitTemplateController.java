@@ -48,7 +48,7 @@ public class PatternKitTemplateController {
   }
 
   @RequestMapping(
-      value = "/",
+      value = {"", "/"},
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<CollectionModel<PatternKitTemplateResource>> fetchAllTemplates() {

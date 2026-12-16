@@ -54,7 +54,7 @@ public class CountryController {
   }
 
   @RequestMapping(
-      value = "/",
+      value = {"", "/"},
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<CollectionModel<CountryResource>> getAllCountries() {

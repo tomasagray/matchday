@@ -26,7 +26,9 @@ public class BackupController {
     this.restorePointModeller = restorePointModeller;
   }
 
-  @GetMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE)
+  @GetMapping(
+      value = {"", "/"},
+      produces = MediaType.APPLICATION_JSON_VALUE)
   public CollectionModel<RestorePointResource> getAllRestorePoints() {
     List<RestorePoint> restorePoints = backupService.fetchAllRestorePoints();
     return restorePointModeller.toCollectionModel(restorePoints);

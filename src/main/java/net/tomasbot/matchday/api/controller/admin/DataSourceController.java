@@ -52,7 +52,7 @@ public class DataSourceController {
   }
 
   @RequestMapping(
-      value = "/",
+      value = {"", "/"},
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<CollectionModel<DataSourceResource>> getAllDataSources() {
@@ -61,35 +61,35 @@ public class DataSourceController {
   }
 
   @RequestMapping(
-          value = "/data-source/{dataSourceId}",
-          method = RequestMethod.GET,
-          produces = MediaType.APPLICATION_JSON_VALUE)
+      value = "/data-source/{dataSourceId}",
+      method = RequestMethod.GET,
+      produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<DataSourceResource> getDataSource(
-          @PathVariable("dataSourceId") UUID dataSourceId) {
+      @PathVariable("dataSourceId") UUID dataSourceId) {
     return dataSourceService
-            .fetchById(dataSourceId)
-            .map(dataSourceResourceAssembler::toModel)
-            .map(ResponseEntity::ok)
-            .orElse(ResponseEntity.notFound().build());
+        .fetchById(dataSourceId)
+        .map(dataSourceResourceAssembler::toModel)
+        .map(ResponseEntity::ok)
+        .orElse(ResponseEntity.notFound().build());
   }
 
   @RequestMapping(
-          value = "/for-plugin/{pluginId}",
-          method = RequestMethod.GET,
-          produces = MediaType.APPLICATION_JSON_VALUE)
+      value = "/for-plugin/{pluginId}",
+      method = RequestMethod.GET,
+      produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<CollectionModel<DataSourceResource>> getDataSourcesForPlugin(
-          @PathVariable("pluginId") UUID pluginId) {
+      @PathVariable("pluginId") UUID pluginId) {
     List<DataSource<?>> dataSources = dataSourceService.getDataSourcesForPlugin(pluginId);
     return ResponseEntity.ok(dataSourceResourceAssembler.toCollectionModel(dataSources));
   }
 
   @RequestMapping(
-          value = "/refresh",
-          method = RequestMethod.POST,
-          consumes = MediaType.APPLICATION_JSON_VALUE,
-          produces = MediaType.APPLICATION_JSON_VALUE)
+      value = "/refresh",
+      method = RequestMethod.POST,
+      consumes = MediaType.APPLICATION_JSON_VALUE,
+      produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<SnapshotRequest> refreshAllSources(
-          @RequestBody SnapshotRequest snapshotRequest) throws IOException {
+      @RequestBody SnapshotRequest snapshotRequest) throws IOException {
     SnapshotRequest status = dataSourceService.refreshAllDataSources(snapshotRequest);
     return ResponseEntity.ok().body(status);
   }

@@ -49,7 +49,7 @@ public class SettingsController {
   }
 
   @RequestMapping(
-      value = "/",
+      value = {"", "/"},
       method = RequestMethod.PATCH,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)

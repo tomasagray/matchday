@@ -43,7 +43,7 @@ public class DataSourcePluginController {
   }
 
   @RequestMapping(
-      value = {"/"},
+      value = {"", "/"},
       method = RequestMethod.GET,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public CollectionModel<DataSourcePluginResource> getAllPlugins() {
