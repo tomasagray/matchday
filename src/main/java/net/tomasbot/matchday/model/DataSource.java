@@ -43,13 +43,11 @@ public abstract class DataSource<T> {
 
   @Convert(converter = UriConverter.class)
   private final URI baseUri;
-
-  private final String title;
-
   @Id
   @UuidGenerator
   @JdbcTypeCode(SqlTypes.VARCHAR)
   private UUID dataSourceId;
+  private final String title;
 
   @JdbcTypeCode(SqlTypes.VARCHAR)
   private UUID pluginId;
@@ -69,6 +67,13 @@ public abstract class DataSource<T> {
     this.clazz = clazz;
   }
 
+  public DataSource(String title, URI baseUri, Class<T> clazz, UUID pluginId) {
+    this.title = title;
+    this.baseUri = baseUri;
+    this.clazz = clazz;
+    this.pluginId = pluginId;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
@@ -85,5 +90,11 @@ public abstract class DataSource<T> {
   public int hashCode() {
     return Objects.hash(
         getDataSourceId(), getClazz(), getTitle(), getBaseUri(), getPluginId(), isEnabled());
+  }
+
+  public static class DataSourceImpl<S> extends DataSource<S> {
+    public DataSourceImpl(@NotNull String title, @NotNull URI baseUri, @NotNull Class<S> clazz) {
+      super(title, baseUri, clazz);
+    }
   }
 }

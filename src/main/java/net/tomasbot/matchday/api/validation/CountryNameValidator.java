@@ -11,7 +11,7 @@ public class CountryNameValidator {
 
   private static final int MAX_NAME_LEN = 256;
   private static final Pattern ILLEGAL_CHARS =
-      Pattern.compile("SELECT|UPDATE|DELETE|CREATE|ALTER|DROP|[./]", Pattern.CASE_INSENSITIVE);
+      Pattern.compile("SELECT|UPDATE|DELETE|CREATE|ALTER|DROP", Pattern.CASE_INSENSITIVE);
 
   public String validate(@Nullable String name) {
     // name is blank
@@ -25,7 +25,7 @@ public class CountryNameValidator {
     Matcher matcher = ILLEGAL_CHARS.matcher(name);
     if (matcher.find()) {
       // TODO: log security context, SQL injection attempt
-      throw new IllegalArgumentException("Illegal country name");
+      throw new IllegalArgumentException("Illegal country name: " + name);
     }
 
     // TODO: ensure Path Traversal sink is mitigated

@@ -25,11 +25,15 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 import java.net.URI;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.ToString;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 @Getter
 @ToString(callSuper = true)
@@ -37,10 +41,27 @@ import org.jetbrains.annotations.NotNull;
 public class PlaintextDataSource<T> extends DataSource<T> {
 
   @ToString.Exclude
-  @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+  @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
   private final List<PatternKit<?>> patternKits = new ArrayList<>();
+  @Setter private String linkSelector;
 
-  private String linkSelector;
+  public PlaintextDataSource(@NotNull String title, @NotNull URI baseUri, @NotNull Class<T> clazz) {
+    super(title, baseUri, clazz);
+  }
+
+  @Contract("_ -> new")
+  public static <T> @NonNull PlaintextDataSource<T> from(@NonNull DataSource<T> dataSource) {
+    PlaintextDataSource<T> plainSource =
+        new PlaintextDataSource<>(
+            dataSource.getTitle(), dataSource.getBaseUri(), dataSource.getClazz());
+
+    plainSource.setPluginId(dataSource.getPluginId());
+    plainSource.setDataSourceId(dataSource.getDataSourceId());
+    plainSource.setEnabled(dataSource.isEnabled());
+    plainSource.setFlared(dataSource.isFlared());
+
+    return plainSource;
+  }
 
   public PlaintextDataSource() {
     super();
@@ -72,5 +93,13 @@ public class PlaintextDataSource<T> extends DataSource<T> {
         .filter(patternKit -> patternKit.getClazz().equals(clazz))
         .map(patternKit -> (PatternKit<? extends S>) patternKit)
         .collect(Collectors.toList());
+  }
+
+  public boolean addPatternKit(@NotNull PatternKit<?> patternKit) {
+    return this.patternKits.add(patternKit);
+  }
+
+  public void addAllPatternKits(@NotNull Collection<? extends PatternKit<?>> kits) {
+    this.patternKits.addAll(kits);
   }
 }

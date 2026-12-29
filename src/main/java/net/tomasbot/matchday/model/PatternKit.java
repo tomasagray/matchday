@@ -36,7 +36,7 @@ import net.tomasbot.matchday.db.converter.PatternConverter;
 @Entity
 public class PatternKit<T> {
 
-  private final Class<T> clazz;
+  private Class<T> clazz;
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -26,7 +26,7 @@ public class _GlobalExceptionHandler {
   private static String handleError(@NotNull Throwable e) {
     final String message = e.getMessage();
 
-    logger.error(message);
+    logger.error(message, e);
     logger.debug(message, e);
 
     return message;
@@ -93,6 +93,13 @@ public class _GlobalExceptionHandler {
   @ResponseStatus(HttpStatus.FAILED_DEPENDENCY)
   @ResponseBody
   public String handleSystemConfig(@NotNull Throwable e) {
+    return handleError(e);
+  }
+
+  @ExceptionHandler
+  @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+  @ResponseBody
+  public String handleDefault(@NotNull Throwable e) {
     return handleError(e);
   }
 }

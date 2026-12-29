@@ -24,19 +24,17 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 import com.fasterxml.jackson.annotation.JsonRootName;
 import java.net.URI;
-import java.util.List;
 import java.util.UUID;
-import java.util.stream.StreamSupport;
 import lombok.*;
 import net.tomasbot.matchday.api.controller.admin.DataSourceController;
 import net.tomasbot.matchday.model.DataSource;
-import net.tomasbot.matchday.model.PatternKit;
-import net.tomasbot.matchday.model.PlaintextDataSource;
+import net.tomasbot.matchday.model.DataSource.DataSourceImpl;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.RepresentationModel;
 import org.springframework.hateoas.server.core.Relation;
-import org.springframework.hateoas.server.mvc.RepresentationModelAssemblerSupport;
 import org.springframework.stereotype.Component;
 
 @Data
@@ -55,32 +53,22 @@ public class DataSourceResource extends RepresentationModel<DataSourceResource> 
   private boolean enabled;
   private boolean isFlared;
 
-  @Getter
-  @Setter
-  @JsonRootName(value = "data_source")
-  @Relation(collectionRelation = "data_source")
-  static class PlaintextDataSourceResource extends DataSourceResource {
-
-    private String linkSelector;
-    private List<? extends PatternKit<?>> patternKits;
-
-    PlaintextDataSourceResource(@NotNull DataSourceResource base) {
-      this.setDataSourceId(base.dataSourceId);
-      this.setClazz(base.clazz);
-      this.setTitle(base.title);
-      this.setBaseUri(base.baseUri);
-      this.setPluginId(base.pluginId);
-      this.setEnabled(base.enabled);
-      this.setFlared(base.isFlared);
-    }
-  }
-
-  @Component
+  @Component("baseDataSourceModeller")
   public static class DataSourceResourceAssembler
-      extends RepresentationModelAssemblerSupport<DataSource<?>, DataSourceResource> {
+      extends EntityModeller<DataSource<?>, DataSourceResource> {
 
     DataSourceResourceAssembler() {
       super(DataSourceController.class, DataSourceResource.class);
+    }
+
+    public void addLinks(@NonNull CollectionModel<DataSourceResource> resources) {
+      for (DataSourceResource resource : resources) {
+        resources.add(
+            linkTo(
+                    methodOn(DataSourceController.class)
+                        .getDataSourcesForPlugin(resource.getPluginId()))
+                .withSelfRel());
+      }
     }
 
     @Override
@@ -98,32 +86,31 @@ public class DataSourceResource extends RepresentationModel<DataSourceResource> 
           linkTo(methodOn(DataSourceController.class).getDataSource(entity.getDataSourceId()))
               .withSelfRel());
 
-      if (entity instanceof final PlaintextDataSource<?> plaintextEntity) {
-        PlaintextDataSourceResource plaintextResource = new PlaintextDataSourceResource(resource);
-        List<PatternKit<?>> patternKits = plaintextEntity.getPatternKits();
-        String linkSelector = plaintextEntity.getLinkSelector();
-
-        plaintextResource.setPatternKits(patternKits);
-        plaintextResource.setLinkSelector(linkSelector);
-
-        return plaintextResource;
-      }
       return resource;
     }
 
     @Override
     public @NotNull CollectionModel<DataSourceResource> toCollectionModel(
         @NotNull Iterable<? extends DataSource<?>> entities) {
-
       CollectionModel<DataSourceResource> resources = super.toCollectionModel(entities);
-      StreamSupport.stream(entities.spliterator(), false)
-          .map(DataSource::getPluginId)
-          .findAny()
-          .ifPresent(pluginId ->
-              resources.add(
-                  linkTo(methodOn(DataSourceController.class).getDataSourcesForPlugin(pluginId))
-                      .withSelfRel()));
+      addLinks(resources);
+
       return resources;
+    }
+
+    @Override
+    public DataSource<?> fromModel(@Nullable DataSourceResource model) {
+      if (model == null) return null;
+
+      DataSource<?> dataSource =
+          new DataSourceImpl<>(model.getTitle(), model.getBaseUri(), model.getClazz());
+
+      dataSource.setDataSourceId(model.getDataSourceId());
+      dataSource.setPluginId(model.getPluginId());
+      dataSource.setEnabled(model.isEnabled());
+      dataSource.setFlared(model.isFlared());
+
+      return dataSource;
     }
   }
 }

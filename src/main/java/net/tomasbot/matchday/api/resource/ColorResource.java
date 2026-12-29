@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 import net.tomasbot.matchday.api.controller.ArtworkController;
 import net.tomasbot.matchday.model.Color;
 import org.jetbrains.annotations.Contract;
@@ -45,6 +46,7 @@ public class ColorResource extends RepresentationModel<ColorResource> {
 
   @Data
   @AllArgsConstructor
+  @NoArgsConstructor
   static class Rgb {
     private int r;
     private int g;
@@ -61,6 +63,7 @@ public class ColorResource extends RepresentationModel<ColorResource> {
 
   @Data
   @AllArgsConstructor
+  @NoArgsConstructor
   static class Hsl {
     private double h;
     private int s;
@@ -112,6 +115,7 @@ public class ColorResource extends RepresentationModel<ColorResource> {
 
   @Data
   @AllArgsConstructor
+  @NoArgsConstructor
   static class Hsv {
     private double h;
     private double s;

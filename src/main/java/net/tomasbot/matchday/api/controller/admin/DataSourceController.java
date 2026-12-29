@@ -27,11 +27,14 @@ import java.util.List;
 import java.util.UUID;
 import lombok.Data;
 import net.tomasbot.matchday.api.resource.DataSourceResource;
+import net.tomasbot.matchday.api.resource.PlaintextDataSourceResource;
+import net.tomasbot.matchday.api.resource.PlaintextDataSourceResource.PlaintextDataSourceModeller;
 import net.tomasbot.matchday.api.service.DataSourceService;
 import net.tomasbot.matchday.model.DataSource;
 import net.tomasbot.matchday.model.PlaintextDataSource;
 import net.tomasbot.matchday.model.SnapshotRequest;
 import org.jetbrains.annotations.NotNull;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -42,13 +45,16 @@ import org.springframework.web.bind.annotation.*;
 public class DataSourceController {
 
   private final DataSourceService dataSourceService;
-  private final DataSourceResourceAssembler dataSourceResourceAssembler;
+  private final DataSourceResourceAssembler dataSourceModeller;
+  private final PlaintextDataSourceModeller plaintextDataSourceModeller;
 
   DataSourceController(
       DataSourceService dataSourceService,
-      DataSourceResourceAssembler dataSourceResourceAssembler) {
+      @Qualifier("baseDataSourceModeller") DataSourceResourceAssembler dataSourceModeller,
+      PlaintextDataSourceModeller plaintextDataSourceModeller) {
     this.dataSourceService = dataSourceService;
-    this.dataSourceResourceAssembler = dataSourceResourceAssembler;
+    this.dataSourceModeller = dataSourceModeller;
+    this.plaintextDataSourceModeller = plaintextDataSourceModeller;
   }
 
   @RequestMapping(
@@ -57,7 +63,7 @@ public class DataSourceController {
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<CollectionModel<DataSourceResource>> getAllDataSources() {
     final List<DataSource<?>> dataSources = dataSourceService.fetchAll();
-    return ResponseEntity.ok(dataSourceResourceAssembler.toCollectionModel(dataSources));
+    return ResponseEntity.ok(dataSourceModeller.toCollectionModel(dataSources));
   }
 
   @RequestMapping(
@@ -68,7 +74,7 @@ public class DataSourceController {
       @PathVariable("dataSourceId") UUID dataSourceId) {
     return dataSourceService
         .fetchById(dataSourceId)
-        .map(dataSourceResourceAssembler::toModel)
+        .map(dataSourceModeller::toModel)
         .map(ResponseEntity::ok)
         .orElse(ResponseEntity.notFound().build());
   }
@@ -80,7 +86,19 @@ public class DataSourceController {
   public ResponseEntity<CollectionModel<DataSourceResource>> getDataSourcesForPlugin(
       @PathVariable("pluginId") UUID pluginId) {
     List<DataSource<?>> dataSources = dataSourceService.getDataSourcesForPlugin(pluginId);
-    return ResponseEntity.ok(dataSourceResourceAssembler.toCollectionModel(dataSources));
+
+    List<DataSourceResource> resources =
+        dataSources.stream()
+            .map(dataSource -> {
+              if (dataSource instanceof PlaintextDataSource<?> plainDataSource)
+                return plaintextDataSourceModeller.toModel(plainDataSource);
+              else return dataSourceModeller.toModel(dataSource);
+            })
+            .toList();
+    CollectionModel<DataSourceResource> model = CollectionModel.of(resources);
+    dataSourceModeller.addLinks(model);
+
+    return ResponseEntity.ok(model);
   }
 
   @RequestMapping(
@@ -104,13 +122,17 @@ public class DataSourceController {
 
   @RequestMapping(
       value = "/data-source",
-      method = RequestMethod.PUT,
+      method = RequestMethod.POST,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<DataSource<?>> addPlaintextDataSource(
-      @RequestBody PlaintextDataSource<?> dataSource) {
+  public ResponseEntity<PlaintextDataSourceResource> addPlaintextDataSource(
+      @RequestBody PlaintextDataSourceResource resource) {
+    DataSource<?> dataSource = plaintextDataSourceModeller.fromModel(resource);
+
     DataSource<?> source = dataSourceService.save(dataSource);
-    return ResponseEntity.ok(source);
+    PlaintextDataSourceResource model = plaintextDataSourceModeller.toModel(source);
+
+    return ResponseEntity.ok(model);
   }
 
   @RequestMapping(
@@ -118,10 +140,14 @@ public class DataSourceController {
       method = RequestMethod.PATCH,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<DataSourceResource> updatePlaintextDataSource(
-      @RequestBody PlaintextDataSource<?> dataSource) {
+  public ResponseEntity<PlaintextDataSourceResource> updatePlaintextDataSource(
+      @RequestBody PlaintextDataSourceResource resource) {
+    DataSource<?> dataSource = plaintextDataSourceModeller.fromModel(resource);
+
     DataSource<?> updatedDataSource = dataSourceService.update(dataSource);
-    return ResponseEntity.ok(dataSourceResourceAssembler.toModel(updatedDataSource));
+    PlaintextDataSourceResource model = plaintextDataSourceModeller.toModel(updatedDataSource);
+
+    return ResponseEntity.ok(model);
   }
 
   @RequestMapping(value = "/data-source/{id}/status", method = RequestMethod.POST)
