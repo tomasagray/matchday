@@ -128,7 +128,7 @@ public class MatchController {
   }
 
   @RequestMapping(
-      value = "/match/add",
+      value = "/match",
       method = RequestMethod.POST,
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
@@ -139,7 +139,7 @@ public class MatchController {
   }
 
   @RequestMapping(
-      value = "/match/update",
+      value = "/match",
       method = RequestMethod.PATCH,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<MatchResource> updateMatch(@RequestBody final MatchResource resource) {
@@ -149,7 +149,7 @@ public class MatchController {
   }
 
   @RequestMapping(
-      value = "/match/{matchId}/delete",
+      value = "/match/{matchId}",
       method = RequestMethod.DELETE,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<UUID> deleteMatch(@PathVariable UUID matchId) throws IOException {

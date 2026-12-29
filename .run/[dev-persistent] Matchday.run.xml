@@ -1,15 +1,17 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="[dev-persistent] Matchday" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
     <envs>
-        <env name="ADMIN_PASSWORD_LOCATION" value="/projectdata/matchday/dev/persistent/secrets/admin_pass.txt"/>
+      <env name="ADMIN_PASSWORD_LOCATION" value="/projectdata/matchday/dev/persistent/secrets/admin_pass.txt" />
       <env name="CONFIG_ROOT" value="/projectdata/matchday/dev/persistent/config" />
       <env name="DATA_ROOT" value="/projectdata/matchday/dev/persistent/" />
       <env name="DB_PASSWORD" value="{M4tchD4y}" />
-        <env name="DB_URL" value="jdbc:mysql://jetbrains-mysql:3306/md_dev"/>
+      <env name="DB_URL" value="jdbc:mysql://jetbrains-mysql:3306/md_dev" />
       <env name="DB_USER" value="matchday" />
       <env name="FFMPEG" value="/usr/bin/ffmpeg" />
       <env name="FFPROBE" value="/usr/bin/ffprobe" />
       <env name="FLARE_URL" value="http://192.168.0.239:8191/v1" />
+      <env name="REMEMBER_ME_KEY" value="ymK9ThwH51W7h0MIVlVPQTjs" />
+      <env name="ALLOWED_ORIGINS" value="http://react.dev.hal9000" />
     </envs>
     <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
     <module name="matchday.main" />

@@ -13,7 +13,7 @@ CREATE TABLE `secure_cookie`
     `cookie_value` longtext,
     `domain`       varchar(255) DEFAULT NULL,
     `http_only`    bit(1) NOT NULL,
-    `max_age` decimal DEFAULT NULL,
+    `max_age`      decimal      DEFAULT NULL,
     `name`         varchar(255) DEFAULT NULL,
     `path`         varchar(255) DEFAULT NULL,
     `same_site`    varchar(255) DEFAULT NULL,
@@ -682,58 +682,83 @@ CREATE TABLE `video_stream_locator_playlist_stream_locators`
   DEFAULT CHARSET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci;
 
+# Security tables
+CREATE TABLE users
+(
+    username VARCHAR(50)  NOT NULL PRIMARY KEY,
+    password VARCHAR(500) NOT NULL,
+    enabled  boolean      not null
+);
+
+CREATE TABLE authorities
+(
+    username  VARCHAR(50) NOT NULL,
+    authority VARCHAR(50) NOT NULL,
+    constraint fk_authorities_users foreign key (username) references users (username)
+);
+
+CREATE TABLE persistent_logins
+(
+    username  VARCHAR(64) NOT NULL,
+    series    VARCHAR(64) PRIMARY KEY,
+    token     VARCHAR(64) NOT NULL,
+    last_used TIMESTAMP   NOT NULL
+);
+
+CREATE UNIQUE INDEX ix_auth_username ON authorities (username, authority);
+
 # Sequence tables
 CREATE TABLE video_stream_locator_playlist_seq
 (
-    next_val bigint
+    next_val BIGINT DEFAULT 0
 ) ENGINE = InnoDB;
 
 CREATE TABLE video_stream_locator_seq
 (
-    next_val bigint
+    next_val BIGINT DEFAULT 0
 ) ENGINE = InnoDB;
 
 CREATE TABLE stream_job_state_seq
 (
-    next_val bigint
+    next_val BIGINT DEFAULT 0
 ) ENGINE = InnoDB;
 
 CREATE TABLE secure_cookie_seq
 (
-    next_val bigint
+    next_val BIGINT DEFAULT 0
 ) ENGINE = InnoDB;
 
 CREATE TABLE proper_name_seq
 (
-    next_val bigint
+    next_val BIGINT DEFAULT 0
 ) ENGINE = InnoDB;
 
 CREATE TABLE pattern_kit_template_seq
 (
-    next_val bigint
+    next_val BIGINT DEFAULT 0
 ) ENGINE = InnoDB;
 
 CREATE TABLE pattern_kit_seq
 (
-    next_val bigint
+    next_val BIGINT DEFAULT 0
 ) ENGINE = InnoDB;
 
 CREATE TABLE artwork_collection_seq
 (
-    next_val bigint
+    next_val BIGINT DEFAULT 0
 ) ENGINE = InnoDB;
 
 CREATE TABLE artwork_seq
 (
-    next_val bigint
+    next_val BIGINT DEFAULT 0
 ) ENGINE = InnoDB;
 
 CREATE TABLE blogger_feed_seq
 (
-    next_val bigint
+    next_val BIGINT DEFAULT 0
 ) ENGINE = InnoDB;
 
 CREATE TABLE blogger_seq
 (
-    next_val bigint
+    next_val BIGINT DEFAULT 0
 ) ENGINE = InnoDB;

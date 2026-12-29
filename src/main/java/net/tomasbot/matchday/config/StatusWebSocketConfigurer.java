@@ -19,8 +19,6 @@
 
 package net.tomasbot.matchday.config;
 
-import static net.tomasbot.matchday.common.Constants.API_PREFIX;
-
 import org.jetbrains.annotations.NotNull;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
@@ -32,7 +30,7 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 @EnableWebSocketMessageBroker
 public class StatusWebSocketConfigurer implements WebSocketMessageBrokerConfigurer {
 
-  private static final String WEBSOCKET_ROOT = API_PREFIX + "/ws";
+  private static final String WEBSOCKET_ROOT = "/ws";
   public static final String BROKER_ROOT = WEBSOCKET_ROOT + "/subscription";
   private static final String STOMP_ENDPOINT = WEBSOCKET_ROOT + "/stomp";
   private static final String SUBSCRIPTION_PREFIX = WEBSOCKET_ROOT + "/subscribe";

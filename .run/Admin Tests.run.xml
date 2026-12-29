@@ -16,6 +16,8 @@
       <env name="FFMPEG" value="/usr/bin/ffmpeg" />
       <env name="FFPROBE" value="/usr/bin/ffprobe" />
       <env name="FLARE_URL" value="http://192.168.0.239:8191/v1" />
+      <env name="REMEMBER_ME_KEY" value="ymK9ThwH51W7h0MIVlVPQTjs" />
+      <env name="ALLOWED_ORIGINS" value="http://react.dev.hal9000" />
     </envs>
     <dir value="$PROJECT_DIR$/src/test/java/net/tomasbot/matchday/admin" />
     <method v="2">

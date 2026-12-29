@@ -21,7 +21,7 @@ import org.springframework.security.provisioning.UserDetailsManager;
 import org.springframework.stereotype.Component;
 
 @Component
-@Profile({"production"})
+@Profile({"production", "dev-persistent"})
 public class CreateAdmin implements CommandLineRunner {
 
   private static final Logger logger = LogManager.getLogger(CreateAdmin.class);
