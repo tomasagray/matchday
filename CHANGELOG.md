@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] - (upcoming changes)
 
+## [0.5.0] - 2026-12-31
+
+### Security
+
+- **Added users capability**, default (admin) user; created security policy
+
+### Fixed
+
+- Improved API endpoint sanity
+
+### Changed
+
+- Upgraded to Spring Boot 4
+- Improved runtime log level endpoint
+
+### Removed
+
+- AspectJ load-time weaving
+
 ## [0.4.8] - 2026-08-07
 
 ### Added
